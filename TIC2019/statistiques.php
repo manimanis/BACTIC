@@ -14,18 +14,18 @@
         die("<p>Veuillez utiliser le formulaire des statistiques!</p>");
     }
 
-    mysql_connect('127.0.0.1', 'root', '');
-    mysql_set_charset('utf8');
-    mysql_select_db('bd2019');
+    mysqli_report(MYSQLI_REPORT_OFF);
+    $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'bd2019');
+    mysqli_set_charset($mysqli, 'utf8mb4');
 
     $nums = intval($_POST['nums']);
     $today = date('Y-m-d');
 
     /* Déterminer si le sondage a été bien lancé */
     $req = "SELECT * FROM Sondage WHERE NumS = '$nums' AND DateDebut <= '$today'";
-    $res = mysql_query($req);
+    $res = mysqli_query($mysqli, $req);
 
-    if (mysql_num_rows($res) == 0) {
+    if (mysqli_num_rows($res) == 0) {
         die("<p>Sondage non encore lancé!</p>");
     }
 
@@ -35,8 +35,8 @@
                    SUM(IF(Genre='F',1,0)) AS NbFemin
             FROM Participant
             WHERE IdParticipant IN (SELECT DISTINCT IdParticipant FROM Reponse WHERE NumS='$nums')";
-    $res = mysql_query($req);
-    $nbpart = mysql_fetch_assoc($res);
+    $res = mysqli_query($mysqli, $req);
+    $nbpart = mysqli_fetch_array($res);
     if ($nbpart['NbParticipants'] == 0) {
         die("<p>Aucune participation  enregistrée pour à ce moment!</p>");
     }
@@ -59,9 +59,9 @@
             FROM Question AS q 
             WHERE q.NumS='1'
             ORDER BY 1";
-    $res = mysql_query($req) or die(mysql_error());
+    $res = mysqli_query($mysqli, $req);
 
-    if (mysql_num_rows($res) == 0) {
+    if (mysqli_num_rows($res) == 0) {
         die("<p>Aucune participation  enregistrée pour à ce moment!</p>");
     }
 
@@ -79,7 +79,7 @@
             <th width="10%">"Sans Avis"</th>
         </tr>
         <?php
-        while ($row = mysql_fetch_assoc($res)) {
+        while ($row = mysqli_fetch_array($res)) {
             ?>
             <tr>
                 <td><?php echo $row['NumQ']; ?></td>

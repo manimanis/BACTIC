@@ -25,18 +25,18 @@
     $daterdv = date("Y-m-d", $maintenant + 86400 * $nbjours);
   }
   
-  mysql_connect("127.0.0.1", "root", "");
-  mysql_set_charset('utf8');
-  mysql_select_db("TIC2014_08h");
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect("127.0.0.1", "root", "", 'TIC2014_08h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $req = "SELECT * FROM patient WHERE mat = '$mat'";
-  $res = mysql_query($req);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $req);
+  if (mysqli_num_rows($res) == 0) {
     die("<p>Matricule inexistante</p>");
   } else {
     $req = "INSERT INTO consultation (mat, datecons, daterdv, detailcons) 
             VALUES ('$mat', '$datecons', '$daterdv', '$detailcons');";
-    $res = mysql_query($req);
+    $res = mysqli_query($mysqli, $req);
     if ($res) {
       echo "<p>La nouvelle consultation est insérée avec succès!</p>";
     } else {

@@ -1,7 +1,7 @@
 <?php
-mysql_connect("127.0.0.1", "root", "");
-mysql_set_charset('utf8');
-mysql_select_db("tic_2018");
+mysqli_report(MYSQLI_REPORT_OFF);
+$mysqli = mysqli_connect("127.0.0.1", "root", "", 'tic_2018');
+mysqli_set_charset($mysqli, 'utf8mb4');
 
 $h = $_POST['h'];
 $acc = $_POST['acc'];
@@ -18,14 +18,14 @@ $date = date('Y-m-d');
 
 
 $req = "SELECT * FROM evaluation WHERE IdHotel='$h' AND DateEval='$date'";
-$res = mysql_query($req);
+$res = mysqli_query($mysqli, $req);
 
-if (mysql_num_rows($res) != 0) {
+if (mysqli_num_rows($res) != 0) {
     echo "<p>Cet hôtel est déjà évalué!</p>";
 } else {
     $req = "INSERT INTO evaluation (DateEval, IdHotel, NoteAccueil, NoteRest, NoteExtra)
             VALUES ('$date', '$h', '$acc', '$rest', '$ne')";
-    $res = mysql_query($req);
+    $res = mysqli_query($mysqli, $req);
     if ($res) {
         echo "<p>Evaluation enregistée avec succès!</p>";
     }
@@ -35,7 +35,7 @@ $req = "SELECT NomHotel, AVG(NoteAccueil) AS n1, AVG(NoteRest) AS n2, AVG(NoteEx
         FROM evaluation AS e, hotel AS h 
         WHERE e.IdHotel = h.IdHotel
         GROUP BY e.IdHotel, NomHotel";
-$res = mysql_query($req) or die(mysql_error());
+$res = mysqli_query($mysqli, $req);
 ?>
 <table border="1" cellspacing="0">
     <tr>
@@ -47,7 +47,7 @@ $res = mysql_query($req) or die(mysql_error());
     </tr>
 <?php
 $i = 1;
-while ($lig = mysql_fetch_assoc($res)) {
+while ($lig = mysqli_fetch_array($res)) {
 ?>
     <tr>
         <td><?php echo $i; ?></td>

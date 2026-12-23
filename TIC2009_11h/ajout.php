@@ -21,14 +21,14 @@
   $specialite = $_POST['specialite'];
   $tel = $_POST['tel'];
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2009_11h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2009_11h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM employe WHERE nom_prenom='$nom_prenom' OR tel = '$tel';";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) > 0) {
-    $employe = mysql_fetch_assoc($res);
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) > 0) {
+    $employe = mysqli_fetch_array($res);
     if ($employe['nom_prenom'] == $nom_prenom) {
       echo "<p>Une personne s'est déjà inscrite utilisant le même nom et prénom</p>";
     }
@@ -38,7 +38,7 @@
   } else {
     $query = "INSERT INTO employe (nom_prenom, age, diplome, specialite, tel)
             VALUES ('$nom_prenom', '$age', '$diplome', '$specialite', '$tel')";
-    $res = mysql_query($query);
+    $res = mysqli_query($mysqli, $query);
     if ($res) {
       echo "<p>Vous êtes inscrit.</p>";
     } else {

@@ -14,18 +14,18 @@
 
   $ex = $_POST['ex'];
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2008_14h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2008_14h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM exercices WHERE num = '$ex'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     ?>
     <p>Exercice introuvable <b><?php echo $ex; ?></b></p>
     <?php
   } else {
-    $exercice = mysql_fetch_assoc($res);
+    $exercice = mysqli_fetch_array($res);
     ?>
     <h3>Enoncé</h3>
     <div><?php echo $exercice['enonce']; ?></div>

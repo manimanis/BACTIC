@@ -25,9 +25,9 @@
       <th>Date du spectacle</th>
     </tr>
     <?php
-    mysql_connect('localhost', 'root', '');
-    mysql_set_charset('utf8');
-    mysql_select_db('tic2016');
+    mysqli_report(MYSQLI_REPORT_OFF);
+    $mysqli = mysqli_connect('localhost', 'root', '', 'tic2016');
+    mysqli_set_charset($mysqli, 'utf8mb4');
 
     $query = "SELECT * 
 	      FROM spectacle AS sp
@@ -36,12 +36,12 @@
         WHERE datespectacle like '$annee%'
         ORDER BY datespectacle ASC, titre ASC;";
     
-    $res = mysql_query($query) or die(mysql_error());
-    if (mysql_num_rows($res) == 0) {
+    $res = mysqli_query($mysqli, $query);
+    if (mysqli_num_rows($res) == 0) {
       echo "<tr><td colspan=\"4\">Aucun spectacle programmé actuellement en $annee.</td></tr>";
     } else {
       $index = 1;
-      while ($ligne = mysql_fetch_assoc($res)) {
+      while ($ligne = mysqli_fetch_array($res)) {
         echo "<tr>";
         echo "<td>" . $index . "</td>";
         echo "<td>" . $ligne['titre'] . "</td>";

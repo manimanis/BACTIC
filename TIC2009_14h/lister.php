@@ -16,13 +16,13 @@
       <th>Disponible</th>
     </tr>
   <?php
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2009_14h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2009_14h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM voiture WHERE disponible = 'Oui'";
-  $res = mysql_query($query);
-  while ($voiture = mysql_fetch_assoc($res)) {
+  $res = mysqli_query($mysqli, $query);
+  while ($voiture = mysqli_fetch_array($res)) {
     echo "<tr>";
     echo "<td>{$voiture['matricule_voit']}</td>";
     echo "<td>{$voiture['marque']}</td>";

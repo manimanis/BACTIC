@@ -19,23 +19,23 @@
   $adresse = $_POST['adresse'];
   $motpass = $_POST['motpass'];
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2020');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2020');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM client WHERE tel = '$tel'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     $query = "INSERT INTO client (tel, nom, prenom, adresse, motpass) 
               VALUES ('$tel', '$nom', '$prenom', '$adresse', '$motpass')";
-    $res = mysql_query($query);
+    $res = mysqli_query($mysqli, $query);
     if ($res) {
       echo "<p>le client $nom $prenom a été inscrit avec succès</p>";
     } else {
       die("<p>Echec de l'opération</p>");
     }
   } else {
-    $client = mysql_fetch_assoc($res);
+    $client = mysqli_fetch_array($res);
     if ($client['nom'] == $nom && $client['prenom'] == $prenom) {
       echo "<p>Echec de l'opération : le client $nom $prenom est déjà inscrit!</p>";
     } else {

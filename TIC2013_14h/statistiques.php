@@ -11,14 +11,15 @@
 	<h1>Statistiques</h1>
 
 	<?php
-	mysql_connect("127.0.0.1", "root", "");
-	mysql_select_db("bd_14h_2013");
+	mysqli_report(MYSQLI_REPORT_OFF);
+	$mysqli = mysqli_connect("127.0.0.1", "root", "", 'bd_14h_2013');
+	mysqli_set_charset($mysqli, 'utf8mb4');
 
 	$req = "SELECT *, (UNIX_TIMESTAMP(date_ret) - UNIX_TIMESTAMP(date_loc)) AS duree
 		FROM location AS l, equipement AS e
 		WHERE l.ref_equipement = e.ref";
-	$res = mysql_query($req);
-	if (mysql_num_rows($res) == 0) {
+	$res = mysqli_query($mysqli, $req);
+	if (mysqli_num_rows($res) == 0) {
 		echo "<p>Aucune location jusqu'à alors</p>";
 		die();
 	}
@@ -32,7 +33,7 @@
 	echo "<th>prix/heure</td>";
 	echo "<th>prix</th>";
 	echo "<tr>";
-	while ($loc = mysql_fetch_assoc($res)) {
+	while ($loc = mysqli_fetch_array($res)) {
 		$duree = $loc['duree'] / 3600;
 		$prix = $duree * $loc['prix_heure'];
 		echo "<tr>";

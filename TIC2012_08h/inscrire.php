@@ -5,9 +5,9 @@
 	</head>
 	<body>
 <?php
-mysql_connect("127.0.0.1", "root", "");
-mysql_set_charset('utf8');
-mysql_select_db("tic2012_08h");
+mysqli_report(MYSQLI_REPORT_OFF);
+$mysqli = mysqli_connect("127.0.0.1", "root", "", 'tic2012_08h');
+mysqli_set_charset($mysqli, 'utf8mb4');
 
 $num = $_POST['num'];
 $nom = $_POST['nom'];
@@ -16,18 +16,18 @@ $niv = $_POST['niv'];
 $genre = $_POST['genre'];
 
 $req = "SELECT * FROM eleve WHERE num = '$num'";
-$res = mysql_query($req);
-if (mysql_num_rows($res) != 0) {
+$res = mysqli_query($mysqli, $req);
+if (mysqli_num_rows($res) != 0) {
 	echo "<p>Elève déjà inscrit.</p>";
 	exit;
 }
 
 $req = "INSERT INTO eleve (num, nom, prenom, genre, niveau, candidat)
 		VALUES ('$num', '$nom', '$prenom', '$genre', '$niv', 'N')";
-mysql_query($req);
-if (mysql_affected_rows() == -1) {
+mysqli_query($mysqli, $req);
+if (mysqli_affected_rows($mysqli) == -1) {
 	echo "<p>Erreur lors de l'insertion!</p>";
-	echo mysql_error();
+	echo mysqli_error($mysqli);
 } else {
 	echo "L'élève ($num) $nom $prenom est inscrit.";
 }

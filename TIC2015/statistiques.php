@@ -24,15 +24,15 @@ if (!isset($_POST['matricule'])) {
     die("<p>Sélectionner un pilote svp!</p>");
 }
 
-mysql_connect('127.0.0.1', 'root', '');
-mysql_set_charset('utf8');
-mysql_select_db('bd_2015');
+mysqli_report(MYSQLI_REPORT_OFF);
+$mysqli = mysqli_connect('127.0.0.1', 'root', '', 'bd_2015');
+mysqli_set_charset($mysqli, 'utf8mb4');
 
 $matricule = $_POST['matricule'];
 
 $query = "SELECT * FROM pilote WHERE  matricule = '$matricule'";
-$res = mysql_query($query) or die(mysql_error());
-$pilote = mysql_fetch_assoc($res);
+$res = mysqli_query($mysqli, $query);
+$pilote = mysqli_fetch_array($res);
 
 echo "<p><strong>{$pilote['Nom']} {$pilote['Prenom']}</strong> a effectué les vols suivants:</p>";
 
@@ -43,8 +43,8 @@ $query = "SELECT matpilote, marque, SUM(duree) AS total_duree, COUNT(duree) AS n
             INNER JOIN avion AS a ON a.idavion = v.idavion
           WHERE matpilote = '$matricule'
           GROUP BY matpilote, marque";
-$res = mysql_query($query) or die(mysql_error());
-while ($row = mysql_fetch_assoc($res)) {
+$res = mysqli_query($mysqli, $query);
+while ($row = mysqli_fetch_array($res)) {
     echo "<tr>";
     echo "<td>".$row['marque']."</td>";
     echo "<td>".$row['total_duree']."</td>";

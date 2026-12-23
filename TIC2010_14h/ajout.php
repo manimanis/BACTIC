@@ -19,18 +19,18 @@
   $titrelivre = $_POST['titrelivre'];
   $nbrexemplaires = intval($_POST['nbrexemplaires']);
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2010_14h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_14h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM livre WHERE numlivre = '$numlivre'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) != 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) != 0) {
     echo ("<p>Transaction échouée : Un livre portant le numéro '$numlivre' est déjà utilisé.</p>");
   } else {
     $query = "INSERT INTO livre (numlivre, typelivre, titrelivre, nbrexemplairesdisp)
               VALUES ('$numlivre', '$typelivre', '$titrelivre', '$nbrexemplaires')";
-    $res1 = mysql_query($query);
+    $res1 = mysqli_query($mysqli, $query);
     if ($res1) {
       echo "<p>Le livre a été inséré avec succès!</p>";
     } else {
@@ -40,8 +40,8 @@
   }
 
   $query = "SELECT * FROM livre WHERE numlivre = '$numlivre'";
-  $res = mysql_query($query);
-  $livre = mysql_fetch_assoc($res);
+  $res = mysqli_query($mysqli, $query);
+  $livre = mysqli_fetch_array($res);
 
   echo "<p><b>Numéro livre</b>: {$livre['numlivre']}</p>";
   echo "<p><b>Type livre</b>: {$livre['typelivre']}</p>";

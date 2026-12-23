@@ -18,24 +18,24 @@
   $montantsoin = $_POST['montantsoin'];
   $datesoin = substr($_POST["datesoin"],6) .'-' . substr($_POST["datesoin"], 3, 2) . '-' . substr($_POST["datesoin"], 0, 2);
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2010_11h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_11h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM assure WHERE matricule = '$matricule'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     die("Opération échouée: L'assuré '$matricule' n'est pas encore inscrit ou bien vérifier le matricule!");
   }
 
   $query = "SELECT * FROM soin WHERE matricule = '$matricule' AND datesoin = '$datesoin'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) != 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) != 0) {
     die("Opération échouée: L'assuré ne peut pas effectuer plus d'un soin dans la journée.");
   }
 
   $query = "INSERT INTO soin (matricule, datesoin, montantsoin) VALUES ('$matricule', '$datesoin', '$montantsoin')";
-  $res = mysql_query($query);
+  $res = mysqli_query($mysqli, $query);
   if ($res) {
     echo ("<p>Succès de l'opération</p>");
   } else {

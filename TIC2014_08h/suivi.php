@@ -14,15 +14,15 @@
   $maintenant = mktime();
   $datecons = date("Y-m-d", $maintenant);
   
-  mysql_connect("127.0.0.1", "root", "");
-  mysql_set_charset('utf8');
-  mysql_select_db("TIC2014_08h");
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect("127.0.0.1", "root", "", 'TIC2014_08h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $req = "SELECT * 
           FROM patient AS p
             INNER JOIN consultation AS c ON p.mat = c.mat";
-  $res = mysql_query($req);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $req);
+  if (mysqli_num_rows($res) == 0) {
     die("<p>Aucune consultation pour le $datecons</p>");
   } else {
     echo '<table class="table">';
@@ -32,7 +32,7 @@
     echo '<th>Date consultation</th>';
     echo '<th>Détails consultation</th>';
     echo '</tr>';
-    while ($cons = mysql_fetch_assoc($res)) {
+    while ($cons = mysqli_fetch_array($res)) {
       echo '<tr>';
       echo '<td>' . $cons['nom'] . '</td>';
       echo '<td>' . $cons['prenom'] . '</td>';

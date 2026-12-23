@@ -9,23 +9,23 @@
 <body>
 	<h1>Avancement de la Saisie</h1>
 	<?php
-	mysql_connect("127.0.0.1", "root", "");
-	mysql_set_charset('utf8');
-	mysql_select_db("bd_8h_2013");
+	mysqli_report(MYSQLI_REPORT_OFF);
+	$mysqli = mysqli_connect("127.0.0.1", "root", "", 'bd_8h_2013');
+	mysqli_set_charset($mysqli, 'utf8mb4');
 
 	$req = "SELECT COUNT(*) as nbe FROM eleve";
-	$res = mysql_query($req);
-	$ligne = mysql_fetch_assoc($res);
+	$res = mysqli_query($mysqli, $req);
+	$ligne = mysqli_fetch_array($res);
 	$nbe = $ligne["nbe"];
 
 	$req = "SELECT COUNT(*) as nbm FROM matiere";
-	$res = mysql_query($req);
-	$ligne = mysql_fetch_assoc($res);
+	$res = mysqli_query($mysqli, $req);
+	$ligne = mysqli_fetch_array($res);
 	$nbm = $ligne["nbm"];
 
 	$req = "SELECT COUNT(*) as nbn FROM note";
-	$res = mysql_query($req);
-	$ligne = mysql_fetch_assoc($res);
+	$res = mysqli_query($mysqli, $req);
+	$ligne = mysqli_fetch_array($res);
 	$nbn = $ligne["nbn"];
 
 	$p = intval($nbn * 100 / ($nbe * $nbm));

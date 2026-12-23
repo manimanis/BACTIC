@@ -19,13 +19,30 @@
   $produit = $_POST['produit'];
   $qte = intval($_POST['qte']);
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2008_11h');
+  if (
+    $produit !== 'Scanner' &&
+    $produit !== 'Imprimante Laser' &&
+    $produit !== 'Webcam' &&
+    $produit !== 'Souris' &&
+    $produit !== 'Ecran'
+  ) {
+    die("<p>Produit invalide</p>");
+  }
 
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $connexion = mysqli_connect('127.0.0.1', 'root', '', 'tic2008_11h');
+  if (!$connexion) {
+    die("<p>Impossible de se connecter à la base de données</p>");
+  }
+
+  mysqli_set_charset($connexion, 'utf8mb4');
   $query = "SELECT * FROM articles WHERE nom = '$produit'";
-  $res = mysql_query($query);
-  $prod_infos = mysql_fetch_assoc($res);
+  $res = mysqli_query($connexion, $query);
+  $prod_infos = mysqli_fetch_array($res);
+  mysqli_close($connexion);
+  if (!$prod_infos) {
+    die("<p>Produit introuvable</p>");
+  }
 
   $total = $prod_infos['prix_unit'] * $qte;
   ?>

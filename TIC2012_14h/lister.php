@@ -9,37 +9,37 @@
 
 <body>
   <?php
-  mysql_connect("127.0.0.1", "root", "");
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect("127.0.0.1", "root", "", 'tic2012_14h');
 
   // pour bien afficher les caractères accentués
-  mysql_set_charset('utf8');
+  mysqli_set_charset($mysqli, 'utf8mb4');
   
-  mysql_select_db("tic2012_14h");
 
   $pseudo = $_POST['pseudo'];
   $num_sujet = $_POST["num_sujet"];
 
-  $res = mysql_query("SELECT COUNT(*) FROM Membre WHERE pseudo = '$pseudo'");
-  $row = mysql_fetch_array($res);
+  $res = mysqli_query($mysqli, "SELECT COUNT(*) FROM Membre WHERE pseudo = '$pseudo'");
+  $row = mysqli_fetch_array($res);
 
   if ($row[0] == 0) {
     echo '<p class="error">Pseudo Incorrect.</p>';
     die();
   }
 
-  $res = mysql_query("SELECT * 
+  $res = mysqli_query($mysqli, "SELECT *
                     FROM Commentaire 
                     WHERE pseudo = '$pseudo' 
                       AND numsujet = '$num_sujet' 
                     ORDER BY datecom DESC");
 
-  if (mysql_num_rows($res) == 0) {
+  if (mysqli_num_rows($res) == 0) {
     echo '<p class="error">Vous n\'avez pas commenté le sujet sélectionné</p>';
     die();
   }
 
   echo "<table>\n";
-  while ($row = mysql_fetch_array($res)) {
+  while ($row = mysqli_fetch_array($res)) {
     echo "<tr>\n";
     echo "<th>Date</th>\n";
     echo "</tr>\n";

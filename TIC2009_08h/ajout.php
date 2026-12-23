@@ -28,14 +28,14 @@
     if ($ex3_2 == '1') $note += 4;
     if ($ex3_4 == '3') $note += 4;
 
-    mysql_connect('127.0.0.1', 'root', '');
-    mysql_set_charset('utf8');
-    mysql_select_db('tic2009_08h');
+    mysqli_report(MYSQLI_REPORT_OFF);
+    $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2009_08h');
+    mysqli_set_charset($mysqli, 'utf8mb4');
 
     $query = "SELECT * FROM examen WHERE cin = '$cin'";
-    $res = mysql_query($query);
-    if (mysql_num_rows($res) != 0) {
-        $examen = mysql_fetch_assoc($res);
+    $res = mysqli_query($mysqli, $query);
+    if (mysqli_num_rows($res) != 0) {
+        $examen = mysqli_fetch_array($res);
         $cin = $examen['CIN'];
         $nom = $examen['nom'];
         $prenom = $examen['prenom'];
@@ -44,7 +44,7 @@
     } else {
         $query = "INSERT INTO examen (cin, nom, prenom, note)
                   VALUES ('$cin', '$nom', '$prenom', '$note')";
-        $res = mysql_query($query);
+        $res = mysqli_query($mysqli, $query);
         if ($res) {
             echo '<p>Inséré avec succès!</p>';
         } else {

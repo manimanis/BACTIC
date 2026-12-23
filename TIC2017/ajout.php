@@ -14,14 +14,14 @@ $article = $_POST['article'];
 $prixpropose = $_POST['prix_propose'];
 
 // connexion à la base de données
-mysql_connect("127.0.0.1", "root", "");
-mysql_set_charset('utf8');
-mysql_select_db("bd_tic_2017");
+mysqli_report(MYSQLI_REPORT_OFF);
+$mysqli = mysqli_connect("127.0.0.1", "root", "", 'bd_tic_2017');
+mysqli_set_charset($mysqli, 'utf8mb4');
 
 // récupérer les informations sur l'article 
 // sélectionné par l'utilisateur
 $req = "SELECT * FROM article WHERE code = '$article'";
-$r_art = mysql_fetch_assoc(mysql_query($req));
+$r_art = mysqli_fetch_array(mysqli_query($mysqli, $req));
 
 // Prix Proposé < Prix de base
 if ($prixpropose < $r_art['prixbase']) {
@@ -33,10 +33,10 @@ if ($prixpropose < $r_art['prixbase']) {
 $req = "SELECT * 
         FROM client 
         WHERE cin='$cin'";
-$res = mysql_query($req);
+$res = mysqli_query($mysqli, $req);
 
 // Vérifier qu'il s'agisse d'un nouveau client
-$nouv_client = (mysql_num_rows($res) == 0);
+$nouv_client = (mysqli_num_rows($res) == 0);
 
 // Il est certain qu'un nouveau client
 // va déposer une nouvelle offre
@@ -46,14 +46,14 @@ if ($nouv_client) {
     // Insérer le nouveau client
     $req = "INSERT INTO client (cin, nom, prenom, tel) ".
            "VALUES ('$cin', '$nom', '$prenom', '$tel')";
-    mysql_query($req);
+    mysqli_query($mysqli, $req);
 } else {
     // Vérifier si le client existant a déposé une offre
     // pour cet article
     $req = "SELECT * FROM offre WHERE cin = '$cin' AND code = '$article'";
-    $res = mysql_query($req);
+    $res = mysqli_query($mysqli, $req);
     
-    $nouv_offre = (mysql_num_rows($res) == 0);
+    $nouv_offre = (mysqli_num_rows($res) == 0);
 }
 
 
@@ -62,7 +62,7 @@ if ($nouv_offre) {
     // pour ce client
     $req = "INSERT INTO offre (cin, code, prixpropose) ".
            "VALUES ('$cin', '$article', '$prixpropose')";
-    mysql_query($req);
+    mysqli_query($mysqli, $req);
     
     if ($nouv_client) {
         // Première offre pour ce client
@@ -75,7 +75,7 @@ if ($nouv_offre) {
     $req = "UPDATE offre ".
             "SET prixpropose = '$prixpropose' ".
             "WHERE  cin = '$cin' AND code = '$article'";
-    mysql_query($req);
+    mysqli_query($mysqli, $req);
     echo "<p>Mise à jour faite avec succès</p>";
 }
 

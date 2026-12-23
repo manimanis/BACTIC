@@ -9,30 +9,30 @@
 
 <body>
   <?php
-  mysql_connect("127.0.0.1", "root", "");
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect("127.0.0.1", "root", "", 'tic2012_14h');
 
   // pour bien afficher les caractères accentués
-  mysql_set_charset('utf8');
+  mysqli_set_charset($mysqli, 'utf8mb4');
   
-  mysql_select_db("tic2012_14h");
 
   $pseudo = $_POST["pseudo"];
   $contenu = $_POST["contenu"];
   $date = date("Y-m-d H:i;s");
   $num_sujet = $_POST["num_sujet"];
 
-  $res = mysql_query("SELECT COUNT(*) FROM Membre WHERE pseudo = '$pseudo'");
-  $row = mysql_fetch_array($res);
+  $res = mysqli_query($mysqli, "SELECT COUNT(*) FROM Membre WHERE pseudo = '$pseudo'");
+  $row = mysqli_fetch_array($res);
 
   if ($row[0] == 0) {
     echo '<p class="error">Pseudo Incorrect.</p>';
     die();
   }
 
-  mysql_query("INSERT INTO Commentaire (contenu, datecom, pseudo, numsujet) 
+  mysqli_query($mysqli, "INSERT INTO Commentaire (contenu, datecom, pseudo, numsujet)
                VALUES ('$contenu','$date','$pseudo','$num_sujet')");
 
-  if (mysql_affected_rows() == -1) {
+  if (mysqli_affected_rows($mysqli) == -1) {
     echo '<p class="error">L\'insertion des données a échoué.</p>';
   } else {
     echo '<p class="success">Données insérées avec succés.</font></p>';

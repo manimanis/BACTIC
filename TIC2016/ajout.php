@@ -22,25 +22,25 @@
   $aaaa = intval($_POST["aaaa"]);
   $date = sprintf("%04d-%02d-%02d", $aaaa, $mm, $jj);
 
-  mysql_connect('localhost', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2016');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('localhost', 'root', '', 'tic2016');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM spectacle WHERE datespectacle='$date' AND idsalle='$idsalle';";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) != 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) != 0) {
     die("<p>Salle déja occupée à cette date</p>");
   }
 
   $query = "SELECT * FROM spectacle WHERE datespectacle='$date' AND idpiece='$idpiece';";
-  $res2 = mysql_query($query);
-  if (mysql_num_rows($res2) != 0) {
+  $res2 = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res2) != 0) {
     die("<p>Piece déja programmée</p>");
   }
 
   $query = "INSERT INTO spectacle (idpiece, datespectacle, idsalle) 
              VALUES ('$idpiece','$date','$idsalle')";
-  $res = mysql_query($query);
+  $res = mysqli_query($mysqli, $query);
   if ($res) {
     echo "<p>Ajout effectué avec succès.</p>";
   } else {

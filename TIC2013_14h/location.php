@@ -25,20 +25,20 @@
 			die();
 		}
 
-		mysql_connect("127.0.0.1", "root", "");
-		mysql_set_charset('utf8');
-		mysql_select_db("bd_14h_2013");
+		mysqli_report(MYSQLI_REPORT_OFF);
+		$mysqli = mysqli_connect("127.0.0.1", "root", "", 'bd_14h_2013');
+		mysqli_set_charset($mysqli, 'utf8mb4');
 
 		$req = "SELECT *
 		FROM client
 		WHERE ncin = '$ncin'";
-		$res = mysql_query($req);
-		if (mysql_num_rows($res) == 0) {
+		$res = mysqli_query($mysqli, $req);
+		if (mysqli_num_rows($res) == 0) {
 			echo "<p>Numéro de CIN inexistant</p>";
 			die();
 		}
 
-		$client = mysql_fetch_assoc($res);
+		$client = mysqli_fetch_array($res);
 		echo "<ul>";
 		echo "<li><b>Nom & prénom : </b> {$client['nom']} {$client['prenom']}</li>";
 		echo "<li><b>Téléphone : </b> {$client['tel']}</li>";
@@ -47,13 +47,13 @@
 		$req = "SELECT *
 				FROM equipement
 				WHERE ref = '$equip' AND disponible = 'O'";
-		$res = mysql_query($req);
-		if (mysql_num_rows($res) == 0) {
+		$res = mysqli_query($mysqli, $req);
+		if (mysqli_num_rows($res) == 0) {
 			echo "<p>Equipement non disponible</p>";
 			die();
 		}
 
-		$equipement = mysql_fetch_assoc($res);
+		$equipement = mysqli_fetch_array($res);
 		echo "<ul>";
 		echo "<li><b>Libellé : </b> {$equipement['libelle']}</li>";
 		echo "<li><b>Prix/heure : </b> {$equipement['prix_heure']} DT</li>";
@@ -71,8 +71,8 @@
 
 		$req = "INSERT INTO location (ncin_client, ref_equipement, date_loc, date_ret) 
 				VALUES ('$ncin', '$equip', '$date_loc', '$date_ret')";
-		mysql_query($req);
-		if (mysql_affected_rows() == -1) {
+		mysqli_query($mysqli, $req);
+		if (mysqli_affected_rows($mysqli) == -1) {
 			echo "<p>Echec de l'opération</p>";
 			die();
 		}
@@ -80,8 +80,8 @@
 		$req = "UPDATE equipement
 				SET disponible = 'N'
 				WHERE ref = '$equip'";
-		mysql_query($req) or die(mysql_error());
-		if (mysql_affected_rows() == -1) {
+		mysqli_query($mysqli, $req);
+		if (mysqli_affected_rows($mysqli) == -1) {
 			echo "<p>Echec de l'opération</p>";
 			die();
 		}

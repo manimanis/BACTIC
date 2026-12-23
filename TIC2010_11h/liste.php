@@ -16,19 +16,19 @@
 
   $matricule = $_POST['matricule'];
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2010_11h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_11h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM assure WHERE matricule = '$matricule'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     die("Opération échouée: L'assuré '$matricule' n'est pas encore inscrit ou bien vérifier le matricule!");
   }
 
   $query = "SELECT * FROM soin WHERE matricule = '$matricule' ORDER BY datesoin DESC";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     echo ("L'assuré n'a pas encore effectué des soins.");
   }
   ?>
@@ -38,7 +38,7 @@
       <th>Montant</th>
     </tr>
     <?php
-    while ($soin = mysql_fetch_assoc($res)) {
+    while ($soin = mysqli_fetch_array($res)) {
       echo "<tr>";
       echo "<td>" . $soin['datesoin'] . "</td>";
       echo "<td>" . $soin['montantsoin'] . "</td>";

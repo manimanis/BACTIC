@@ -13,15 +13,15 @@
 				<td>Nombre de votes</td>
 			</tr>
 <?php
-mysql_connect("127.0.0.1", "root", "");
-mysql_set_charset('utf8');
-mysql_select_db("tic2012_08h");
+mysqli_report(MYSQLI_REPORT_OFF);
+$mysqli = mysqli_connect("127.0.0.1", "root", "", 'tic2012_08h');
+mysqli_set_charset($mysqli, 'utf8mb4');
 
 $req = "SELECT * FROM eleve WHERE candidat = 'O' ORDER BY niveau, genre, nom, prenom";
-$res = mysql_query($req);
-while ($arr = mysql_fetch_assoc($res)) {
+$res = mysqli_query($mysqli, $req);
+while ($arr = mysqli_fetch_array($res)) {
 	$req1 = "SELECT COUNT(nume) AS nbr FROM vote WHERE numc = '{$arr['num']}'";
-	$nbr = mysql_fetch_assoc(mysql_query($req1)) or die(mysql_error());
+	$nbr = mysqli_fetch_array(mysqli_query($mysqli, $req1));
 	echo "<tr>";
 	echo "<td>".$arr['num']."</td>";
 	echo "<td>".$arr['nom']." ".$arr["prenom"]."</td>";

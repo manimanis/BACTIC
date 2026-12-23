@@ -19,32 +19,32 @@
   $monttrans = doubleval($_POST['monttrans']);
   $numcompte = $_POST['numcompte'];
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2010_08h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_08h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM compte WHERE numcompte = '$numcompte'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     die("<p>Transaction échouée : Numéro de compte incorrect $numcompte</p>");
   }
-  $compte = mysql_fetch_assoc($res);
+  $compte = mysqli_fetch_array($res);
   if (doubleval($compte['solde']) < $monttrans) {
     die("<p>Transaction échouée : Solde insuffisant ({$compte['solde']}) pour retirer la somme $monttrans</p>");
   }
 
   $query = "UPDATE compte SET solde = (solde - $monttrans) WHERE numcompte = '$numcompte'";
-  $res1 = mysql_query($query);
+  $res1 = mysqli_query($mysqli, $query);
   $res2 = FALSE;
   if ($res1) {
     $query = "INSERT INTO transaction (numcompte, datetrans, libelletrans, monttrans)
               VALUES ('$numcompte', '$datetrans', '$libelletrans', '$monttrans')";
-    $res2 = mysql_query($query);
+    $res2 = mysqli_query($mysqli, $query);
   }
 
   $query = "SELECT * FROM compte WHERE numcompte = '$numcompte'";
-  $res = mysql_query($query);
-  $compte = mysql_fetch_assoc($res);
+  $res = mysqli_query($mysqli, $query);
+  $compte = mysqli_fetch_array($res);
   if ($res1 && $res2) {
     echo "<p>Succès de la transaction.</p>";
   }

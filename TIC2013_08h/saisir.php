@@ -25,28 +25,28 @@
 		die();
 	}
 
-	mysql_connect("127.0.0.1", "root", "");
-	mysql_set_charset('utf8');
-	mysql_select_db("bd_8h_2013");
+	mysqli_report(MYSQLI_REPORT_OFF);
+	$mysqli = mysqli_connect("127.0.0.1", "root", "", 'bd_8h_2013');
+	mysqli_set_charset($mysqli, 'utf8mb4');
 
 	$req = "SELECT * FROM eleve WHERE Numero = '$num_eleve'";
-	$res = mysql_query($req);
-	if (mysql_num_rows($res) == 0) {
+	$res = mysqli_query($mysqli, $req);
+	if (mysqli_num_rows($res) == 0) {
 		echo "<p>Elève non inscrit</p>";
 		die();
 	}
 
 	$req = "SELECT * FROM note WHERE NumEleve = '$num_eleve' AND CodeMatiere = '$matiere'";
-	$res = mysql_query($req);
-	if (mysql_num_rows($res) != 0) {
+	$res = mysqli_query($mysqli, $req);
+	if (mysqli_num_rows($res) != 0) {
 		echo "<p>Notes déjà saisies</p>";
 		die();
 	}
 
 	$req = "INSERT INTO note (NumEleve, CodeMatiere, dc, ds)
 			    VALUES ('$num_eleve', '$matiere', '$dc', '$ds')";
-	mysql_query($req);
-	if (mysql_affected_rows() == -1) {
+	mysqli_query($mysqli, $req);
+	if (mysqli_affected_rows($mysqli) == -1) {
 		echo "<p>Erreur d'insertion</p>";
 		die();
 	}

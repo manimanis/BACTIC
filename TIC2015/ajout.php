@@ -12,9 +12,9 @@ if (!isset($_POST['matricule']) || !isset($_POST['nom']) || !isset($_POST['preno
         die("<p>Remplir le formulaire d'ajout d'un pilote convenablement!</p>");
 }
 
-mysql_connect('127.0.0.1', 'root', '');
-mysql_set_charset('utf8');
-mysql_select_db('bd_2015');
+mysqli_report(MYSQLI_REPORT_OFF);
+$mysqli = mysqli_connect('127.0.0.1', 'root', '', 'bd_2015');
+mysqli_set_charset($mysqli, 'utf8mb4');
 
 $matricule = $_POST['matricule'];
 $nom = $_POST['nom'];
@@ -23,7 +23,7 @@ $genre = $_POST['genre'];
 $email = $_POST['email'];
 
 $query = "SELECT COUNT(*) AS nb_pilotes FROM pilote WHERE Matricule = '$matricule'";
-$row = mysql_fetch_assoc(mysql_query($query)) or die(mysql_error());
+$row = mysqli_fetch_array(mysqli_query($mysqli, $query));
 $nb_pilotes = $row['nb_pilotes'];
 if ($nb_pilotes != 0) {
     die("<p>Pilote existant!</p>");
@@ -31,7 +31,7 @@ if ($nb_pilotes != 0) {
 
 $query = "INSERT INTO pilote (matricule, nom, prenom, genre, email)  
           VALUES ('$matricule', '$nom', '$prenom', '$genre', '$email')";
-$res = mysql_query($query);
+$res = mysqli_query($mysqli, $query);
 if ($res) {
     echo "Données insérées avec succès!";
 } else {

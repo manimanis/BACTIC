@@ -22,28 +22,28 @@
 		die();
 	}
 
-	mysql_connect("127.0.0.1", "root", "");
-	mysql_set_charset('utf8');
-	mysql_select_db("bd_8h_2013");
+	mysqli_report(MYSQLI_REPORT_OFF);
+	$mysqli = mysqli_connect("127.0.0.1", "root", "", 'bd_8h_2013');
+	mysqli_set_charset($mysqli, 'utf8mb4');
 
 	$req = "SELECT * FROM eleve WHERE Numero = '$num_eleve'";
-	$res = mysql_query($req);
-	if (mysql_num_rows($res) == 0) {
+	$res = mysqli_query($mysqli, $req);
+	if (mysqli_num_rows($res) == 0) {
 		echo "<p>Elève non inscrit</p>";
 		die();
 	}
-	$eleve = mysql_fetch_assoc($res);
+	$eleve = mysqli_fetch_array($res);
 
 	echo "<p><b>Bulletin de notes de l'élève :</b> {$eleve["NomPrenom"]}</p>";
 
 	$req = "SELECT COUNT(*) as nbm FROM matiere";
-	$res = mysql_query($req);
-	$ligne = mysql_fetch_assoc($res);
+	$res = mysqli_query($mysqli, $req);
+	$ligne = mysqli_fetch_array($res);
 	$nbm = $ligne["nbm"];
 
 	$req = "SELECT COUNT(*) as nbn FROM note WHERE NumEleve = '$num_eleve'";
-	$res = mysql_query($req);
-	$ligne = mysql_fetch_assoc($res);
+	$res = mysqli_query($mysqli, $req);
+	$ligne = mysqli_fetch_array($res);
 	$nbn = $ligne["nbn"];
 
 	if ($nbn != $nbm) {
@@ -55,7 +55,7 @@
 			FROM note AS n, matiere AS m
 			WHERE n.CodeMatiere = m.Code AND NumEleve = '$num_eleve'
 			ORDER BY m.Libelle";
-	$res = mysql_query($req);
+	$res = mysqli_query($mysqli, $req);
 
 	echo "<table border='1'>";
 	echo "<tr>";
@@ -66,7 +66,7 @@
 		"<th>Moyenne</th>" .
 		"<th>Produit</th>";
 	echo "</tr>";
-	while ($ligne = mysql_fetch_assoc($res)) {
+	while ($ligne = mysqli_fetch_array($res)) {
 		echo "<tr>";
 		$moy = sprintf("%0.2f", ($ligne["DS"] * 2 + $ligne["DC"]) / 3);
 		$prod = sprintf("%0.2f", $moy * $ligne["coeff"]);

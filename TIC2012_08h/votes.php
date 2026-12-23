@@ -5,34 +5,34 @@
 	</head>
 	<body>
 <?php
-mysql_connect("127.0.0.1", "root", "");
-mysql_set_charset('utf8');
-mysql_select_db("tic2012_08h");
+mysqli_report(MYSQLI_REPORT_OFF);
+$mysqli = mysqli_connect("127.0.0.1", "root", "", 'tic2012_08h');
+mysqli_set_charset($mysqli, 'utf8mb4');
 
 $num = $_POST['num'];
 $cf = $_POST['cf'];
 $cg = $_POST['cg'];
 
 $req = "SELECT * FROM eleve WHERE num = '$num'";
-$res = mysql_query($req);
-if (mysql_num_rows($res) == 0) {
+$res = mysqli_query($mysqli, $req);
+if (mysqli_num_rows($res) == 0) {
 	echo "<p>Vous n'êtes pas inscrit.</p>";
 	exit;
 }
 
 $req = "SELECT * FROM vote WHERE nume = '$num'";
-$res = mysql_query($req);
-if (mysql_num_rows($res) != 0) {
+$res = mysqli_query($mysqli, $req);
+if (mysqli_num_rows($res) != 0) {
 	echo "<p>Vous avez déjà voté.</p>";
 	exit;
 }
 
 $req = "INSERT INTO vote (nume, numc)
 		VALUES ('$num', '$cf'), ('$num', '$cg')";
-mysql_query($req);
-if (mysql_affected_rows() == -1) {
+mysqli_query($mysqli, $req);
+if (mysqli_affected_rows($mysqli) == -1) {
 	echo "<p>Erreur lors du vote!</p>";
-	echo mysql_error();
+	echo mysqli_error($mysqli);
 } else {
 	echo "Vous avez voté avec succès.";
 }

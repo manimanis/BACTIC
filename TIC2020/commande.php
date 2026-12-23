@@ -18,19 +18,19 @@
   $tel = $_POST['tel'];
   $motpass = $_POST['motpass'];
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2020');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2020');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM client WHERE tel = '$tel' AND motpass = '$motpass'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     echo "<p>N° de téléphone ou mot de passe erroné!</p>";
   } else {
     $datecmd = date('Y-m-d H:i:s');
     $query = "INSERT INTO commande (idpizza, tel, datecmd, qtecmd)
               VALUES ('$idpizza', '$tel', '$datecmd', '$qtecmd')";
-    $res = mysql_query($query);
+    $res = mysqli_query($mysqli, $query);
     if ($res) {
       echo "<p>Opération réussie!</p>";
     } else {

@@ -16,21 +16,21 @@
 
   $typelivre = $_POST['typelivre'];
   
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2010_14h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_14h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   echo "<h2>Type livre : {$typelivre}</h2>";
 
   $query = "SELECT *
             FROM livre AS l INNER JOIN emprunt AS e ON l.numlivre = e.numlivre
             WHERE typelivre = '$typelivre'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     echo "<p>Aucun livre n'a été emprunté de cette catégorie!</p>";
   }
 
-  while ($livre = mysql_fetch_assoc($res)) {
+  while ($livre = mysqli_fetch_array($res)) {
     echo "<h3>{$livre['titrelivre']}</h3>";
     echo "<p><b>Numéro livre</b>: {$livre['numlivre']}</p>";
     echo "<p><b>Titre livre</b>: {$livre['titrelivre']}</p>";
@@ -40,8 +40,8 @@
               FROM emprunt 
               WHERE numlivre = '{$livre['numlivre']}' 
               GROUP BY numlivre";
-    $res1 = mysql_query($query);
-    $emprunt = mysql_fetch_assoc($res1);
+    $res1 = mysqli_query($mysqli, $query);
+    $emprunt = mysqli_fetch_array($res1);
     echo "<p><b>Exemplaires empruntés</b>: {$emprunt['nbremprunte']}</p>";
   }  
   ?>

@@ -17,16 +17,16 @@
   $motpasse = $_POST['motpasse'];
   $numcompte = $_POST['numcompte'];
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2010_08h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_08h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM compte WHERE numcompte = '$numcompte'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) == 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) == 0) {
     $compte_ok = FALSE;
   } else {
-    $compte = mysql_fetch_assoc($res);
+    $compte = mysqli_fetch_array($res);
     $compte_ok = $compte['motpasse'] == $motpasse;
   }
   if (!$compte_ok) {
@@ -34,12 +34,12 @@
   }
   
   $query = "SElECT * FROM transaction WHERE numcompte = '$numcompte'";
-  $res = mysql_query($query);
+  $res = mysqli_query($mysqli, $query);
   ?>
   <p><b>Numéro de compte : </b> <?php echo $compte['numcompte']; ?></p>
   <p><b>Nom & Prénom : </b> <?php echo $compte['nomprenom']; ?></p>
   <?php
-  if (mysql_num_rows($res) == 0) {
+  if (mysqli_num_rows($res) == 0) {
     echo "<p>Aucune transaction actuellement!</p>";
   } else {
   ?>
@@ -51,7 +51,7 @@
       <th>Montant</th>
     </tr>
   <?php 
-    while ($trans = mysql_fetch_assoc($res)) {
+    while ($trans = mysqli_fetch_array($res)) {
       echo "<tr>";
       echo "<td>" . $trans['idtrans'] . "</td>";
       echo "<td>" . $trans['datetrans'] . "</td>";

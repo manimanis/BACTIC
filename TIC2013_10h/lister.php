@@ -26,15 +26,15 @@
 			die();
 		}
 
-		mysql_connect("127.0.0.1", "root", "");
-		mysql_set_charset('utf8');
-		mysql_select_db("bd_10h_2013");
+		mysqli_report(MYSQLI_REPORT_OFF);
+		$mysqli = mysqli_connect("127.0.0.1", "root", "", 'bd_10h_2013');
+		mysqli_set_charset($mysqli, 'utf8mb4');
 
 		$req = "SELECT *
 			FROM offre
 			WHERE domaine_offre = '$domaine' OR ville_entreprise = '$ville'";
-		$res = mysql_query($req);
-		if (mysql_num_rows($res) == 0) {
+		$res = mysqli_query($mysqli, $req);
+		if (mysqli_num_rows($res) == 0) {
 			echo "<p>Désolé, il n'y a pas d'offres pour ce domaine et/ou cette ville</p>";
 			echo "<p><a href='menu.html'>Retour</a></p>";
 			die();
@@ -49,7 +49,7 @@
 		echo "<td>Villes</td>";
 		echo "</tr>";
 
-		while ($offre = mysql_fetch_assoc($res)) {
+		while ($offre = mysqli_fetch_array($res)) {
 			echo "<tr>";
 			echo "<td>{$offre['ref']}</td>";
 			echo "<td>{$offre['libelle_entreprise']}</td>";

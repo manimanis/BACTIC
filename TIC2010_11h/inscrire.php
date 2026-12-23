@@ -22,15 +22,15 @@
   $typeassurance = $_POST['typeassurance'];
   $nbrenfant = intval($_POST['nbrenfant']);
 
-  mysql_connect('127.0.0.1', 'root', '');
-  mysql_set_charset('utf8');
-  mysql_select_db('tic2010_11h');
+  mysqli_report(MYSQLI_REPORT_OFF);
+  $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_11h');
+  mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM assure WHERE matricule = '$matricule' OR ncin = '$ncin'";
-  $res = mysql_query($query);
-  if (mysql_num_rows($res) != 0) {
+  $res = mysqli_query($mysqli, $query);
+  if (mysqli_num_rows($res) != 0) {
     echo ("<p>Transaction échouée : Numéro de matricule '$matricule' et/ou le numéro CIN '$ncin' déjà utilisées</p>");
-    while ($abonne = mysql_fetch_assoc($res)) {
+    while ($abonne = mysqli_fetch_array($res)) {
       echo "<p><b>Matricule</b>: {$abonne['matricule']}</p>";
       echo "<p><b>N° CIN</b>: {$abonne['ncin']}</p>";
       echo "<p><b>Nom & Prénom</b>: {$abonne['nom']} {$abonne['prenom']}</p>";
@@ -43,7 +43,7 @@
   
   $query = "INSERT INTO assure (matricule, ncin, nom, prenom, etatcivil, typeassurance, nbrenfant)
             VALUES ('$matricule', '$ncin', '$nom', '$prenom', '$etatcivil', '$typeassurance', '$nbrenfant')";
-  $res1 = mysql_query($query);
+  $res1 = mysqli_query($mysqli, $query);
   if ($res1) {
     echo "<p>L'abonné est inséré avec succès!</p>";
   } else {
