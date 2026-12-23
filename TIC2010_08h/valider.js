@@ -46,7 +46,7 @@ function estDate(ch) {
 
 function estNumerique(ch) {
     for (var i = 0; i < ch.length; i++) {
-        var c = ch.charAt(i);
+        var c = ch.substring(i, i + 1);
         var v = (c >= '0' && c <= '9');
         if (!v) return false;
     }
@@ -54,10 +54,10 @@ function estNumerique(ch) {
 }
 
 function validerSaisie() {
-    var datetrans = document.f.datetrans.value;
-    var numcompte = document.f.numcompte.value;
-    var libelletrans = document.f.libelletrans.value;
-    var monttrans = document.f.monttrans.value;
+    var datetrans = document.getElementById('datetrans').value;
+    var numcompte = document.getElementById('numcompte').value;
+    var libelletrans = document.getElementById('libelletrans').value;
+    var monttrans = document.getElementById('monttrans').value;
 
     if (!estDate(datetrans)) {
         alert('Entrer une date valide au format jj/mm/aaaa!');
@@ -83,8 +83,8 @@ function validerSaisie() {
 }
 
 function validerLister() {
-    var numcompte = document.f.numcompte.value;
-    var motpasse = document.f.motpasse.value;
+    var numcompte = document.getElementById('numcompte').value;
+    var motpasse = document.getElementById('motpasse').value;
 
     if (numcompte.length != 20 || !estNumerique(numcompte)) {
         alert('Entrer un numéro de compte composé de 20 chiffres!');

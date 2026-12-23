@@ -7,11 +7,11 @@ $h = $_POST['h'];
 $acc = $_POST['acc'];
 $rest = $_POST['rest'];
 // Extra piscine couverte
-$pc = (isset($_POST['pc'])) ? intval($_POST['pc']) : 0; 
+$pc = (isset($_POST['pc'])) ? (int)($_POST['pc']) : 0;
 // Extra Plage Privée
-$pp = (isset($_POST['pp'])) ? intval($_POST['pp']) : 0;
+$pp = (isset($_POST['pp'])) ? (int)($_POST['pp']) : 0;
 // Extra Couveture Wifi
-$cw = (isset($_POST['cw'])) ? intval($_POST['cw']) : 0;
+$cw = (isset($_POST['cw'])) ? (int)($_POST['cw']) : 0;
 // Note Extra
 $ne = $pc + $pp + $cw; 
 $date = date('Y-m-d');

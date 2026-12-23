@@ -18,7 +18,7 @@
 		}
 
 		$ncin = $_POST["ncin"];
-		$ref = intval($_POST["ref"]);
+		$ref = (int)($_POST["ref"]);
 
 		if ($ncin == "" || $ref <= 0) {
 			echo "<p>Tous les champs sont obligatoires</p>";

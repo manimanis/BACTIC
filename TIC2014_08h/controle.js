@@ -1,6 +1,6 @@
 function estNumerique(ch) {
   for (var i = 0; i < ch.length; i++) {
-    var c = ch.charAt(i);
+    var c = ch.substring(i, i + 1);
     var v = (c >= '0' && c <= '9');
     if (!v) return false;
   }
@@ -9,7 +9,7 @@ function estNumerique(ch) {
 
 function estAlpha(ch) {
   for (var i = 0; i < ch.length; i++) {
-    var c = ch.charAt(i);
+    var c = ch.substring(i, i + 1);
     var v = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     if (!v) return false;
   }
@@ -17,9 +17,9 @@ function estAlpha(ch) {
 }
 
 function verif_ajout() {
-  var mat = document.f.mat.value;
-  var nom = document.f.nom.value;
-  var prenom = document.f.prenom.value;
+  var mat = document.getElementById('mat').value;
+  var nom = document.getElementById('nom').value;
+  var prenom = document.getElementById('prenom').value;
 
   if (isNaN(mat) || mat.length != 4 || !estNumerique(mat)) {
     alert('Indiquer un matricule de 4 chiffres!');
@@ -40,9 +40,9 @@ function verif_ajout() {
 }
 
 function verif_consultation() {
-  var mat = document.f.mat.value;
-  var detailcons = document.f.detailcons.value;
-  var nbjours = document.f.nbjours.value;
+  var mat = document.getElementById('mat').value;
+  var detailcons = document.getElementById('detailcons').value;
+  var nbjours = document.getElementById('nbjours').value;
 
   if (isNaN(mat) || mat.length != 4 || !estNumerique(mat)) {
     alert('Indiquer un matricule de 4 chiffres!');

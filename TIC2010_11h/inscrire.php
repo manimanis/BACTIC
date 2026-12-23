@@ -20,7 +20,7 @@
   $prenom = $_POST['prenom'];
   $etatcivil = $_POST['etatcivil'];
   $typeassurance = $_POST['typeassurance'];
-  $nbrenfant = intval($_POST['nbrenfant']);
+  $nbrenfant = (int)($_POST['nbrenfant']);
 
   mysqli_report(MYSQLI_REPORT_OFF);
   $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_11h');

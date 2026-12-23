@@ -26,10 +26,10 @@ function estMatricule(ch) {
 }
 
 function verif() {
-  var num_cin = document.f.num_cin.value;
-  var nom = document.f.nom.value;
-  var prenom = document.f.prenom.value;
-  var matricule_voit = document.f.matricule_voit.value;
+  var num_cin = document.getElementById('num_cin').value;
+  var nom = document.getElementById('nom').value;
+  var prenom = document.getElementById('prenom').value;
+  var matricule_voit = document.getElementById('matricule_voit').value;
 
   if (!estCIN(num_cin)) {
     alert('Indiquer votre numéro de CIN!');

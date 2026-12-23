@@ -8,11 +8,11 @@ function checkedRadio(radio) {
 }
 
 function verif_inscription() {
-  var num = document.f.num.value;
-  var nom = document.f.nom.value;
-  var prenom = document.f.prenom.value;
-  var genre = checkedRadio(document.f.genre);
-  var niv = document.f.niv.value;
+  var num = document.getElementById('num').value;
+  var nom = document.getElementById('nom').value;
+  var prenom = document.getElementById('prenom').value;
+  var genre = checkedRadio(document.getElementsByName('genre'));
+  var niv = document.getElementById('niv').value;
 
   if (num.length != 4 || isNaN(num) || !estNumerique(num)) {
     alert("Donner un numéro composé de 4 chiffres.");
@@ -43,9 +43,9 @@ function verif_inscription() {
 }
 
 function verif_votes() {
-  var num = document.f.num.value;
-  var cf = checkedRadio(document.f.cf);
-  var cg = checkedRadio(document.f.cg);
+  var num = document.getElementById('num').value;
+  var cf = checkedRadio(document.getElementsByName('cf'));
+  var cg = checkedRadio(document.getElementsByName('cg'));
 
   if (num.length != 4 || isNaN(num) || !estNumerique(num)) {
     alert("Donner un numéro composé de 4 chiffres.");
@@ -62,7 +62,7 @@ function verif_votes() {
 
 function estAlpha(ch) {
   for (var i = 0; i < ch.length; i++) {
-    var c = ch.charAt(i);
+    var c = ch.substring(i, i + 1);
     var v = (c >= 'a' && c <= 'z') ||
       (c >= 'A' && c <= 'Z') ||
       (c == ' ');
@@ -73,7 +73,7 @@ function estAlpha(ch) {
 
 function estNumerique(ch) {
   for (var i = 0; i < ch.length; i++) {
-    var c = ch.charAt(i);
+    var c = ch.substring(i, i + 1);
     var v = (c >= '0' && c <= '9');
     if (!v) return false;
   }

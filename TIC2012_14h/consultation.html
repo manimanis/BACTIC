@@ -8,8 +8,8 @@
     function verif() {
       var pseudo, sujet, contenu;
 
-      pseudo = document.f.pseudo.value;
-      sujet = document.f.num_sujet.selectedIndex;
+      pseudo = document.getElementById('pseudo').value;
+      sujet = document.getElementById('num_sujet').selectedIndex;
 
       if (pseudo.length < 6) {
         alert("Le pseudo doit être composé d'au moins 6 caractères");
@@ -35,12 +35,12 @@
       <table id="table1">
         <tr>
           <td>Pseudo</td>
-          <td><input type="password" name="pseudo" size="20"></td>
+          <td><input type="password" name="pseudo" size="20" id="pseudo"></td>
         </tr>
         <tr>
           <td>Sujet</td>
           <td>
-						<select size="1" name="num_sujet">
+						<select size="1" name="num_sujet" id="num_sujet">
 							<option value="-1">Sélectionner le sujet</option>
 							<option value="1">Les enregistrements et les fichiers</option>
 							<option value="2">La récursivité</option>

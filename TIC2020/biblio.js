@@ -1,6 +1,6 @@
 function estNumerique(ch) {
   for (var i = 0; i < ch.length; i++) {
-    var c = ch.charAt(i);
+    var c = ch.substring(i, i + 1);
     var v = (c >= '0' && c <= '9');
     if (!v) return false;
   }
@@ -9,7 +9,7 @@ function estNumerique(ch) {
 
 function estAlphabetique(ch) {
   for (var i = 0; i < ch.length; i++) {
-    var c = ch.charAt(i);
+    var c = ch.substring(i, i + 1);
     var v = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
     if (!v) return false;
   }
@@ -17,7 +17,7 @@ function estAlphabetique(ch) {
 }
 
 function estTelephone(ch) {
-  return ch.length == 8 && estNumerique(ch) && ch.charAt(0) > '1';
+  return ch.length == 8 && estNumerique(ch) && ch.substring(0, 0 + 1) > '1';
 }
 
 function estMotPasse(ch) {
@@ -25,12 +25,12 @@ function estMotPasse(ch) {
 }
 
 function verif1() {
-  var nom = document.f.nom.value;
-  var prenom = document.f.prenom.value;
-  var tel = document.f.tel.value;
-  var adresse = document.f.adresse.value;
-  var motpass = document.f.motpass.value;
-  var motpass2 = document.f.motpass2.value;
+  var nom = document.getElementById('nom').value;
+  var prenom = document.getElementById('prenom').value;
+  var tel = document.getElementById('tel').value;
+  var adresse = document.getElementById('adresse').value;
+  var motpass = document.getElementById('motpass').value;
+  var motpass2 = document.getElementById('motpass2').value;
 
   if (nom.length < 3 || !estAlphabetique(nom)) {
     alert("Le nom doit être composé d'au minimum 3 lettres alphabétiques.");
@@ -67,10 +67,10 @@ function verif1() {
 
 
 function verif2() {
-  var idpizza = document.f.idpizza.value;
-  var qtecmd = parseInt(document.f.qtecmd.value);
-  var tel = document.f.tel.value;
-  var motpass = document.f.motpass.value;
+  var idpizza = document.getElementById('idpizza').value;
+  var qtecmd = parseInt(document.getElementById('qtecmd').value);
+  var tel = document.getElementById('tel').value;
+  var motpass = document.getElementById('motpass').value;
 
   if (idpizza == '') {
     alert("Sélectionner le type du pizza.");

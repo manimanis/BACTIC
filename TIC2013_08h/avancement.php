@@ -28,7 +28,7 @@
 	$ligne = mysqli_fetch_array($res);
 	$nbn = $ligne["nbn"];
 
-	$p = intval($nbn * 100 / ($nbe * $nbm));
+	$p = (int)($nbn * 100 / ($nbe * $nbm));
 
 	echo "<p><b>Pourcentage d'avancement :</b> $p%</p>";
 	?>

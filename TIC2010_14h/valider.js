@@ -1,6 +1,6 @@
 function estNumerique(ch) {
     for (var i = 0; i < ch.length; i++) {
-        var c = ch.charAt(i);
+        var c = ch.substring(i, i + 1);
         var v = (c >= '0' && c <= '9');
         if (!v) return false;
     }
@@ -8,7 +8,7 @@ function estNumerique(ch) {
 }
 
 function estNumLivre(ch) {
-    return ch.length == 5 && estNumerique(ch.substr(1)) && (ch.charAt(0) >= 'A' || ch.charAt(0) <= 'Z');
+    return ch.length == 5 && estNumerique(ch.substring(1)) && (ch.substring(0, 0 + 1) >= 'A' || ch.substring(0, 0 + 1) <= 'Z');
 }
 
 function checkedRadio(radio) {
@@ -21,14 +21,14 @@ function checkedRadio(radio) {
 }
 
 function estCIN(ch) {
-    return ch.length == 8 && estNumerique(ch) && (ch.charAt(0) == '0' || ch.charAt(0) == '1');
+    return ch.length == 8 && estNumerique(ch) && (ch.substring(0, 0 + 1) == '0' || ch.substring(0, 0 + 1) == '1');
 }
 
 function verif1() {
-    var numlivre = document.f.numlivre.value;
-    var typelivre = document.f.typelivre.value;
-    var titrelivre = document.f.titrelivre.value;
-    var nbrexemplaires = document.f.nbrexemplaires.value;
+    var numlivre = document.getElementById('numlivre').value;
+    var typelivre = document.getElementById('typelivre').value;
+    var titrelivre = document.getElementById('titrelivre').value;
+    var nbrexemplaires = document.getElementById('nbrexemplaires').value;
 
     if (!estNumLivre(numlivre)) {
         alert('Entrer un numéro de livre de 5 caractères commençant par une lettre majuscule!');
@@ -101,9 +101,9 @@ function estDate(ch) {
 }
 
 function verif2() {
-    var cin = document.f.cin.value;
-    var dateemprunt = document.f.dateemprunt.value;
-    var numlivre = document.f.numlivre.value;
+    var cin = document.getElementById('cin').value;
+    var dateemprunt = document.getElementById('dateemprunt').value;
+    var numlivre = document.getElementById('numlivre').value;
 
     if (!estCIN(cin)) {
         alert('Entrer un numéro de CIN valide!');
@@ -124,7 +124,7 @@ function verif2() {
 }
 
 function verif3() {
-    var typelivre = checkedRadio(document.f.typelivre);
+    var typelivre = checkedRadio(document.getElementsByName('typelivre'));
 
     if (typelivre == '') {
         alert('Sélectionner le type de livre!');

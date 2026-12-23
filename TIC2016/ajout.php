@@ -17,10 +17,10 @@
 
   $idpiece = $_POST["idpiece"];
   $idsalle = $_POST["idsalle"];
-  $jj = intval($_POST["jj"]);
-  $mm = intval($_POST["mm"]);
-  $aaaa = intval($_POST["aaaa"]);
-  $date = sprintf("%04d-%02d-%02d", $aaaa, $mm, $jj);
+  $jj = (int)($_POST["jj"]);
+  $mm = (int)($_POST["mm"]);
+  $aaaa = (int)($_POST["aaaa"]);
+  $date = substr('0000' . $aaaa, -4) . '-' . substr('00' . $mm, -2) . '-' . substr('00' . $jj, -2);
 
   mysqli_report(MYSQLI_REPORT_OFF);
   $mysqli = mysqli_connect('localhost', 'root', '', 'tic2016');

@@ -4,7 +4,7 @@ function verifCIN(ncin) {
 		return false;
 	}
 
-	if (ncin.length != 8 || isNaN(ncin) || (ncin.charAt(0) != '0' && ncin.charAt(0) != '1')) {
+	if (ncin.length != 8 || isNaN(ncin) || (ncin.substring(0, 0 + 1) != '0' && ncin.substring(0, 0 + 1) != '1')) {
 		alert("La carte d'identité doit être formée par 8 chiffres et doit commencer par 0 ou 1");
 		return false;
 	}
@@ -16,7 +16,7 @@ function verifNomVille(nville) {
 		return false;
 	}
 
-	if (nville.length < 4 || nville.charAt(0) < 'A' || nville.charAt(0) > 'Z') {
+	if (nville.length < 4 || nville.substring(0, 0 + 1) < 'A' || nville.substring(0, 0 + 1) > 'Z') {
 		alert("Le nom de ville doit commencer par une lettre majuscule");
 		return false;
 	}
@@ -38,8 +38,8 @@ function verifReference(ref) {
 }
 
 function verifForm1() {
-	var ncin = document.f.ncin.value;
-	var nville = document.f.nville.value;
+	var ncin = document.getElementById('ncin').value;
+	var nville = document.getElementById('nville').value;
 
 	if (ncin.length == 0) {
 		alert('Veuillez indiquer votre numéro de CIN!');
@@ -57,8 +57,8 @@ function verifForm1() {
 function verifForm2() {
 	var domaine, ville;
 	
-	domaine = document.f.domaine.value;
-	ville = document.f.ville.value;
+	domaine = document.getElementById('domaine').value;
+	ville = document.getElementById('ville').value;
 	
 	if (domaine == '' && ville == '') {
 		alert("Veuillez remplir au moins un champ");
@@ -75,8 +75,8 @@ function verifForm2() {
 function verifForm3(elem) {
 	var ncin, ref;
 	
-	ncin = document.f.ncin.value;
-	ref = document.f.ref.value;
+	ncin = document.getElementById('ncin').value;
+	ref = document.getElementById('ref').value;
 
 	if (ncin.length == 0) {
 		alert('Veuillez indiquer votre numéro de CIN!');

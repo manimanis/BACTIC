@@ -12,7 +12,7 @@
         die("<p>Utiliser le formulaire pour accéder à cette page</p>");
     }
 
-    $cin = intval($_POST['cin']);
+    $cin = (int)($_POST['cin']);
     $nom = $_POST['nom'];
     $prenom = $_POST['prenom'];
     $ex1 = $_POST['ex1'];

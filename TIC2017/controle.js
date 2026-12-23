@@ -2,7 +2,7 @@
     var i;
     for (i = 0; i < str.length; i++) {
         var c, v;
-        c = str.charAt(i);
+        c = str.substring(i, i + 1);
         v = (c >= 'a') && (c <= 'z') ||
             (c >= 'A') && (c <= 'Z') ||
             (c == ' ');
@@ -18,7 +18,7 @@ function espaces(ch) {
     do {
         // Sauter tous les espaces
         while (i < ch.length && 
-               ch.charAt(i) == ' ') i++;
+               ch.substring(i, i + 1) == ' ') i++;
 
         // Nouveau mot ?
         if (i < ch.length) {
@@ -30,13 +30,13 @@ function espaces(ch) {
             
             // Mettre le premier caractère du mot en majuscules
             // puis passer au caractère suivant
-            ch1 += ch.charAt(i).toUpperCase();
+            ch1 += ch.substring(i, i + 1).toUpperCase();
             i++;
 
             // Ajouter les autres caractères du mot
             while (i < ch.length && 
-                   ch.charAt(i) != ' ') {
-                ch1 += ch.charAt(i);
+                   ch.substring(i, i + 1) != ' ') {
+                ch1 += ch.substring(i, i + 1);
                 i++;
             }
         }
@@ -46,15 +46,15 @@ function espaces(ch) {
 }
 
 function verif() {
-    var cin = document.f.cin.value;
-    var nom = document.f.nom.value;
-    var prenom = document.f.prenom.value;
-    var tel = document.f.tel.value;
-    var article = document.f.article.selectedIndex;
-    var prix_propose = parseInt(document.f.prix_propose.value);
+    var cin = document.getElementById('cin').value;
+    var nom = document.getElementById('nom').value;
+    var prenom = document.getElementById('prenom').value;
+    var tel = document.getElementById('tel').value;
+    var article = document.getElementById('article').selectedIndex;
+    var prix_propose = parseInt(document.getElementById('prix_propose').value);
     
     if (cin.length != 8 || isNaN(cin) || 
-        (cin.charAt(0) != '0' && cin.charAt(0) != '1')) {
+        (cin.substring(0, 0 + 1) != '0' && cin.substring(0, 0 + 1) != '1')) {
         alert("CIN est un nombre de 8 chiffres commençant par 0 ou 1");
         return false;
     }
@@ -69,7 +69,7 @@ function verif() {
         return false;
     }
     
-    if (tel.length != 8 || isNaN(tel) || tel.charAt(0) == '0') {
+    if (tel.length != 8 || isNaN(tel) || tel.substring(0, 0 + 1) == '0') {
         alert("Téléphone est un nombre de 8 chiffres ne commençant pas par 0");
         return false;
     }

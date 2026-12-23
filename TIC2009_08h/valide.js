@@ -12,14 +12,14 @@ function selectedRadio(radio) {
 }
 
 function valide() {
-    var cin = document.f.cin.value;
-    var nom = document.f.nom.value;
-    var prenom = document.f.prenom.value;
+    var cin = document.getElementById('cin').value;
+    var nom = document.getElementById('nom').value;
+    var prenom = document.getElementById('prenom').value;
 
-    var ex2 = selectedRadio(document.f.ex2);
-    var ex3_1 = document.f.ex3_1.value;
-    var ex3_2 = document.f.ex3_2.value;
-    var ex3_4 = document.f.ex3_4.value;
+    var ex2 = selectedRadio(document.getElementsByName('ex2'));
+    var ex3_1 = document.getElementById('ex3_1').value;
+    var ex3_2 = document.getElementById('ex3_2').value;
+    var ex3_4 = document.getElementById('ex3_4').value;
 
     if (!estCIN(cin)) {
         alert('Entrer un CIN valide composé de 8 chiffres!');

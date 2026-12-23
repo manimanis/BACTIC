@@ -1,10 +1,10 @@
 function calc_sommediv() {
-  var n = parseInt(document.f.n.value);
+  var n = parseInt(document.getElementById('n').value);
   if (isNaN(n) || n <= 1) {
     alert("Veuillez saisir un entier > 1!");
     return;
   }
-  document.f.res.value = sommediv(n);
+  document.getElementById('res').value = sommediv(n);
 }
 
 function sommediv(n) {
@@ -19,13 +19,13 @@ function sommediv(n) {
 
 
 function calc_nbresamis(mini, maxi) {
-  var b_inf = parseInt(document.f.b_inf.value);
-  var b_sup = parseInt(document.f.b_sup.value);
+  var b_inf = parseInt(document.getElementById('b_inf').value);
+  var b_sup = parseInt(document.getElementById('b_sup').value);
   if (isNaN(b_inf) || isNaN(b_sup) || b_sup <= b_inf || b_inf < mini || b_sup > maxi) {
     alert("Saisie non valide!");
     return;
   }
-  document.f.res.value = nbres_amis(b_inf, b_sup);
+  document.getElementById('res').value = nbres_amis(b_inf, b_sup);
 }
 
 function nbres_amis(b_inf, b_sup) {

@@ -6,11 +6,11 @@ function estNumTel(ch) {
 }
 
 function verif() {
-  var nom_prenom = document.f.nom_prenom.value;
-  var age = parseInt(document.f.age.value);
-  var diplome = document.f.diplome.value;
-  var specialite = document.f.specialite.value;;
-  var tel = document.f.tel.value;
+  var nom_prenom = document.getElementById('nom_prenom').value;
+  var age = parseInt(document.getElementById('age').value);
+  var diplome = document.getElementById('diplome').value;
+  var specialite = document.getElementById('specialite').value;;
+  var tel = document.getElementById('tel').value;
 
   if (nom_prenom == '') {
     alert('Indiquer votre nom et prénom!');

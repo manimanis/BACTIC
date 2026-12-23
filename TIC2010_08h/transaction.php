@@ -16,7 +16,7 @@
 
   $datetrans = substr($_POST["datetrans"],6) .'-' . substr($_POST["datetrans"], 3, 2) . '-' . substr($_POST["datetrans"], 0, 2);
   $libelletrans = $_POST['libelletrans'];
-  $monttrans = doubleval($_POST['monttrans']);
+  $monttrans = (float)($_POST['monttrans']);
   $numcompte = $_POST['numcompte'];
 
   mysqli_report(MYSQLI_REPORT_OFF);
@@ -29,7 +29,7 @@
     die("<p>Transaction échouée : Numéro de compte incorrect $numcompte</p>");
   }
   $compte = mysqli_fetch_array($res);
-  if (doubleval($compte['solde']) < $monttrans) {
+  if ((float)($compte['solde']) < $monttrans) {
     die("<p>Transaction échouée : Solde insuffisant ({$compte['solde']}) pour retirer la somme $monttrans</p>");
   }
 

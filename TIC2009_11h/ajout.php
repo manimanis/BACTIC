@@ -16,7 +16,7 @@
   }
 
   $nom_prenom = $_POST['nom_prenom'];
-  $age = intval($_POST['age']);
+  $age = (int)($_POST['age']);
   $diplome = $_POST['diplome'];
   $specialite = $_POST['specialite'];
   $tel = $_POST['tel'];

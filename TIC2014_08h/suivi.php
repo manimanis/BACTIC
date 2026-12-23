@@ -11,7 +11,7 @@
 <body>
   <h1>Liste des consultations</h1>
   <?php
-  $maintenant = mktime();
+  $maintenant = time();
   $datecons = date("Y-m-d", $maintenant);
   
   mysqli_report(MYSQLI_REPORT_OFF);

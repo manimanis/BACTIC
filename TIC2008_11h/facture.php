@@ -17,7 +17,7 @@
 
   $nom_prenom = $_POST['nom_prenom'];
   $produit = $_POST['produit'];
-  $qte = intval($_POST['qte']);
+  $qte = (int)($_POST['qte']);
 
   if (
     $produit !== 'Scanner' &&

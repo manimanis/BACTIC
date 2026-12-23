@@ -17,8 +17,8 @@
 
   $mat = $_POST["mat"];
   $detailcons = $_POST["detailcons"];
-  $nbjours = intval($_POST["nbjours"]);
-  $maintenant = mktime();
+  $nbjours = (int)($_POST["nbjours"]);
+  $maintenant = time();
   $datecons = date("Y-m-d", $maintenant);
   $daterdv = NULL;
   if ($nbjours > 0) {

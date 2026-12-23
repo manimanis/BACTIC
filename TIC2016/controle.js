@@ -1,6 +1,6 @@
 function annee() {
 	var dt = new Date();
-	document.f.aaaa.value = dt.getFullYear();
+	document.getElementById('aaaa').value = dt.getFullYear();
 }
 
 function estBissextile(a) {
@@ -38,11 +38,11 @@ function estDate(jj, mm, aaaa) {
 }
 
 function verif() {
-  var idpiece = document.f.idpiece.value;
-  var idsalle = document.f.idsalle.value;
-  var jj = parseInt(document.f.jj.value);
-  var mm = parseInt(document.f.mm.value);
-  var aaaa = parseInt(document.f.aaaa.value);
+  var idpiece = document.getElementById('idpiece').value;
+  var idsalle = document.getElementById('idsalle').value;
+  var jj = parseInt(document.getElementById('jj').value);
+  var mm = parseInt(document.getElementById('mm').value);
+  var aaaa = parseInt(document.getElementById('aaaa').value);
 
 	if (idpiece == '') {
 		alert("Sélectionner une pièce!");

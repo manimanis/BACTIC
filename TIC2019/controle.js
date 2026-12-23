@@ -26,7 +26,7 @@ function est_alpha(ch) {
         return false;
     }
     for (var i = 0; i < ch.length; i++) {
-        var c = ch.charAt(i);
+        var c = ch.substring(i, i + 1);
         var v = (c >= 'A' && c <= 'Z') ||
                 (c >= 'a' && c <= 'z') ||
                 (c >= '0' && c <= '9');
@@ -42,7 +42,7 @@ function mdp_valide(ch) {
 
     var cmaj = 0, cmin = 0, cchi = 0;
     for (var i = 0; i < ch.length; i++) {
-        var c = ch.charAt(i);
+        var c = ch.substring(i, i + 1);
         if (c >= 'A' && c <= 'Z') cmaj++;
         if (c >= 'a' && c <= 'z') cmin++;
         if (c >= '0' && c <= '9') cchi++;
@@ -55,12 +55,12 @@ function mdp_valide(ch) {
 }
 
 function test() {
-    var mail = document.f.mail.value;
-    var mdp = document.f.mdp.value;
-    var genre = document.f.genre.value;
-    var q1 = document.f.q1;
-    var q2 = document.f.q2;
-    var q3 = document.f.q3;
+    var mail = document.getElementById('mail').value;
+    var mdp = document.getElementById('mdp').value;
+    var genre = document.getElementById('genre').value;
+    var q1 = document.getElementsByName('q1');
+    var q2 = document.getElementsByName('q2');
+    var q3 = document.getElementsByName('q3');
     var r1 = '', r2 = '', r3 = '';
 
     if (!email_valide(mail)) {
@@ -108,7 +108,7 @@ function test() {
 }
 
 function test2() {
-    var nums = document.f.nums.value;
+    var nums = document.getElementById('nums').value;
 
     if (nums == '0') {
         alert("Veuillez sélectionner un thème!");

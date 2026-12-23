@@ -18,7 +18,7 @@
     $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'bd2019');
     mysqli_set_charset($mysqli, 'utf8mb4');
 
-    $nums = intval($_POST['nums']);
+    $nums = (int)($_POST['nums']);
     $today = date('Y-m-d');
 
     /* Déterminer si le sondage a été bien lancé */

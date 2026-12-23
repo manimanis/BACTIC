@@ -17,7 +17,7 @@
   $numlivre = $_POST['numlivre'];
   $typelivre = $_POST['typelivre'];
   $titrelivre = $_POST['titrelivre'];
-  $nbrexemplaires = intval($_POST['nbrexemplaires']);
+  $nbrexemplaires = (int)($_POST['nbrexemplaires']);
 
   mysqli_report(MYSQLI_REPORT_OFF);
   $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2010_14h');

@@ -1,9 +1,9 @@
 function ok() {
-    var nom = document.f.nom.value;
-    var prenom = document.f.prenom.value;
-    var age = parseInt(document.f.age.value);
-    var pays = document.f.pays.value;
-    var impressions = document.f.impressions.value;
+    var nom = document.getElementById('nom').value;
+    var prenom = document.getElementById('prenom').value;
+    var age = parseInt(document.getElementById('age').value);
+    var pays = document.getElementById('pays').value;
+    var impressions = document.getElementById('impressions').value;
 
     if (nom.length == 0) {
         alert('Indiquer votre nom!');

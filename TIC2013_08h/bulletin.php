@@ -68,8 +68,8 @@
 	echo "</tr>";
 	while ($ligne = mysqli_fetch_array($res)) {
 		echo "<tr>";
-		$moy = sprintf("%0.2f", ($ligne["DS"] * 2 + $ligne["DC"]) / 3);
-		$prod = sprintf("%0.2f", $moy * $ligne["coeff"]);
+		$moy = round(($ligne["DS"] * 2 + $ligne["DC"]) / 3, 2);
+		$prod = round($moy * $ligne["coeff"], 2);
 		echo "<td>" . $ligne["libelle"] . "</td>" .
 			"<td>" . $ligne["coeff"] . "</td>" .
 			"<td>" . $ligne["DC"] . "</td>" .

@@ -1,7 +1,7 @@
 function genererCaptcha() {
   var cpt = '';
   for (var i = 0; i < 10; i++) {
-    var k = 1 + Math.floor(26 * Math.random());
+    var k = 1 + Math.trunc(26 * Math.random());
     var c;
     if (k % 2 == 0) {
       c = String.fromCharCode(64 + k);
@@ -11,13 +11,13 @@ function genererCaptcha() {
 
     cpt = cpt + c;
   }
-  document.f.captcha.value = cpt;
+  document.getElementById('captcha').value = cpt;
 }
 
 function nbreLettresMaj(ch) {
   var cpt = 0;
   for (var i = 0; i < ch.length; i++) {
-    if (ch.charAt(i) >= 'A' && ch.charAt(i) <= 'Z') {
+    if (ch.substring(i, i + 1) >= 'A' && ch.substring(i, i + 1) <= 'Z') {
       cpt++;
     }
   }
@@ -34,14 +34,14 @@ function checkedItem(elem) {
 }
 
 function verif() {
-  var h = document.f.h.value;
-  var acc = checkedItem(document.f.acc)
-  var rest = checkedItem(document.f.rest);
-  var pc = document.f.pc.checked;
-  var pp = document.f.pp.checked;
-  var cw = document.f.cw.checked;
-  var cpt = document.f.captcha.value;
-  var rep = parseInt(document.f.reponse.value);
+  var h = document.getElementById('h').value;
+  var acc = checkedItem(document.getElementsByName('acc'))
+  var rest = checkedItem(document.getElementsByName('rest'));
+  var pc = document.getElementsByName('pc')[0].checked;
+  var pp = document.getElementsByName('pp')[0].checked;
+  var cw = document.getElementsByName('cw')[0].checked;
+  var cpt = document.getElementById('captcha').value;
+  var rep = parseInt(document.getElementById('reponse').value);
 
   if (h == -1) {
     alert("La sélection d'un hôtel est obligatoire!");

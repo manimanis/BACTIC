@@ -11,7 +11,7 @@
 <body>
   <?php
   if (isset($_GET['annee'])) {
-    $annee = intval($_GET['annee']);
+    $annee = (int)($_GET['annee']);
   } else {
     $annee = date('Y');
   }

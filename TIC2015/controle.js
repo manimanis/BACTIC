@@ -9,7 +9,7 @@ function checked_radio_value(radio) {
 
 function est_alphabetique(ch) {
     for (var i = 0; i < ch.length; i++) {
-        var car = ch.charAt(i);
+        var car = ch.substring(i, i + 1);
         var valid = (car >= 'A' && car <= 'Z') || (car >= 'a' && car <= 'z');
         if (!valid) {
             return false;
@@ -20,7 +20,7 @@ function est_alphabetique(ch) {
 
 function est_numerique(ch) {
     for (var i = 0; i < ch.length; i++) {
-        var car = ch.charAt(i);
+        var car = ch.substring(i, i + 1);
         var valid = (car >= '0' && car <= '9');
         if (!valid) {
             return false;
@@ -63,15 +63,15 @@ function est_email(ch) {
 }
 
 function verif_form() {
-    var matricule = document.f.matricule.value;
-    var nom = document.f.nom.value;
-    var prenom = document.f.prenom.value;
-    var genre = checked_radio_value(document.f.genre);
-    var email = document.f.email.value;
+    var matricule = document.getElementById('matricule').value;
+    var nom = document.getElementById('nom').value;
+    var prenom = document.getElementById('prenom').value;
+    var genre = checked_radio_value(document.getElementsByName('genre'));
+    var email = document.getElementById('email').value;
 
     if (matricule.length != 4
-        || !est_alphabetique(matricule.substr(0, 2))
-        || !est_numerique(matricule.substr(2, 2))) {
+        || !est_alphabetique(matricule.substring(0, 2))
+        || !est_numerique(matricule.substring(2, 4))) {
             alert('Le marticule doit être composé de 2 lettres suivies de 2 chiffres');
             return false;
         }
@@ -100,7 +100,7 @@ function verif_form() {
 }
 
 function verif_stat_form() {
-    var matricule = document.f.matricule.value;
+    var matricule = document.getElementById('matricule').value;
     if (matricule == '') {
         alert('Séléctionner un pilote SVP!');
         return false;

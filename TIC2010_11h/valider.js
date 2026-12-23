@@ -1,6 +1,6 @@
 function estNumerique(ch) {
     for (var i = 0; i < ch.length; i++) {
-        var c = ch.charAt(i);
+        var c = ch.substring(i, i + 1);
         var v = (c >= '0' && c <= '9');
         if (!v) return false;
     }
@@ -8,7 +8,7 @@ function estNumerique(ch) {
 }
 
 function estCIN(ch) {
-    return ch.length == 8 && estNumerique(ch) && (ch.charAt(0) == '0' || ch.charAt(0) == '1');
+    return ch.length == 8 && estNumerique(ch) && (ch.substring(0, 0 + 1) == '0' || ch.substring(0, 0 + 1) == '1');
 }
 
 function checkedRadio(radio) {
@@ -21,13 +21,13 @@ function checkedRadio(radio) {
 }
 
 function verifier() {
-    var matricule = document.f.matricule.value;
-    var ncin = document.f.ncin.value;
-    var nom = document.f.nom.value;
-    var prenom = document.f.prenom.value;
-    var etatcivil = checkedRadio(document.f.etatcivil);
-    var nbrenfant = document.f.nbrenfant.value;
-    var typeassurance = document.f.typeassurance.value;
+    var matricule = document.getElementById('matricule').value;
+    var ncin = document.getElementById('ncin').value;
+    var nom = document.getElementById('nom').value;
+    var prenom = document.getElementById('prenom').value;
+    var etatcivil = checkedRadio(document.getElementsByName('etatcivil'));
+    var nbrenfant = document.getElementById('nbrenfant').value;
+    var typeassurance = document.getElementById('typeassurance').value;
 
     if (matricule.length != 10 || !estNumerique(matricule)) {
         alert('Entrer un matricule de 10 chiffres!');
@@ -115,9 +115,9 @@ function estDate(ch) {
 }
 
 function valider() {
-    var matricule = document.f.matricule.value;
-    var datesoin = document.f.datesoin.value;
-    var montantsoin = document.f.montantsoin.value;
+    var matricule = document.getElementById('matricule').value;
+    var datesoin = document.getElementById('datesoin').value;
+    var montantsoin = document.getElementById('montantsoin').value;
 
     if (matricule.length != 10 || !estNumerique(matricule)) {
         alert('Entrer un matricule de 10 chiffres!');
@@ -138,7 +138,7 @@ function valider() {
 }
 
 function tester() {
-    var matricule = document.f.matricule.value;
+    var matricule = document.getElementById('matricule').value;
 
     if (matricule.length != 10 || !estNumerique(matricule)) {
         alert('Entrer un matricule de 10 chiffres!');
