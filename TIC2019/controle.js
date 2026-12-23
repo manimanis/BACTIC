@@ -2,14 +2,14 @@ function email_valide(ch) {
     if (ch.length == 0 || ch.length > 50) {
         return false;
     }
-    var iat = ch.indexOf('@');
-    var ipt = ch.lastIndexOf('.');
+    let iat = ch.indexOf('@');
+    let ipt = ch.lastIndexOf('.');
 
     if (iat == -1 || ipt == -1 || ipt < iat) {
         return false;
     }
 
-    var ch1 = ch.substring(0, iat),
+    let ch1 = ch.substring(0, iat),
         ch2 = ch.substring(iat+1, ipt),
         ch3 = ch.substring(ipt+1);
     if (ch1.length < 3 || !est_alpha(ch1) ||
@@ -25,9 +25,9 @@ function est_alpha(ch) {
     if (ch.length == 0) {
         return false;
     }
-    for (var i = 0; i < ch.length; i++) {
-        var c = ch.substring(i, i + 1);
-        var v = (c >= 'A' && c <= 'Z') ||
+    for (let i = 0; i < ch.length; i++) {
+        let c = ch.substring(i, i + 1);
+        let v = (c >= 'A' && c <= 'Z') ||
                 (c >= 'a' && c <= 'z') ||
                 (c >= '0' && c <= '9');
         if (!v) return false;
@@ -40,9 +40,9 @@ function mdp_valide(ch) {
         return false;
     }
 
-    var cmaj = 0, cmin = 0, cchi = 0;
-    for (var i = 0; i < ch.length; i++) {
-        var c = ch.substring(i, i + 1);
+    let cmaj = 0, cmin = 0, cchi = 0;
+    for (let i = 0; i < ch.length; i++) {
+        let c = ch.substring(i, i + 1);
         if (c >= 'A' && c <= 'Z') cmaj++;
         if (c >= 'a' && c <= 'z') cmin++;
         if (c >= '0' && c <= '9') cchi++;
@@ -55,13 +55,13 @@ function mdp_valide(ch) {
 }
 
 function test() {
-    var mail = document.getElementById('mail').value;
-    var mdp = document.getElementById('mdp').value;
-    var genre = document.getElementById('genre').value;
-    var q1 = document.getElementsByName('q1');
-    var q2 = document.getElementsByName('q2');
-    var q3 = document.getElementsByName('q3');
-    var r1 = '', r2 = '', r3 = '';
+    let mail = document.getElementById('mail').value;
+    let mdp = document.getElementById('mdp').value;
+    let genre = document.getElementById('genre').value;
+    let q1 = document.getElementsByName('q1');
+    let q2 = document.getElementsByName('q2');
+    let q3 = document.getElementsByName('q3');
+    let r1 = '', r2 = '', r3 = '';
 
     if (!email_valide(mail)) {
         alert("Email invalide!");
@@ -78,21 +78,21 @@ function test() {
         return false;
     }
 
-    for (var i = 0; i < q1.length; i++) {
+    for (let i = 0; i < q1.length; i++) {
         if (q1[i].checked) {
             r1 = q1[i].value;
             break;
         }
     }
 
-    for (var i = 0; i < q2.length; i++) {
+    for (let i = 0; i < q2.length; i++) {
         if (q2[i].checked) {
             r2 = q2[i].value;
             break;
         }
     }
 
-    for (var i = 0; i < q3.length; i++) {
+    for (let i = 0; i < q3.length; i++) {
         if (q3[i].checked) {
             r3 = q3[i].value;
             break;
@@ -108,7 +108,7 @@ function test() {
 }
 
 function test2() {
-    var nums = document.getElementById('nums').value;
+    let nums = document.getElementById('nums').value;
 
     if (nums == '0') {
         alert("Veuillez sélectionner un thème!");

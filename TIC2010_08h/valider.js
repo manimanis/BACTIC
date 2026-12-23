@@ -23,20 +23,20 @@ function estDate(ch) {
     if (ch.length != 10) {
         return false;
     }
-    var p1 = ch.indexOf('/');
-    var p2 = ch.lastIndexOf('/');
+    let p1 = ch.indexOf('/');
+    let p2 = ch.lastIndexOf('/');
     if (p1 != 2 || p2 != 5) {
         return false;
     }
 
-    var jj = parseInt(ch.substring(0, 2));
-    var mm = parseInt(ch.substring(3, 5));
-    var aaaa = parseInt(ch.substring(6));
+    let jj = Number(ch.substring(0, 2));
+    let mm = Number(ch.substring(3, 5));
+    let aaaa = Number(ch.substring(6));
     if (isNaN(jj) || isNaN(mm) || isNaN(aaaa) || mm < 1 || mm > 12 || jj < 1 || jj > 31) {
         return false;
     }
 
-    var nbj = nbreJours(mm, aaaa);
+    let nbj = nbreJours(mm, aaaa);
     if (jj > nbj) {
         return false;
     }
@@ -45,19 +45,19 @@ function estDate(ch) {
 }
 
 function estNumerique(ch) {
-    for (var i = 0; i < ch.length; i++) {
-        var c = ch.substring(i, i + 1);
-        var v = (c >= '0' && c <= '9');
+    for (let i = 0; i < ch.length; i++) {
+        let c = ch.substring(i, i + 1);
+        let v = (c >= '0' && c <= '9');
         if (!v) return false;
     }
     return true;
 }
 
 function validerSaisie() {
-    var datetrans = document.getElementById('datetrans').value;
-    var numcompte = document.getElementById('numcompte').value;
-    var libelletrans = document.getElementById('libelletrans').value;
-    var monttrans = document.getElementById('monttrans').value;
+    let datetrans = document.getElementById('datetrans').value;
+    let numcompte = document.getElementById('numcompte').value;
+    let libelletrans = document.getElementById('libelletrans').value;
+    let monttrans = document.getElementById('monttrans').value;
 
     if (!estDate(datetrans)) {
         alert('Entrer une date valide au format jj/mm/aaaa!');
@@ -83,8 +83,8 @@ function validerSaisie() {
 }
 
 function validerLister() {
-    var numcompte = document.getElementById('numcompte').value;
-    var motpasse = document.getElementById('motpasse').value;
+    let numcompte = document.getElementById('numcompte').value;
+    let motpasse = document.getElementById('motpasse').value;
 
     if (numcompte.length != 20 || !estNumerique(numcompte)) {
         alert('Entrer un numéro de compte composé de 20 chiffres!');

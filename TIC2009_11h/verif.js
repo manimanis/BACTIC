@@ -1,16 +1,16 @@
 function estNumTel(ch) {
-  if (isNaN(ch) || parseInt(ch) != ch || ch.length != 8) {
+  if (isNaN(ch) || Number(ch) != ch || ch.length != 8) {
     return false;
   }
   return true;
 }
 
 function verif() {
-  var nom_prenom = document.getElementById('nom_prenom').value;
-  var age = parseInt(document.getElementById('age').value);
-  var diplome = document.getElementById('diplome').value;
-  var specialite = document.getElementById('specialite').value;;
-  var tel = document.getElementById('tel').value;
+  let nom_prenom = document.getElementById('nom_prenom').value;
+  let age = Number(document.getElementById('age').value);
+  let diplome = document.getElementById('diplome').value;
+  let specialite = document.getElementById('specialite').value;;
+  let tel = document.getElementById('tel').value;
 
   if (nom_prenom == '') {
     alert('Indiquer votre nom et prénom!');

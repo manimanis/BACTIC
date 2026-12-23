@@ -1,6 +1,6 @@
 function calc_ppcm() {
-  var n = parseInt(document.getElementById('n').value);
-  var m = parseInt(document.getElementById('m').value);
+  let n = Number(document.getElementById('n').value);
+  let m = Number(document.getElementById('m').value);
   if (isNaN(n) || isNaN(m) || n < m || m < 1) {
     alert("Veuillez saisir deux entiers n et m (1 < m <= N)!");
     return;
@@ -9,7 +9,7 @@ function calc_ppcm() {
 }
 
 function ppcm(a, b) {
-  var p = a;
+  let p = a;
   while (p % b != 0) {
     p += a;
   }
@@ -18,13 +18,13 @@ function ppcm(a, b) {
 
 
 function calc_primalite() {
-  var n = parseInt(document.getElementById('n').value);
-  var m = parseInt(document.getElementById('m').value);
+  let n = Number(document.getElementById('n').value);
+  let m = Number(document.getElementById('m').value);
   if (isNaN(n) || isNaN(m) || n < m || m < 1) {
     alert("Veuillez saisir deux entiers n et m (1 < m <= N)!");
     return;
   }
-  var prim = 'Les deux entiers ne sont pas premiers entre eux!';
+  let prim = 'Les deux entiers ne sont pas premiers entre eux!';
   if (primalite(n, m)) {
     prim = 'Les deux entiers sont premiers entre eux!';
   }

@@ -1,16 +1,16 @@
 function estNumerique(ch) {
-  for (var i = 0; i < ch.length; i++) {
-    var c = ch.substring(i, i + 1);
-    var v = (c >= '0' && c <= '9');
+  for (let i = 0; i < ch.length; i++) {
+    let c = ch.substring(i, i + 1);
+    let v = (c >= '0' && c <= '9');
     if (!v) return false;
   }
   return true;
 }
 
 function estAlphabetique(ch) {
-  for (var i = 0; i < ch.length; i++) {
-    var c = ch.substring(i, i + 1);
-    var v = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+  for (let i = 0; i < ch.length; i++) {
+    let c = ch.substring(i, i + 1);
+    let v = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
     if (!v) return false;
   }
   return true;
@@ -25,12 +25,12 @@ function estMotPasse(ch) {
 }
 
 function verif1() {
-  var nom = document.getElementById('nom').value;
-  var prenom = document.getElementById('prenom').value;
-  var tel = document.getElementById('tel').value;
-  var adresse = document.getElementById('adresse').value;
-  var motpass = document.getElementById('motpass').value;
-  var motpass2 = document.getElementById('motpass2').value;
+  let nom = document.getElementById('nom').value;
+  let prenom = document.getElementById('prenom').value;
+  let tel = document.getElementById('tel').value;
+  let adresse = document.getElementById('adresse').value;
+  let motpass = document.getElementById('motpass').value;
+  let motpass2 = document.getElementById('motpass2').value;
 
   if (nom.length < 3 || !estAlphabetique(nom)) {
     alert("Le nom doit être composé d'au minimum 3 lettres alphabétiques.");
@@ -67,10 +67,10 @@ function verif1() {
 
 
 function verif2() {
-  var idpizza = document.getElementById('idpizza').value;
-  var qtecmd = parseInt(document.getElementById('qtecmd').value);
-  var tel = document.getElementById('tel').value;
-  var motpass = document.getElementById('motpass').value;
+  let idpizza = document.getElementById('idpizza').value;
+  let qtecmd = Number(document.getElementById('qtecmd').value);
+  let tel = document.getElementById('tel').value;
+  let motpass = document.getElementById('motpass').value;
 
   if (idpizza == '') {
     alert("Sélectionner le type du pizza.");

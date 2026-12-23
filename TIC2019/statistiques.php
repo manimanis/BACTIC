@@ -57,7 +57,7 @@
                 (SELECT COUNT(Rep) FROM Reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='N') AS NbNon,
                 (SELECT COUNT(Rep) FROM Reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='S') AS NbSansAvis
             FROM Question AS q 
-            WHERE q.NumS='1'
+            WHERE q.NumS='$nums'
             ORDER BY 1";
     $res = mysqli_query($mysqli, $req);
 

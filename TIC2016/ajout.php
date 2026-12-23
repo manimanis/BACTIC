@@ -17,6 +17,10 @@
 
   $idpiece = $_POST["idpiece"];
   $idsalle = $_POST["idsalle"];
+  if ((strcmp((string)$idpiece, '1') <> 0 && strcmp((string)$idpiece, '2') <> 0 && strcmp((string)$idpiece, '3') <> 0 && strcmp((string)$idpiece, '4') <> 0 && strcmp((string)$idpiece, '5') <> 0) ||
+      (strcmp((string)$idsalle, 'TM') <> 0 && strcmp((string)$idsalle, 'QA') <> 0 && strcmp((string)$idsalle, 'EN') <> 0 && strcmp((string)$idsalle, 'EA') <> 0)) {
+    die("<p>Choix de la pièce ou de la salle invalide</p>");
+  }
   $jj = (int)($_POST["jj"]);
   $mm = (int)($_POST["mm"]);
   $aaaa = (int)($_POST["aaaa"]);

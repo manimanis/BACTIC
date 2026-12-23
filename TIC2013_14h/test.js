@@ -1,6 +1,6 @@
 // JavaScript Document
 function valider() {
-	var ncin, equip;
+	let ncin, equip;
 	
 	ncin = document.getElementById('ncin').value;
 	equip = document.getElementById('equip').selectedIndex;

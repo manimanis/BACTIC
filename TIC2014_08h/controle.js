@@ -1,25 +1,25 @@
 function estNumerique(ch) {
-  for (var i = 0; i < ch.length; i++) {
-    var c = ch.substring(i, i + 1);
-    var v = (c >= '0' && c <= '9');
+  for (let i = 0; i < ch.length; i++) {
+    let c = ch.substring(i, i + 1);
+    let v = (c >= '0' && c <= '9');
     if (!v) return false;
   }
   return true;
 }
 
 function estAlpha(ch) {
-  for (var i = 0; i < ch.length; i++) {
-    var c = ch.substring(i, i + 1);
-    var v = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+  for (let i = 0; i < ch.length; i++) {
+    let c = ch.substring(i, i + 1);
+    let v = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     if (!v) return false;
   }
   return true;
 }
 
 function verif_ajout() {
-  var mat = document.getElementById('mat').value;
-  var nom = document.getElementById('nom').value;
-  var prenom = document.getElementById('prenom').value;
+  let mat = document.getElementById('mat').value;
+  let nom = document.getElementById('nom').value;
+  let prenom = document.getElementById('prenom').value;
 
   if (isNaN(mat) || mat.length != 4 || !estNumerique(mat)) {
     alert('Indiquer un matricule de 4 chiffres!');
@@ -40,9 +40,9 @@ function verif_ajout() {
 }
 
 function verif_consultation() {
-  var mat = document.getElementById('mat').value;
-  var detailcons = document.getElementById('detailcons').value;
-  var nbjours = document.getElementById('nbjours').value;
+  let mat = document.getElementById('mat').value;
+  let detailcons = document.getElementById('detailcons').value;
+  let nbjours = document.getElementById('nbjours').value;
 
   if (isNaN(mat) || mat.length != 4 || !estNumerique(mat)) {
     alert('Indiquer un matricule de 4 chiffres!');

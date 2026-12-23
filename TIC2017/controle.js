@@ -1,7 +1,7 @@
 ﻿function estAlpha(str) {
-    var i;
+    let i;
     for (i = 0; i < str.length; i++) {
-        var c, v;
+        let c, v;
         c = str.substring(i, i + 1);
         v = (c >= 'a') && (c <= 'z') ||
             (c >= 'A') && (c <= 'Z') ||
@@ -12,7 +12,7 @@
 }
 
 function espaces(ch) {
-    var ch1 = '', 
+    let ch1 = '', 
         i = 0;
         
     do {
@@ -46,12 +46,12 @@ function espaces(ch) {
 }
 
 function verif() {
-    var cin = document.getElementById('cin').value;
-    var nom = document.getElementById('nom').value;
-    var prenom = document.getElementById('prenom').value;
-    var tel = document.getElementById('tel').value;
-    var article = document.getElementById('article').selectedIndex;
-    var prix_propose = parseInt(document.getElementById('prix_propose').value);
+    let cin = document.getElementById('cin').value;
+    let nom = document.getElementById('nom').value;
+    let prenom = document.getElementById('prenom').value;
+    let tel = document.getElementById('tel').value;
+    let article = document.getElementById('article').selectedIndex;
+    let prix_propose = Number(document.getElementById('prix_propose').value);
     
     if (cin.length != 8 || isNaN(cin) || 
         (cin.substring(0, 0 + 1) != '0' && cin.substring(0, 0 + 1) != '1')) {

@@ -1,12 +1,12 @@
 function calc_factprem() {
-  var n = parseInt(document.getElementById('n').value);
+  let n = Number(document.getElementById('n').value);
   if (isNaN(n) || n <= 1) {
     alert("Veuillez saisir un entier > 1!");
     return;
   }
-  var facteurs = factprem(n);
-  var resultat = '';
-  for (var i = 0; i < facteurs.length; i++) {
+  let facteurs = factprem(n);
+  let resultat = '';
+  for (let i = 0; i < facteurs.length; i++) {
     if (i > 0) resultat += 'x';
     resultat += facteurs[i];
   }
@@ -14,9 +14,9 @@ function calc_factprem() {
 }
 
 function factprem(n) {
-  var f = 2;
-  var sqrt_n = Math.sqrt(n) + 1;
-  var fp = [];
+  let f = 2;
+  let sqrt_n = Math.sqrt(n) + 1;
+  let fp = [];
   while (n != 1) {
     if (n % f == 0) {
       fp[fp.length] = f;
@@ -34,8 +34,8 @@ function factprem(n) {
 
 
 function calc_nbrespremiers(mini, maxi) {
-  var b_inf = parseInt(document.getElementById('b_inf').value);
-  var b_sup = parseInt(document.getElementById('b_sup').value);
+  let b_inf = Number(document.getElementById('b_inf').value);
+  let b_sup = Number(document.getElementById('b_sup').value);
   if (isNaN(b_inf) || isNaN(b_sup) || b_sup <= b_inf || b_inf < mini || b_sup > maxi) {
     alert("Saisie non valide!");
     return;
@@ -47,8 +47,8 @@ function est_premier(n) {
   if (n < 2) return false;
   if (n == 2 || n == 3) return true;
   if (n % 2 == 0) return false;
-  var p = 5;
-  var sqrt_n = Math.sqrt(n) + 1;
+  let p = 5;
+  let sqrt_n = Math.sqrt(n) + 1;
   while (p <= sqrt_n) {
     if (n % p == 0) {
       return false;
@@ -59,8 +59,8 @@ function est_premier(n) {
 }
 
 function nbres_premiers(b_inf, b_sup) {
-  var res = "Dans l'intervalle [" + b_inf + ", " + b_sup + "] :\n";
-  for (var i = b_inf; i <= b_sup; i++) {
+  let res = "Dans l'intervalle [" + b_inf + ", " + b_sup + "] :\n";
+  for (let i = b_inf; i <= b_sup; i++) {
     if (est_premier(i)) {
       res += i + ' est premier\n';
     }

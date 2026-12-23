@@ -1,5 +1,5 @@
 function validerSaisieNotes() {
-	var num_eleve, matiere, dc, ds;
+	let num_eleve, matiere, dc, ds;
 	
 	num_eleve = document.getElementById('num_eleve').value;
 	matiere = document.getElementById('matiere').selectedIndex;
@@ -30,7 +30,7 @@ function validerSaisieNotes() {
 }
 
 function validerBulletin() {
-	var num_eleve;
+	let num_eleve;
 	
 	num_eleve = document.getElementById('num_eleve').value;
 

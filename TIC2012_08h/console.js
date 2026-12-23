@@ -1,5 +1,5 @@
 function checkedRadio(radio) {
-  for (var i = 0; i < radio.length; i++) {
+  for (let i = 0; i < radio.length; i++) {
     if (radio[i].checked) {
       return radio[i].value;
     }
@@ -8,11 +8,11 @@ function checkedRadio(radio) {
 }
 
 function verif_inscription() {
-  var num = document.getElementById('num').value;
-  var nom = document.getElementById('nom').value;
-  var prenom = document.getElementById('prenom').value;
-  var genre = checkedRadio(document.getElementsByName('genre'));
-  var niv = document.getElementById('niv').value;
+  let num = document.getElementById('num').value;
+  let nom = document.getElementById('nom').value;
+  let prenom = document.getElementById('prenom').value;
+  let genre = checkedRadio(document.getElementsByName('genre'));
+  let niv = document.getElementById('niv').value;
 
   if (num.length != 4 || isNaN(num) || !estNumerique(num)) {
     alert("Donner un numéro composé de 4 chiffres.");
@@ -43,9 +43,9 @@ function verif_inscription() {
 }
 
 function verif_votes() {
-  var num = document.getElementById('num').value;
-  var cf = checkedRadio(document.getElementsByName('cf'));
-  var cg = checkedRadio(document.getElementsByName('cg'));
+  let num = document.getElementById('num').value;
+  let cf = checkedRadio(document.getElementsByName('cf'));
+  let cg = checkedRadio(document.getElementsByName('cg'));
 
   if (num.length != 4 || isNaN(num) || !estNumerique(num)) {
     alert("Donner un numéro composé de 4 chiffres.");
@@ -61,9 +61,9 @@ function verif_votes() {
 }
 
 function estAlpha(ch) {
-  for (var i = 0; i < ch.length; i++) {
-    var c = ch.substring(i, i + 1);
-    var v = (c >= 'a' && c <= 'z') ||
+  for (let i = 0; i < ch.length; i++) {
+    let c = ch.substring(i, i + 1);
+    let v = (c >= 'a' && c <= 'z') ||
       (c >= 'A' && c <= 'Z') ||
       (c == ' ');
     if (!v) return false;
@@ -72,9 +72,9 @@ function estAlpha(ch) {
 }
 
 function estNumerique(ch) {
-  for (var i = 0; i < ch.length; i++) {
-    var c = ch.substring(i, i + 1);
-    var v = (c >= '0' && c <= '9');
+  for (let i = 0; i < ch.length; i++) {
+    let c = ch.substring(i, i + 1);
+    let v = (c >= '0' && c <= '9');
     if (!v) return false;
   }
   return true;

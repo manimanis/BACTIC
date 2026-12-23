@@ -1,5 +1,5 @@
 function checked_radio_value(radio) {
-    for (var i = 0; i < radio.length; i++) {
+    for (let i = 0; i < radio.length; i++) {
         if (radio[i].checked) {
             return radio[i].value;
         }
@@ -8,9 +8,9 @@ function checked_radio_value(radio) {
 }
 
 function est_alphabetique(ch) {
-    for (var i = 0; i < ch.length; i++) {
-        var car = ch.substring(i, i + 1);
-        var valid = (car >= 'A' && car <= 'Z') || (car >= 'a' && car <= 'z');
+    for (let i = 0; i < ch.length; i++) {
+        let car = ch.substring(i, i + 1);
+        let valid = (car >= 'A' && car <= 'Z') || (car >= 'a' && car <= 'z');
         if (!valid) {
             return false;
         }
@@ -19,9 +19,9 @@ function est_alphabetique(ch) {
 }
 
 function est_numerique(ch) {
-    for (var i = 0; i < ch.length; i++) {
-        var car = ch.substring(i, i + 1);
-        var valid = (car >= '0' && car <= '9');
+    for (let i = 0; i < ch.length; i++) {
+        let car = ch.substring(i, i + 1);
+        let valid = (car >= '0' && car <= '9');
         if (!valid) {
             return false;
         }
@@ -30,8 +30,8 @@ function est_numerique(ch) {
 }
 
 function est_email(ch) {
-    var pat = ch.indexOf('@');
-    var ppt = ch.lastIndexOf('.');
+    let pat = ch.indexOf('@');
+    let ppt = ch.lastIndexOf('.');
 
     // Existance de '@' et du '.'
     if (pat == -1 || ppt == -1) {       
@@ -63,11 +63,11 @@ function est_email(ch) {
 }
 
 function verif_form() {
-    var matricule = document.getElementById('matricule').value;
-    var nom = document.getElementById('nom').value;
-    var prenom = document.getElementById('prenom').value;
-    var genre = checked_radio_value(document.getElementsByName('genre'));
-    var email = document.getElementById('email').value;
+    let matricule = document.getElementById('matricule').value;
+    let nom = document.getElementById('nom').value;
+    let prenom = document.getElementById('prenom').value;
+    let genre = checked_radio_value(document.getElementsByName('genre'));
+    let email = document.getElementById('email').value;
 
     if (matricule.length != 4
         || !est_alphabetique(matricule.substring(0, 2))
@@ -100,7 +100,7 @@ function verif_form() {
 }
 
 function verif_stat_form() {
-    var matricule = document.getElementById('matricule').value;
+    let matricule = document.getElementById('matricule').value;
     if (matricule == '') {
         alert('Séléctionner un pilote SVP!');
         return false;

@@ -1,24 +1,29 @@
 function estCIN(ch) {
-  if (isNaN(ch) || parseInt(ch) != ch || ch.length != 8) {
+  if (ch.length != 8) {
     return false;
+  }
+  for (let i = 0; i < ch.length; i++) {
+    if (ch.charAt(i) < '0' || ch.charAt(i) > '9') {
+      return false;
+    }
   }
   return true;
 }
 
 function estMatricule(ch) {
   ch = ch.toUpperCase();
-  var p = ch.indexOf('TU');
+  let p = ch.indexOf('TU');
   // Le matricule doit contenir TU
   // Le symbole TU ne doit pas être situé à la fin de la chaine
   if (p == -1 || p == ch.length - 1) {
     return false;
   }
-  var v1 = ch.substring(0, p);
-  var v2 = ch.substring(p+2);
-  if (v1 == '' || isNaN(v1) || parseInt(v1) != v1 || v1 <= 0) {
+  let v1 = ch.substring(0, p);
+  let v2 = ch.substring(p+2);
+  if (v1 == '' || isNaN(v1) || Number(v1) != v1 || v1 <= 0) {
     return false;
   }
-  if (v2 == '' || isNaN(v2) || parseInt(v2) != v2 || v2 <= 0) {
+  if (v2 == '' || isNaN(v2) || Number(v2) != v2 || v2 <= 0) {
     return false;
   }
 
@@ -26,10 +31,10 @@ function estMatricule(ch) {
 }
 
 function verif() {
-  var num_cin = document.getElementById('num_cin').value;
-  var nom = document.getElementById('nom').value;
-  var prenom = document.getElementById('prenom').value;
-  var matricule_voit = document.getElementById('matricule_voit').value;
+  let num_cin = document.getElementById('num_cin').value;
+  let nom = document.getElementById('nom').value;
+  let prenom = document.getElementById('prenom').value;
+  let matricule_voit = document.getElementById('matricule_voit').value;
 
   if (!estCIN(num_cin)) {
     alert('Indiquer votre numéro de CIN!');

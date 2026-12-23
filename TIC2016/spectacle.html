@@ -11,7 +11,7 @@
 <body onload="annee()">
   <h1>Ajout d'un spectacle</h1>
   <form method="post" name="f" action="Ajout.php" onsubmit="return verif()">
-    <fieldset style="padding: 2">
+    <fieldset style="padding: 2px">
       <legend>Ajout d'un spectacle</legend>
       <table border="0" width="100%" id="table1">
         <tr>
@@ -22,7 +22,7 @@
         <tr>
           <td>
             <select name="idpiece" id="idpiece">
-              <option>Choisir une pièce</option>
+              <option value="">Choisir une pièce</option>
               <option value="1">Le trésor</option>
               <option value="2">Le péché du succès</option>
               <option value="3">Le gardien</option>
@@ -32,7 +32,7 @@
           </td>
           <td>
             <select name="idsalle" id="idsalle">
-              <option>Choisir une salle</option>
+              <option value="">Choisir une salle</option>
               <option value="TM">Théâtre municipal</option>
               <option value="QA">Quatrième Art</option>
               <option value="EN">L'Etoile du Nord</option>

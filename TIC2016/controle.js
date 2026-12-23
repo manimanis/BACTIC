@@ -1,5 +1,5 @@
 function annee() {
-	var dt = new Date();
+	let dt = new Date();
 	document.getElementById('aaaa').value = dt.getFullYear();
 }
 
@@ -25,11 +25,22 @@ function nbreJours(m, a) {
 // format date : jj/mm/aaaa
 //               0123456789
 function estDate(jj, mm, aaaa) {
-  if (isNaN(jj) || isNaN(mm) || isNaN(aaaa) || mm < 1 || mm > 12 || jj < 1 || jj > 31) {
+  if (aaaa.length != 4 || isNaN(jj) || isNaN(mm) || mm < 1 || mm > 12 || jj < 1 || jj > 31) {
       return false;
   }
 
-  var nbj = nbreJours(mm, aaaa);
+  for (let i = 0; i < aaaa.length; i++) {
+      if (aaaa.charAt(i) < '0' || aaaa.charAt(i) > '9') {
+          return false;
+      }
+  }
+
+  aaaa = Number(aaaa);
+  if (aaaa < 1) {
+      return false;
+  }
+
+  let nbj = nbreJours(mm, aaaa);
   if (jj > nbj) {
       return false;
   }
@@ -38,11 +49,11 @@ function estDate(jj, mm, aaaa) {
 }
 
 function verif() {
-  var idpiece = document.getElementById('idpiece').value;
-  var idsalle = document.getElementById('idsalle').value;
-  var jj = parseInt(document.getElementById('jj').value);
-  var mm = parseInt(document.getElementById('mm').value);
-  var aaaa = parseInt(document.getElementById('aaaa').value);
+  let idpiece = document.getElementById('idpiece').value;
+  let idsalle = document.getElementById('idsalle').value;
+  let jj = Number(document.getElementById('jj').value);
+  let mm = Number(document.getElementById('mm').value);
+  let aaaa = document.getElementById('aaaa').value;
 
 	if (idpiece == '') {
 		alert("Sélectionner une pièce!");

@@ -29,7 +29,7 @@ function verifReference(ref) {
 		return false;
 	}
 
-	if (isNaN(ref) || parseInt(ref) != ref || ref <= 0) {
+	if (isNaN(ref) || Number(ref) != ref || ref <= 0) {
 		alert("La référence doit être un entier strictement positif");
 		return false;
 	}
@@ -38,8 +38,8 @@ function verifReference(ref) {
 }
 
 function verifForm1() {
-	var ncin = document.getElementById('ncin').value;
-	var nville = document.getElementById('nville').value;
+	let ncin = document.getElementById('ncin').value;
+	let nville = document.getElementById('nville').value;
 
 	if (ncin.length == 0) {
 		alert('Veuillez indiquer votre numéro de CIN!');
@@ -55,7 +55,7 @@ function verifForm1() {
 }
 
 function verifForm2() {
-	var domaine, ville;
+	let domaine, ville;
 	
 	domaine = document.getElementById('domaine').value;
 	ville = document.getElementById('ville').value;
@@ -73,7 +73,7 @@ function verifForm2() {
 }
 
 function verifForm3(elem) {
-	var ncin, ref;
+	let ncin, ref;
 	
 	ncin = document.getElementById('ncin').value;
 	ref = document.getElementById('ref').value;

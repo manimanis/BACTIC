@@ -1,7 +1,7 @@
 function estNumerique(ch) {
-    for (var i = 0; i < ch.length; i++) {
-        var c = ch.substring(i, i + 1);
-        var v = (c >= '0' && c <= '9');
+    for (let i = 0; i < ch.length; i++) {
+        let c = ch.substring(i, i + 1);
+        let v = (c >= '0' && c <= '9');
         if (!v) return false;
     }
     return true;
@@ -12,7 +12,7 @@ function estCIN(ch) {
 }
 
 function checkedRadio(radio) {
-    for (var i = 0; i < radio.length; i++) {
+    for (let i = 0; i < radio.length; i++) {
         if (radio[i].checked) {
             return radio[i].value;
         }
@@ -21,13 +21,13 @@ function checkedRadio(radio) {
 }
 
 function verifier() {
-    var matricule = document.getElementById('matricule').value;
-    var ncin = document.getElementById('ncin').value;
-    var nom = document.getElementById('nom').value;
-    var prenom = document.getElementById('prenom').value;
-    var etatcivil = checkedRadio(document.getElementsByName('etatcivil'));
-    var nbrenfant = document.getElementById('nbrenfant').value;
-    var typeassurance = document.getElementById('typeassurance').value;
+    let matricule = document.getElementById('matricule').value;
+    let ncin = document.getElementById('ncin').value;
+    let nom = document.getElementById('nom').value;
+    let prenom = document.getElementById('prenom').value;
+    let etatcivil = checkedRadio(document.getElementsByName('etatcivil'));
+    let nbrenfant = document.getElementById('nbrenfant').value;
+    let typeassurance = document.getElementById('typeassurance').value;
 
     if (matricule.length != 10 || !estNumerique(matricule)) {
         alert('Entrer un matricule de 10 chiffres!');
@@ -93,20 +93,20 @@ function estDate(ch) {
     if (ch.length != 10) {
         return false;
     }
-    var p1 = ch.indexOf('/');
-    var p2 = ch.lastIndexOf('/');
+    let p1 = ch.indexOf('/');
+    let p2 = ch.lastIndexOf('/');
     if (p1 != 2 || p2 != 5) {
         return false;
     }
 
-    var jj = parseInt(ch.substring(0, 2));
-    var mm = parseInt(ch.substring(3, 5));
-    var aaaa = parseInt(ch.substring(6));
+    let jj = Number(ch.substring(0, 2));
+    let mm = Number(ch.substring(3, 5));
+    let aaaa = Number(ch.substring(6));
     if (isNaN(jj) || isNaN(mm) || isNaN(aaaa) || mm < 1 || mm > 12 || jj < 1 || jj > 31) {
         return false;
     }
 
-    var nbj = nbreJours(mm, aaaa);
+    let nbj = nbreJours(mm, aaaa);
     if (jj > nbj) {
         return false;
     }
@@ -115,9 +115,9 @@ function estDate(ch) {
 }
 
 function valider() {
-    var matricule = document.getElementById('matricule').value;
-    var datesoin = document.getElementById('datesoin').value;
-    var montantsoin = document.getElementById('montantsoin').value;
+    let matricule = document.getElementById('matricule').value;
+    let datesoin = document.getElementById('datesoin').value;
+    let montantsoin = document.getElementById('montantsoin').value;
 
     if (matricule.length != 10 || !estNumerique(matricule)) {
         alert('Entrer un matricule de 10 chiffres!');
@@ -138,7 +138,7 @@ function valider() {
 }
 
 function tester() {
-    var matricule = document.getElementById('matricule').value;
+    let matricule = document.getElementById('matricule').value;
 
     if (matricule.length != 10 || !estNumerique(matricule)) {
         alert('Entrer un matricule de 10 chiffres!');
