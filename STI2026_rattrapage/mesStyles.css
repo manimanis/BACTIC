@@ -1,0 +1,60 @@
+﻿/* Ajouter à partir de la ligne suivante, les règles CSS demandées */
+
+h1 {
+    text-align: center;
+}
+
+li {
+    list-style-image: url("icone1.png");
+    margin-bottom: 10px;
+}
+
+li:hover {
+    list-style-image: url("icone2.png");
+}
+
+nav {
+    float: left;
+}
+
+section {
+    float: right;
+}
+
+label {
+    margin: 3px;
+    display: inline-block;
+}
+
+input[type="reset"], input[type="submit"] {
+    background-color: #6D258E;
+    color: #FFFFFF;
+}
+
+/* Il est conseillé de ne pas modifier les règles CSS ci-après  */
+
+header  { width : 100%;
+		  height : 200px; }
+
+main {  width : 100%;
+        height : 400px; }
+
+nav { width : 20%;
+      height: 100%; }
+
+section {	width  : 80%;
+		    height : 100%; }
+
+img { width  : 100%;
+      height : 98%;}
+
+iframe {   width  : 100%;
+		   height : 100%;  }
+
+select { width : 170px; }
+
+label { width : 190px;
+		font-size:18px; }
+
+legend { font-size:18px;
+		 font-weight:bold;}

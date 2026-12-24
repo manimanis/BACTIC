@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluation d'un bijou</title>
+    <script src="mesControles.js"></script>
+    <link rel="stylesheet" href="mesStyles.css">
+</head>
+<body>
+    <form action="evaluation.php" method="post" onsubmit="return valide2();">
+        <fieldset id="principal">
+            <legend class="gras-italique">Evaluation d'un bijou</legend>
+            <label for="idBij">Identifiant du bijou :</label>
+            <input type="text" id="idBij" name="idBij" maxlength="5"><br><br>
+            <label for="idExp">Expert :</label>
+            <select id="idExp" name="idExp" size="1">
+                <option value="">Choisir un expert</option>
+                <option value="A22">Chokri Sfaxi</option>
+                <option value="A23">Mohamed Jerbi</option>
+                <option value="A24">Radhia Gafsi</option>
+            </select><br><br>
+            <fieldset>
+                <legend class="gras-italique">Critères d'évaluation</legend>
+                <label for="finition">Finition :</label>
+                <input type="number" id="finition" name="finition" min="1" max="5"><br><br>
+                <label>Originalité :</label>
+                <input type="radio" id="origO" name="originalite" value="O"> OUI
+                <input type="radio" id="origN" name="originalite" value="N"> NON<br><br>
+                <label for="commentaire">Commentaire :</label>
+                <textarea id="commentaire" name="commentaire" rows="3" cols="40"></textarea><br>
+            </fieldset><br>
+            <div class="bt">
+                <input type="reset" value="Annuler">
+                <input type="submit" value="Enregistrer">
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>

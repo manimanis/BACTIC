@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajout d'un habit</title>
+  <link rel="stylesheet" href="mesStyles.css">
+  <script src="controles.js"></script>
+</head>
+<body>
+  <form name="f1" method="post" action="ajout.php" onsubmit="return verif1();">
+    <fieldset>
+      <legend>Ajout d'un habit</legend>
+
+      <div class="form-row">
+        <label class="field-label" for="codeCat">Catégorie</label>
+        <select name="codeCat" id="codeCat">
+          <option value="">Sélectionner une catégorie</option>
+          <option value="1">Robe de soirée</option>
+          <option value="2">Robe de mariée</option>
+          <option value="3">Caftan</option>
+          <option value="4">Costume</option>
+          <option value="5">Jebba</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="description">Description</label>
+        <input type="text" name="description" id="description" maxlength="100">
+      </div>
+
+      <div class="form-row">
+        <label class="field-label">Taille</label>
+        <label><input type="radio" name="taille" value="S"> S</label>
+        <label><input type="radio" name="taille" value="M"> M</label>
+        <label><input type="radio" name="taille" value="L"> L</label>
+        <label><input type="radio" name="taille" value="X"> XL</label>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="prix">Prix de location</label>
+        <input type="number" name="prix" id="prix"> DT
+      </div>
+
+      <div class="actions">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Ajouter">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

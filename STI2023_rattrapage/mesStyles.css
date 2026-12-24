@@ -1,0 +1,115 @@
+﻿header {
+  background-color: #11abf33f;
+  padding: 16px;
+}
+
+nav {
+  background-color: #d9f0f5;
+  width: 30%;
+  height: 480px;
+  float: left;
+  box-sizing: border-box;
+  padding: 16px;
+}
+
+section {
+  background-color: #eafafa;
+  width: 70%;
+  height: 480px;
+  float: left;
+  box-sizing: border-box;
+}
+
+iframe {
+  width: 99%;
+  height: 470px;
+  border: none;
+}
+
+/* réponse aux questions CSS */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header h1 {
+  margin: 0;
+  transition: transform 0.6s;
+}
+
+header h1:hover {
+  transform: translateX(20%);
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  margin-bottom: 12px;
+}
+
+nav a {
+  display: block;
+  padding: 10px;
+  background-color: #ffffff;
+  color: #0b4f6c;
+  text-decoration: none;
+  border: 1px solid #b5dce6;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  background-color: #c5e8f2;
+}
+
+footer {
+  clear: both;
+  background-color: #11abf33f;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+}
+
+fieldset {
+  margin: 12px;
+  padding: 12px;
+  border: 1px solid #9ec7d1;
+  background-color: #ffffff;
+}
+
+legend {
+  font-weight: bold;
+  color: #0b4f6c;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td, th {
+  padding: 6px;
+  text-align: left;
+}
+
+#cinExp, #codePostal {
+  width: 70px;
+}
+
+#cinExp, #nomDest, #adrDest, #codePostal {
+  font-size: 14px;
+}
+
+.actions {
+  margin: 12px;
+  text-align: right;
+}
+
+.actions input {
+  padding: 6px 14px;
+  margin-left: 8px;
+}

@@ -1,6 +1,8 @@
-# Correction Sujets BAC TIC (2008–2020) — Section Sciences de l'informatique
+# Correction Sujets BAC TIC / STI (2008–2026) — Section Sciences de l'informatique
 
-Ce dépôt regroupe les **27 épreuves pratiques du Baccalauréat tunisien TIC (2008–2020)**, leurs énoncés convertis en Markdown et leurs solutions exécutables sous XAMPP.
+Ce dépôt regroupe les **38 épreuves pratiques du Baccalauréat tunisien (2008–2026)** — matière nommée **TIC** jusqu'en 2021, puis **STI** (*Systèmes et Technologies de l'Informatique*) à partir de 2022 :
+- **28 épreuves TIC (2008–2021)** : énoncés Markdown/SVG, solutions complètes exécutables sous XAMPP et **24 bases SQL**.
+- **10 épreuves STI (2022–2026)** : énoncés Markdown/SVG, solutions complètes exécutables sous XAMPP, **10 bases SQL**, PDF originaux et archives de ressources ([Sujets/](Sujets/)).
 
 ## Prérequis & Lancement
 
@@ -14,18 +16,20 @@ Ce dépôt regroupe les **27 épreuves pratiques du Baccalauréat tunisien TIC (
 
 ## Structure du projet
 
-- `index.php` : tableau de bord principal permettant de :
-  - parcourir et filtrer les **27 épreuves** (par année, technologie *PHP/MySQL*, *JS uniquement*, *Flash*, ou statut de la base) ;
-  - consulter des **indications de données de test** sur chaque carte ;
+- [index.php](index.php) : tableau de bord principal permettant de :
+  - parcourir et filtrer les **38 épreuves** (par année, technologie *PHP/MySQL*, *JS uniquement*, *Flash*, *2021–2026 (énoncés)*, ou statut de la base) ;
+  - ouvrir les énoncés Markdown/SVG, les PDF et les archives ressources des sujets STI ([Sujets/](Sujets/)) ;
+  - consulter des **indications de données de test** sur chaque carte avec BD ;
   - **installer**, **réinstaller** ou **désinstaller** chaque base de données MySQL individuellement ou en lot (*Tout installer / Tout désinstaller*).
-- `enonce.php` : lecteur Markdown intégré (propulsé par `lib/Parsedown.php`) avec :
-  - rendu des tableaux, listes, blocs de code ASCII et clés primaires soulignées (`<u>`) ;
+- [enonce.php](enonce.php) : lecteur Markdown intégré (propulsé par [lib/Parsedown.php](lib/Parsedown.php)) avec :
+  - rendu des tableaux, listes, **aperçus graphiques SVG des formulaires** ([Enonces/images/](Enonces/images/)), blocs de code ASCII et clés primaires soulignées (`<u>`) ;
   - navigation **Précédent / Suivant**, sélecteur d'énoncé, lien **Ouvrir la solution**, lien **Markdown brut** et impression (`@media print`).
-- `Enonces/` : les 27 énoncés au format Markdown (`TIC2008_08h.md` à `TIC2020.md`) ainsi que [aides_pedagogiques_annexes.md](Enonces/aides_pedagogiques_annexes.md) (2024–2025) et [annexes_p_dagogiques_2026.md](Enonces/annexes_p_dagogiques_2026.md) (2026).
-- `TIC2008_2020.pdf` : archive PDF originale des sujets scannés (101 pages).
+- [Enonces/](Enonces/) : les **38 énoncés** au format Markdown (`TIC2008_08h.md` à `TIC2020.md` et `TIC2021_8h30.md` à `STI2026_rattrapage.md`), les **71 aperçus SVG** ([Enonces/images/](Enonces/images/)), ainsi que [aides_pedagogiques_annexes.md](Enonces/aides_pedagogiques_annexes.md) (2024–2025) et [annexes_p_dagogiques_2026.md](Enonces/annexes_p_dagogiques_2026.md) (2026).
+- [TIC2008_2020.pdf](TIC2008_2020.pdf) : archive PDF originale des sujets scannés TIC 2008–2020 (101 pages).
+- [Sujets/](Sujets/) : PDF originaux et archives de ressources (`.rar` / `.zip`) des épreuves TIC 2021 et STI 2022–2026.
 - `TIC*/` : dossiers de solutions complets (HTML, CSS, JS, PHP, SQL et animations Flash le cas échéant).
 
-## Liste des sessions (27 épreuves, 23 bases SQL)
+## Liste des sessions TIC (2008–2021 — 28 épreuves, 24 bases SQL)
 
 | Année | Sessions (énoncés) | Bases de données |
 | --- | --- | --- |
@@ -42,3 +46,14 @@ Ce dépôt regroupe les **27 épreuves pratiques du Baccalauréat tunisien TIC (
 | 2018 | [TIC2018](Enonces/TIC2018.md) | `tic_2018` |
 | 2019 | [TIC2019](Enonces/TIC2019.md) | `bd2019` |
 | 2020 | [TIC2020](Enonces/TIC2020.md) | `tic2020` |
+| 2021 | [TIC2021_8h30](Enonces/TIC2021_8h30.md) *([PDF](Sujets/sti-8h30-2021.pdf))* | `tic2021_8h30` |
+
+## Liste des sessions STI (2022–2026 — 10 épreuves, 10 bases SQL)
+
+| Année | Sessions (énoncés) | Bases de données | PDF originaux (`Sujets/`) | Archives ressources (`Sujets/`) |
+| --- | --- | --- | --- | --- |
+| 2022 | [STI2022_8h30](Enonces/STI2022_8h30.md) | `sti2022_8h30` | [sti-8h30-2022.pdf](Sujets/sti-8h30-2022.pdf) | — |
+| 2023 | [STI2023_8h30](Enonces/STI2023_8h30.md), [STI2023_rattrapage](Enonces/STI2023_rattrapage.md) | `sti2023_8h30`, `sti2023_rattrapage` | [sti-8h30-2023.pdf](Sujets/sti-8h30-2023.pdf), [sti-rattrapage-2023.pdf](Sujets/sti-rattrapage-2023.pdf) | [sti-8h30-2023.rar](Sujets/sti-8h30-2023.rar), [sti-rattrapage-2023.rar](Sujets/sti-rattrapage-2023.rar) |
+| 2024 | [STI2024_8h30](Enonces/STI2024_8h30.md), [STI2024_rattrapage](Enonces/STI2024_rattrapage.md) | `sti2024_8h30`, `sti2024_rattrapage` | [sti-8h30-2024.pdf](Sujets/sti-8h30-2024.pdf), [sti-rattrapage-2024.pdf](Sujets/sti-rattrapage-2024.pdf) | [sti-8h30-2024.rar](Sujets/sti-8h30-2024.rar), [sti-rattrapage-2024.zip](Sujets/sti-rattrapage-2024.zip) |
+| 2025 | [STI2025_8h30](Enonces/STI2025_8h30.md), [STI2025_rattrapage](Enonces/STI2025_rattrapage.md) | `sti2025_8h30`, `sti2025_rattrapage` | [sti-8h30-2025.pdf](Sujets/sti-8h30-2025.pdf), [sti-rattrapage-2025.pdf](Sujets/sti-rattrapage-2025.pdf) | [sti-8h30-2025.rar](Sujets/sti-8h30-2025.rar), [Sti-rattrapage-2025.rar](Sujets/Sti-rattrapage-2025.rar) |
+| 2026 | [STI2026_8h30](Enonces/STI2026_8h30.md), [STI2026_11h30](Enonces/STI2026_11h30.md), [STI2026_rattrapage](Enonces/STI2026_rattrapage.md) | `sti2026_8h30`, `sti2026_11h30`, `sti2026_rattrapage` | [sti-8h30-2026.pdf](Sujets/sti-8h30-2026.pdf), [sti-11h30-2026.pdf](Sujets/sti-11h30-2026.pdf), [Sti-rattrapage-2026.pdf](Sujets/Sti-rattrapage-2026.pdf) | [sti-8h30-2026.rar](Sujets/sti-8h30-2026.rar), [sti-11h30-2026.rar](Sujets/sti-11h30-2026.rar), [Sti-rattrapage-2026.rar](Sujets/Sti-rattrapage-2026.rar) |

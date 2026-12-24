@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Réservation d'une croisière</title>
+    <link rel="stylesheet" href="styles2.css">
+    <script src="controles2.js"></script>
+</head>
+<body>
+    <form action="reservation.php" method="post" onsubmit="return verif2()" onreset="document.getElementById('nb').value='1/10'">
+        <fieldset>
+            <legend>Client</legend>
+            <label>Type identifiant :</label>
+            <input type="radio" id="typePasseport" name="typeId" value="Passeport">
+            <label for="typePasseport">Passeport</label>
+            <input type="radio" id="typeCIN" name="typeId" value="CIN">
+            <label for="typeCIN">CIN</label><br>
+
+            <label for="idCl">Identifiant :</label>
+            <input type="text" id="idCl" name="idCl"><br>
+
+            <label for="nomCl">Nom &amp; prénom :</label>
+            <input type="text" id="nomCl" name="nomCl"><br>
+
+            <label for="telCl">Téléphone :</label>
+            <input type="tel" id="telCl" name="telCl"><br>
+        </fieldset><br>
+
+        <fieldset>
+            <legend>Réservation</legend>
+            <label for="idCro">Croisière :</label>
+            <select id="idCro" name="idCro">
+                <option value="101">Eclat méditerranéen</option>
+                <option value="102">Perle d'Azur</option>
+                <option value="103">Riviera des Mers</option>
+            </select><br>
+
+            <label for="nbPlace">Nombre places :</label>
+            <input type="range" id="nbPlace" name="nbPlace" min="1" max="10" value="1" oninput="nombres()" onchange="nombres()">
+            <output id="nb" for="nbPlace">1/10</output>
+        </fieldset><br>
+
+        <div>
+            <input type="reset" value="Annuler">
+            <input type="submit" value="Valider">
+        </div>
+    </form>
+</body>
+</html>

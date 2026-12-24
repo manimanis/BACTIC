@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Evaluation d'un modèle</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="controle.js"></script>
+</head>
+<body>
+  <form name="f2" method="post" action="evaluation.php" onsubmit="return verif2();">
+    <fieldset>
+      <legend>Evaluation d'un modèle :</legend>
+
+      <div class="form-row">
+        <label class="field-label" for="numPermis">N° Permis :</label>
+        <input type="text" name="numPermis" id="numPermis" placeholder="xx/xxxxx" maxlength="8">
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="idModele">Modèle testé :</label>
+        <select name="idModele" id="idModele">
+          <option value="">Choisir un modèle</option>
+          <option value="15">WALLYS IRIS</option>
+          <option value="26">WALLYS 619</option>
+          <option value="38">WALLYS 216</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <strong>Notes attribuées (de 1 à 5) :</strong>
+      </div>
+
+      <div class="form-row">
+        <label for="securite">Sécurité :</label>
+        <input class="note-input" type="text" name="securite" id="securite" maxlength="1">
+        <label for="conduite">Conduite :</label>
+        <input class="note-input" type="text" name="conduite" id="conduite" maxlength="1">
+        <label for="confort">Confort :</label>
+        <input class="note-input" type="text" name="confort" id="confort" maxlength="1">
+      </div>
+
+      <div class="form-row">
+        <label>
+          <input type="checkbox" name="robot" value="1"> Je ne suis pas un robot
+        </label>
+      </div>
+
+      <div class="actions">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Valider">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

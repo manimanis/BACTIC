@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Enregistrement d'un testeur</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="controle.js"></script>
+</head>
+<body>
+  <form name="f1" method="post" action="enregistrement.php" onsubmit="return verif1();">
+    <fieldset>
+      <legend>Enregistrement d'un testeur :</legend>
+
+      <div class="form-row">
+        <label class="field-label" for="numPermis">N° Permis :</label>
+        <input type="text" name="numPermis" id="numPermis" placeholder="xx/xxxxx" maxlength="8">
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="nom">Nom :</label>
+        <input type="text" name="nom" id="nom" maxlength="20">
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="prenom">Prénom :</label>
+        <input type="text" name="prenom" id="prenom" maxlength="20">
+      </div>
+
+      <div class="form-row">
+        <label class="field-label">Genre :</label>
+        <label><input type="radio" name="genre" value="F"> Féminin</label>
+        <label><input type="radio" name="genre" value="M"> Masculin</label>
+      </div>
+
+      <div class="actions">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Ajouter">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

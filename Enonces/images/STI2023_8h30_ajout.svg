@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" width="680" height="322" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="322" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">STI2023_8h30 — ajout.html</text>
+  <!-- Carte formulaire -->
+  <rect x="20" y="44" width="640" height="264" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="68" font-size="14.5" font-weight="700" fill="#0f172a">Ajout d&apos;un habit</text>
+  <line x1="36" y1="78" x2="644" y2="78" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Catégorie -->
+  <text x="40" y="111" font-size="12.5" font-weight="500" fill="#1f2937">Catégorie</text>
+  <rect x="220" y="92" width="260" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="230" y="110" font-size="11.5" fill="#334155">Sélectionner une catégorie</text>
+  <path d="M462 103 L467 108 L472 103" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Description -->
+  <text x="40" y="149" font-size="12.5" font-weight="500" fill="#1f2937">Description</text>
+  <rect x="220" y="130" width="260" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- Taille -->
+  <text x="40" y="187" font-size="12.5" font-weight="500" fill="#1f2937">Taille</text>
+  <circle cx="230" cy="183" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="242" y="187" font-size="12" fill="#334155">S</text>
+  <circle cx="286" cy="183" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="298" y="187" font-size="12" fill="#334155">M</text>
+  <circle cx="346" cy="183" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="358" y="187" font-size="12" fill="#334155">L</text>
+  <circle cx="404" cy="183" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="416" y="187" font-size="12" fill="#334155">XL</text>
+
+  <!-- Prix de location -->
+  <text x="40" y="226" font-size="12.5" font-weight="500" fill="#1f2937">Prix de location</text>
+  <rect x="220" y="207" width="260" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="490" y="226" font-size="12" fill="#475569">DT</text>
+
+  <!-- Boutons -->
+  <line x1="36" y1="248" x2="644" y2="248" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="40" y="260" width="112" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="96" y="279" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Annuler</text>
+  <rect x="164" y="260" width="112" height="30" rx="5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="220" y="279" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Ajouter</text>
+</svg>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="mesStyles.css">
+</head>
+
+<body>
+    <form method="post" action="evaulation.php" onsubmit="return valide2()">
+        <!-- appel de la fonction js et du fichier php  -->
+        <fieldset>
+            <legend id="eval">Evaluation d'un bijou</legend>
+            <label>Identifiant : </label>
+            <input name="idBij" type="text" id="idBij"><br><br>
+
+            <label>Expert : </label>
+            <select name="idExp" id="idExp">
+                <option value="">Choisir un expert</option>
+                <option value="A22">Chokri Sfaxi</option>
+                <option value="A23">Mohamed Jerbi</option>
+                <option value="A24">Radhia Gafsi</option>
+            </select>
+
+            <fieldset>
+                <legend id="crit">Critères d'évaluation</legend>
+                <label>Finition : </label>
+                <input name="finition" type="number" id="finition"><br><br>
+                <legend>Originalité : </legend>
+                <input name="or" type="radio" id="c1" value='O'> Oui
+                <input name="or" type="radio" id="c2" value='N'> Non
+                <br><br>
+                <label>Commentaire : </label>
+                <input name="commentaire" type="text" id="commentaire"><br><br>
+            </fieldset><br>
+            <div class="bt">
+                <input type="reset" id="exit" value="Annuler">
+                <input type="submit" id="save" value="Enregistrer">
+            </div>
+        </fieldset>
+    </form>
+    <script src="mesControles.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 398" width="680" height="398" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="398" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">STI2026 (Rattrapage) — modele.html</text>
+  <!-- Carte formulaire -->
+  <rect x="20" y="44" width="640" height="338" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Fieldset principal : Ajout d'un modèle IA -->
+  <rect x="36" y="64" width="608" height="300" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+  <rect x="48" y="55" width="154" height="18" fill="#ffffff"/>
+  <text x="54" y="68" font-size="12.5" font-weight="700" fill="#0f172a">Ajout d&apos;un modèle IA</text>
+  <!-- Sous-fieldset 1 : Modèle IA -->
+  <rect x="52" y="84" width="576" height="122" rx="5" fill="none" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="64" y="75" width="76" height="18" fill="#ffffff"/>
+  <text x="70" y="88" font-size="12" font-weight="600" fill="#334155">Modèle IA</text>
+  <!-- Identifiant du modèle IA -->
+  <text x="72" y="119" font-size="12.5" font-weight="500" fill="#1f2937">Identifiant du modèle IA :</text>
+  <rect x="260" y="100" width="248" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Nom du modèle IA -->
+  <text x="72" y="155" font-size="12.5" font-weight="500" fill="#1f2937">Nom du modèle IA :</text>
+  <rect x="260" y="136" width="248" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Type du modèle IA -->
+  <text x="72" y="191" font-size="12.5" font-weight="500" fill="#1f2937">Type du modèle IA :</text>
+  <rect x="260" y="172" width="248" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="270" y="190" font-size="11.5" fill="#334155">Choisir un type</text>
+  <path d="M490 183 L495 188 L500 183" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Sous-fieldset 2 : Version du modèle IA -->
+  <rect x="52" y="222" width="576" height="86" rx="5" fill="none" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="64" y="213" width="150" height="18" fill="#ffffff"/>
+  <text x="70" y="226" font-size="12" font-weight="600" fill="#334155">Version du modèle IA</text>
+  <!-- Libellé de la version -->
+  <text x="72" y="257" font-size="12.5" font-weight="500" fill="#1f2937">Libellé de la version :</text>
+  <rect x="260" y="238" width="248" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Date de la version -->
+  <text x="72" y="293" font-size="12.5" font-weight="500" fill="#1f2937">Date de la version :</text>
+  <rect x="260" y="274" width="200" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="270" y="292" font-size="11.5" fill="#64748b">jj/mm/aaaa</text>
+  <rect x="436" y="281" width="14" height="13" rx="2" fill="none" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="436" y1="285" x2="450" y2="285" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="440" y1="279" x2="440" y2="282" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="446" y1="279" x2="446" y2="282" stroke="#64748b" stroke-width="1.2"/>
+  <!-- Boutons -->
+  <line x1="52" y1="318" x2="628" y2="318" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="392" y="326" width="112" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="448" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Annuler</text>
+  <rect x="516" y="326" width="112" height="30" rx="5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="572" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Enregistrer</text>
+</svg>

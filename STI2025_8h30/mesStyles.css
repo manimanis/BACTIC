@@ -1,0 +1,86 @@
+#divbt { text-align: center; }
+
+h1 {
+    position: relative;
+    left: 75px;
+    width: 95%;
+    height: 60px;
+    padding: 20px 0px 0px 0px;
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
+
+img {
+    width: 70px;
+    height: 80px;
+    position: fixed;
+    margin: 0px 0px 20px 0px;
+}
+
+nav {
+    height: 450px;
+    position: fixed;
+    width: 24%;
+}
+
+nav a {
+    display: block;
+    margin: 15px 10px;
+}
+
+a {
+    text-shadow: 5px 5px 3px red;
+}
+
+a:active {
+    font-style: italic;
+}
+
+section {
+    width: 70%;
+    height: 450px;
+    position: relative;
+    left: 25%;
+    border-radius: 3px;
+    box-shadow: 2px 5px 10px black;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+}
+
+footer {
+    margin: 20px 0px 0px 0px;
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 10px 0px;
+}
+
+label {
+    width: 180px;
+    display: inline-block;
+    margin: 10px;
+}
+
+fieldset {
+    border: 2px dotted black;
+}
+
+legend { font-weight: bold; }
+
+input[type="text"] { width: 172px; }
+
+table {
+    border-collapse: collapse;
+    width: 90%;
+    margin: 15px auto;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: center;
+}

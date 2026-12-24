@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 356" width="680" height="356" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="356" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">STI2022_8h30 — evaluation.html</text>
+  <!-- Carte formulaire -->
+  <rect x="20" y="44" width="640" height="298" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="68" font-size="14.5" font-weight="700" fill="#0f172a">Evaluation d&apos;un modèle :</text>
+  <line x1="36" y1="78" x2="644" y2="78" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- N° Permis (colonne gauche) -->
+  <text x="40" y="111" font-size="12.5" font-weight="500" fill="#1f2937">N° Permis :</text>
+  <rect x="132" y="92" width="160" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- Modèle testé (colonne droite) -->
+  <text x="326" y="111" font-size="12.5" font-weight="500" fill="#1f2937">Modèle testé :</text>
+  <rect x="434" y="92" width="196" height="28" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="444" y="110" font-size="11.5" fill="#ffffff">Choisir un modèle</text>
+  <rect x="606" y="92" width="24" height="28" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <path d="M613 103 L618 109 L623 103" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Liste déroulante Modèle -->
+  <rect x="434" y="120" width="196" height="64" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="444" y="136" font-size="11" fill="#334155">WALLYS IRIS</text>
+  <text x="444" y="156" font-size="11" fill="#334155">WALLYS 619</text>
+  <text x="444" y="176" font-size="11" fill="#334155">WALLYS 216</text>
+
+  <!-- Notes attribuées -->
+  <text x="40" y="198" font-size="12.5" font-weight="600" fill="#1f2937">Notes attribuées :</text>
+  <text x="64" y="232" font-size="12.5" font-weight="500" fill="#1f2937">Sécurité :</text>
+  <rect x="132" y="213" width="90" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="252" y="232" font-size="12.5" font-weight="500" fill="#1f2937">Conduite :</text>
+  <rect x="326" y="213" width="90" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="448" y="232" font-size="12.5" font-weight="500" fill="#1f2937">Confort :</text>
+  <rect x="514" y="213" width="90" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- Case à cocher -->
+  <text x="40" y="268" font-size="12.5" font-weight="500" fill="#1f2937">Je ne suis pas un robot :</text>
+  <rect x="208" y="255" width="16" height="16" rx="2.5" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Boutons -->
+  <line x1="36" y1="284" x2="644" y2="284" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="404" y="296" width="112" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="460" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Annuler</text>
+  <rect x="528" y="296" width="112" height="30" rx="5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="584" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Valider</text>
+</svg>

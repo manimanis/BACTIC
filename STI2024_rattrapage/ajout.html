@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajout d'un trajet</title>
+  <link href="mesStyles.css" rel="stylesheet" type="text/css">
+  <script src="mesControles.js"></script>
+</head>
+<body>
+  <form action="ajout.php" method="post" onsubmit="return trajet()">
+    <fieldset>
+      <legend>Nouveau trajet</legend>
+      <table>
+        <tr>
+          <td><label for="depart">Adresse de départ</label></td>
+          <td><input type="text" id="depart" name="depart" maxlength="30"></td>
+          <td><label for="arrivee">Adresse d'arrivée</label></td>
+          <td><input type="text" id="arrivee" name="arrivee" maxlength="30"></td>
+        </tr>
+        <tr>
+          <td><label for="dateDep">Date de départ</label></td>
+          <td><input type="date" id="dateDep" name="dateDep"></td>
+          <td><label for="heureDep">Heure de départ</label></td>
+          <td><input type="time" id="heureDep" name="heureDep"></td>
+        </tr>
+        <tr>
+          <td><label for="prix">Prix</label></td>
+          <td><input type="number" id="prix" name="prix"></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><label for="immat">N° d'immatriculation</label></td>
+          <td><input type="text" id="immat" name="immat" maxlength="9"></td>
+          <td><label for="mdp">Mot de passe</label></td>
+          <td><input type="password" id="mdp" name="mdp" maxlength="6"></td>
+        </tr>
+      </table>
+      <div class="btn">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Enregistrer">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajout des mesures</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="controle.js"></script>
+</head>
+<body>
+  <form name="f1" method="post" action="Mesures.php" onsubmit="return Test1();">
+    <fieldset>
+      <legend>Ajout des mesures :</legend>
+
+      <div class="form-row">
+        <label class="field-label" for="IdStation">Station :</label>
+        <select name="IdStation" id="IdStation">
+          <option value="">Choisir une station</option>
+          <option value="60715">Carthage</option>
+          <option value="60731">Enfidha-Aéroport</option>
+          <option value="60780">El-Borma</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="Saison">Saison :</label>
+        <select name="Saison" id="Saison">
+          <option value="">Choisir une saison</option>
+          <option value="Hiver">Hiver</option>
+          <option value="Printemps">Printemps</option>
+          <option value="Eté">Eté</option>
+          <option value="Automne">Automne</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label">Année :</label>
+        <label><input type="radio" name="Annee" value="2018"> 2018</label>
+        <label><input type="radio" name="Annee" value="2019"> 2019</label>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="Temperature">Température :</label>
+        <input type="text" name="Temperature" id="Temperature"> (°C)
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="Pluie">Pluie :</label>
+        <input type="text" name="Pluie" id="Pluie"> (mm)
+      </div>
+
+      <div class="actions">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Ajouter">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

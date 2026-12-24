@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Location d'un habit</title>
+  <link rel="stylesheet" href="mesStyles.css">
+  <script src="controles.js"></script>
+</head>
+<body>
+  <form name="f2" method="post" action="location.php" onsubmit="return verif2();">
+    <fieldset>
+      <legend>Location d'un habit</legend>
+
+      <div class="form-row">
+        <label class="field-label" for="codeHab">Code habit</label>
+        <input type="text" name="codeHab" id="codeHab">
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="cin">Cin client</label>
+        <input type="text" name="cin" id="cin" maxlength="8">
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="duree">Durée location</label>
+        <input type="text" name="duree" id="duree" maxlength="1">
+      </div>
+
+      <div class="actions">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Louer">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

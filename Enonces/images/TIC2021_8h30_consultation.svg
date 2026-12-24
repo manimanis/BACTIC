@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 326" width="680" height="326" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="326" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2021_8h30 — Consultation.html</text>
+  <!-- Carte formulaire -->
+  <rect x="20" y="44" width="640" height="268" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="68" font-size="14.5" font-weight="700" fill="#0f172a">Consultation :</text>
+  <line x1="36" y1="78" x2="644" y2="78" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Station -->
+  <text x="40" y="111" font-size="12.5" font-weight="500" fill="#1f2937">Station :</text>
+  <rect x="210" y="92" width="260" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="220" y="110" font-size="11.5" fill="#334155">Choisir une station</text>
+  <rect x="446" y="92" width="24" height="28" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <path d="M453 103 L458 109 L463 103" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Liste déroulante Station -->
+  <rect x="210" y="120" width="260" height="84" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <rect x="211" y="121" width="258" height="20" fill="#2563eb"/>
+  <text x="220" y="135" font-size="11" fill="#ffffff">Choisir une station</text>
+  <text x="220" y="155" font-size="11" fill="#334155">Carthage</text>
+  <text x="220" y="175" font-size="11" fill="#334155">Enfidha-Aéroport</text>
+  <text x="220" y="195" font-size="11" fill="#334155">El-Borma</text>
+
+  <!-- Donnée climatique -->
+  <text x="40" y="232" font-size="12.5" font-weight="500" fill="#1f2937">Donnée climatique :</text>
+  <circle cx="220" cy="228" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="232" y="232" font-size="12" fill="#334155">Température</text>
+  <circle cx="352" cy="228" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="364" y="232" font-size="12" fill="#334155">Pluie</text>
+
+  <!-- Boutons -->
+  <line x1="36" y1="252" x2="644" y2="252" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="404" y="264" width="112" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="460" y="283" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Annuler</text>
+  <rect x="528" y="264" width="112" height="30" rx="5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="584" y="283" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Afficher</text>
+</svg>

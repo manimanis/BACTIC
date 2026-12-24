@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesure de performance</title>
+    <link rel="stylesheet" href="mesStyles.css">
+    <script src="mesControles.js"></script>
+</head>
+<body>
+    <form action="mesure.php" method="post" onsubmit="return controle2()">
+        <fieldset>
+            <legend>Mesure de performance d'une version</legend>
+            <fieldset>
+                <legend>Version du modèle IA</legend>
+                <label for="libVer">Libellé de la version :</label>
+                <input type="text" id="libVer" name="libVer"><br>
+
+                <label for="idSec">Secteur d'exploitation :</label>
+                <select id="idSec" name="idSec">
+                    <option value="" selected>Choisir un secteur</option>
+                    <option value="1">Education</option>
+                    <option value="2">Santé</option>
+                    <option value="3">Industrie</option>
+                </select>
+            </fieldset><br>
+
+            <fieldset>
+                <legend>Critères de performance</legend>
+                <label for="valPre">Valeur de la précision :</label>
+                <input type="number" id="valPre" name="valPre" min="1" max="100" required><br>
+
+                <label>Latence :</label>
+                <input type="radio" id="latF" name="latence" value="F">
+                <label for="latF">Faible</label>
+                <input type="radio" id="latM" name="latence" value="M">
+                <label for="latM">Moyenne</label>
+                <input type="radio" id="latE" name="latence" value="E">
+                <label for="latE">Elevée</label>
+            </fieldset><br>
+
+            <div>
+                <input type="reset" value="Annuler">
+                <input type="submit" value="Enregistrer">
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>

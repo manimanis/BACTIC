@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mise à jour d'un taxi</title>
+  <link href="mesStyles.css" rel="stylesheet" type="text/css">
+  <script src="mesControles.js"></script>
+</head>
+<body>
+  <form action="majTaxi.php" method="post" onsubmit="return maj()">
+    <fieldset>
+      <legend>Mise à jour d'un taxi</legend>
+      <table>
+        <tr>
+          <td><label for="nbPlace">Nombre de places</label></td>
+          <td colspan="3">
+            <input type="range" id="nbPlace" name="nbPlace" min="2" max="8" value="4" oninput="nombrePlace()" onchange="nombrePlace()">
+            <label id="nb"></label>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4">
+            <label for="mobRed">Mobilité réduite</label>
+            <input type="checkbox" id="mobRed" name="mobRed" value="O">
+            &nbsp;&nbsp;
+            <label for="siegBb">Siège bébé</label>
+            <input type="checkbox" id="siegBb" name="siegBb" value="O">
+            &nbsp;&nbsp;
+            <label for="wifi">Connexion Wifi</label>
+            <input type="checkbox" id="wifi" name="wifi" value="O">
+          </td>
+        </tr>
+        <tr>
+          <td><label for="immat">N° d'immatriculation</label></td>
+          <td><input type="text" id="immat" name="immat" maxlength="9"></td>
+          <td><label for="mdp">Mot de passe</label></td>
+          <td><input type="password" id="mdp" name="mdp" maxlength="6"></td>
+        </tr>
+      </table>
+      <div class="btn">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Enregistrer">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 302" width="680" height="302" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="302" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">STI2025 (Rattrapage) — evaluation.html</text>
+  <!-- Carte formulaire -->
+  <rect x="20" y="44" width="640" height="244" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="68" font-size="14.5" font-weight="700" fill="#0f172a">Évaluation d&apos;un plat préparé par un chef</text>
+  <line x1="36" y1="78" x2="644" y2="78" stroke="#e2e8f0" stroke-width="1.2"/>
+  <!-- Ligne 1 : CIN + Dégustateur -->
+  <text x="40" y="111" font-size="12.5" font-weight="500" fill="#1f2937">N° CIN du chef :</text>
+  <rect x="148" y="92" width="160" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="330" y="111" font-size="12.5" font-weight="500" fill="#1f2937">Dégustateur :</text>
+  <rect x="424" y="92" width="212" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="434" y="110" font-size="11.5" fill="#334155">Choisir un dégustateur</text>
+  <path d="M618 103 L623 108 L628 103" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Notes attribuées -->
+  <text x="40" y="148" font-size="12.5" font-weight="700" fill="#0f172a">Notes attribuées :</text>
+  <text x="40" y="178" font-size="12" font-weight="500" fill="#1f2937">Originalité :</text>
+  <rect x="120" y="160" width="90" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="130" y="178" font-size="12" fill="#334155">0</text>
+  <text x="234" y="178" font-size="12" font-weight="500" fill="#1f2937">Présentation :</text>
+  <rect x="328" y="160" width="90" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="338" y="178" font-size="12" fill="#334155">0</text>
+  <text x="442" y="178" font-size="12" font-weight="500" fill="#1f2937">Goût :</text>
+  <rect x="490" y="160" width="90" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="500" y="178" font-size="12" fill="#334155">0</text>
+  <!-- Moyenne -->
+  <text x="40" y="214" font-size="12.5" font-weight="700" fill="#0f172a">La note obtenue = 0</text>
+  <!-- Boutons -->
+  <line x1="36" y1="226" x2="644" y2="226" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="223" y="240" width="112" height="30" rx="5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="279" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Évaluer</text>
+  <rect x="345" y="240" width="112" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="401" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Annuler</text>
+</svg>

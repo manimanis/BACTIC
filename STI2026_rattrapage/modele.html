@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajout d'un modèle IA</title>
+    <link rel="stylesheet" href="mesStyles.css">
+    <script src="mesControles.js"></script>
+</head>
+<body onload="initialiser()">
+    <form action="modele.php" method="post" onsubmit="return controle1()" onreset="setTimeout(initialiser, 0)">
+        <fieldset>
+            <legend>Ajout d'un modèle IA</legend>
+            <fieldset>
+                <legend>Modèle IA</legend>
+                <label for="idMod">Identifiant du modèle IA :</label>
+                <input type="text" id="idMod" name="idMod"><br>
+
+                <label for="nomMod">Nom du modèle IA :</label>
+                <input type="text" id="nomMod" name="nomMod"><br>
+
+                <label for="idType">Type du modèle IA :</label>
+                <select id="idType" name="idType">
+                    <option value="" selected>Choisir un type</option>
+                    <option value="N01">LLM</option>
+                    <option value="V02">Machine learning</option>
+                    <option value="14R">Génératif</option>
+                </select>
+            </fieldset><br>
+
+            <fieldset>
+                <legend>Version du modèle IA</legend>
+                <label for="libVer">Libellé de la version :</label>
+                <input type="text" id="libVer" name="libVer"><br>
+
+                <label for="dateVer">Date de la version :</label>
+                <input type="date" id="dateVer" name="dateVer">
+            </fieldset><br>
+
+            <div>
+                <input type="reset" value="Annuler">
+                <input type="submit" value="Enregistrer">
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>

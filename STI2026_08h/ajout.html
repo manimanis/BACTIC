@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+  <title> Ajout d'un nouveau bijou </title>
+  <!-- liaison avec mesControles.js -->
+  <script src="mesControles.js"></script>
+  <!-- liaison avec mesStyles.css -->
+  <link rel="stylesheet" href="mesStyles.css">
+</head>
+
+<body>
+  <form method="post" action="ajout.php" onsubmit="return valide1()">
+    <!-- appel de la fonction js et du fichier php  -->
+    <fieldset id="principal">
+      <legend> Ajout d'un bijou </legend>
+      <fieldset id="details">
+        <legend> Détails </legend>
+        <label> Identifiant : </label>
+        <input name="idBij" type="text" id="idBij"><br><br>
+        <label> Description : </label>
+        <input name="desc" type="text" id="desc" required><br><br>
+        <label> Prix de vente : </label>
+        <input name="prix" type="number" id="prix">
+        <label> dinars </label><br><br>
+        <label> Poids : </label>
+        <input name="poids" type="number" id="poids" value="1">
+        <label> gramme(s)</label><br>
+      </fieldset>
+      <fieldset id="Composition">
+        <legend> Composition </legend>
+        <input name="c1" type="checkbox" id="c1" value='A'> Argent
+        <input name="c2" type="checkbox" id="c2" value='R'> Or
+        <input name="c3" type="checkbox" id="c3" value='P'> Platine
+      </fieldset><br>
+      <div class="bt">
+        <input type="reset" id="exit" value="Annuler">
+        <input type="submit" id="save" value="Enregistrer">
+      </div>
+    </fieldset>
+  </form>
+  <script src="mesControles.js"></script>
+</body>
+
+</html>

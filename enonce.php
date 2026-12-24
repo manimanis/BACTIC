@@ -36,6 +36,17 @@ $solutionEntries = [
     'TIC2018.md'     => 'TIC2018/evaluation.html',
     'TIC2019.md'     => 'TIC2019/sondage.html',
     'TIC2020.md'     => 'TIC2020/index.html',
+    'TIC2021_8h30.md' => 'TIC2021_8h30/index.html',
+    'STI2022_8h30.md' => 'STI2022_8h30/index.html',
+    'STI2023_8h30.md' => 'STI2023_8h30/index.html',
+    'STI2023_rattrapage.md' => 'STI2023_rattrapage/index.html',
+    'STI2024_8h30.md' => 'STI2024_8h30/index.html',
+    'STI2024_rattrapage.md' => 'STI2024_rattrapage/index.html',
+    'STI2025_8h30.md' => 'STI2025_8h30/index.html',
+    'STI2025_rattrapage.md' => 'STI2025_rattrapage/index.html',
+    'STI2026_8h30.md' => 'STI2026_8h30/index.html',
+    'STI2026_11h30.md' => 'STI2026_11h30/index.html',
+    'STI2026_rattrapage.md' => 'STI2026_rattrapage/index.html',
 ];
 
 // Lister les fichiers Markdown disponibles dans Enonces/

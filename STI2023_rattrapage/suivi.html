@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Suivi des colis</title>
+  <link rel="stylesheet" href="mesStyles.css">
+</head>
+<body>
+  <form action="suivi.php" method="post">
+    <fieldset>
+      <legend>Suivi des colis</legend>
+      <table>
+        <tr>
+          <td><label for="dateDeb">Période de dépôt entre les dates</label></td>
+          <td>
+            <input type="date" id="dateDeb" name="dateDeb">
+            <span>et</span>
+            <input type="date" id="dateFin" name="dateFin">
+          </td>
+        </tr>
+        <tr>
+          <td><label>Etat de livraison</label></td>
+          <td>
+            <label><input type="checkbox" id="nonLivre" name="nonLivre" value="0" checked> Non livré</label>
+            <label><input type="checkbox" id="livre" name="livre" value="1"> Livré</label>
+          </td>
+        </tr>
+      </table>
+      <div class="actions">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Afficher">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="390" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2021_8h30 — Mesures.html</text>
+  <!-- Carte formulaire -->
+  <rect x="20" y="44" width="640" height="332" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="68" font-size="14.5" font-weight="700" fill="#0f172a">Ajout des mesures :</text>
+  <line x1="36" y1="78" x2="644" y2="78" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Station (colonne gauche) -->
+  <text x="40" y="111" font-size="12.5" font-weight="500" fill="#1f2937">Station :</text>
+  <rect x="112" y="92" width="198" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="122" y="110" font-size="11.5" fill="#334155">Choisir une station</text>
+  <rect x="286" y="92" width="24" height="28" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <path d="M293 103 L298 109 L303 103" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Liste déroulante Station -->
+  <rect x="112" y="120" width="198" height="84" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <rect x="113" y="121" width="196" height="20" fill="#2563eb"/>
+  <text x="122" y="135" font-size="11" fill="#ffffff">Choisir une station</text>
+  <text x="122" y="155" font-size="11" fill="#334155">Carthage</text>
+  <text x="122" y="175" font-size="11" fill="#334155">Enfidha-Aéroport</text>
+  <text x="122" y="195" font-size="11" fill="#334155">El-Borma</text>
+
+  <!-- Saison (colonne droite) -->
+  <text x="342" y="111" font-size="12.5" font-weight="500" fill="#1f2937">Saison :</text>
+  <rect x="408" y="92" width="198" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="418" y="110" font-size="11.5" fill="#334155">Choisir une saison</text>
+  <rect x="582" y="92" width="24" height="28" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <path d="M589 103 L594 109 L599 103" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Liste déroulante Saison -->
+  <rect x="408" y="120" width="198" height="104" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <rect x="409" y="121" width="196" height="20" fill="#2563eb"/>
+  <text x="418" y="135" font-size="11" fill="#ffffff">Choisir une saison</text>
+  <text x="418" y="155" font-size="11" fill="#334155">Hiver</text>
+  <text x="418" y="175" font-size="11" fill="#334155">Printemps</text>
+  <text x="418" y="195" font-size="11" fill="#334155">Eté</text>
+  <text x="418" y="215" font-size="11" fill="#334155">Automne</text>
+
+  <!-- Année -->
+  <text x="40" y="236" font-size="12.5" font-weight="500" fill="#1f2937">Année :</text>
+  <circle cx="122" cy="232" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="134" y="236" font-size="12" fill="#334155">2018</text>
+  <circle cx="204" cy="232" r="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="216" y="236" font-size="12" fill="#334155">2019</text>
+
+  <!-- Température & Pluie -->
+  <text x="40" y="282" font-size="12.5" font-weight="500" fill="#1f2937">Température :</text>
+  <rect x="148" y="263" width="120" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="276" y="282" font-size="12" fill="#475569">(°C)</text>
+
+  <text x="342" y="282" font-size="12.5" font-weight="500" fill="#1f2937">Pluie :</text>
+  <rect x="408" y="263" width="120" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="536" y="282" font-size="12" fill="#475569">(mm)</text>
+
+  <!-- Boutons -->
+  <line x1="36" y1="312" x2="644" y2="312" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="404" y="326" width="112" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="460" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Annuler</text>
+  <rect x="528" y="326" width="112" height="30" rx="5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="584" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Ajouter</text>
+</svg>

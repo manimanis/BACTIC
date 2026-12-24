@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Affectation d'une parcelle</title>
+  <link href="mesStyles.css" rel="stylesheet" type="text/css">
+  <script src="mesControles.js"></script>
+</head>
+<body>
+  <form action="affectation.php" method="post" onsubmit="return affectation()">
+    <fieldset>
+      <legend>Affectation</legend>
+      <div class="unJardin">
+        <div class="parcelles" id="p1" onclick="choixParcelle(1)">1</div>
+        <div class="parcelles" id="p2" onclick="choixParcelle(2)">2</div>
+        <div class="parcelles" id="p3" onclick="choixParcelle(3)">3</div>
+        <div class="parcelles" id="p4" onclick="choixParcelle(4)">4</div>
+        <img id="img1" src="parcelles.jpeg" alt="Jardin"><br><br>
+
+        <table>
+          <tr>
+            <td><label for="idMem">Identifiant</label></td>
+            <td></td>
+            <td><input name="idMem" type="number" id="idMem"></td>
+            <td></td>
+            <td><label for="mdp">Mot de passe</label></td>
+            <td></td>
+            <td><input name="mdp" type="password" id="mdp"></td>
+          </tr>
+          <tr>
+            <td><label for="numPar">Numéro de la Parcelle</label></td>
+            <td></td>
+            <td><input name="numPar" type="number" id="numPar" readonly></td>
+            <td></td>
+            <td><label for="idJar">Jardin</label></td>
+            <td></td>
+            <td>
+              <select name="idJar" id="idJar">
+                <option value="">Sélectionner un jardin</option>
+                <option value="J1">Résidence des Pins</option>
+                <option value="R3">Eden des roses</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+        <div class="btn">
+          <input type="reset" value="Annuler">
+          <input type="submit" value="Enregistrer">
+        </div>
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

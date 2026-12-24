@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription d'un membre</title>
+  <link href="mesStyles.css" rel="stylesheet" type="text/css">
+  <script src="mesControles.js"></script>
+</head>
+<body>
+  <form action="inscription.php" method="post" onsubmit="return inscription()">
+    <fieldset>
+      <legend>Inscription</legend>
+      <table>
+        <tr>
+          <td><label for="nomMem">Nom</label></td>
+          <td><input type="text" id="nomMem" name="nomMem" maxlength="50"></td>
+        </tr>
+        <tr>
+          <td><label for="email">Adresse email</label></td>
+          <td><input type="email" id="email" name="email" maxlength="50"></td>
+        </tr>
+        <tr>
+          <td><label for="dateNais">Date de naissance</label></td>
+          <td><input type="date" id="dateNais" name="dateNais"></td>
+        </tr>
+        <tr>
+          <td><label>Genre</label></td>
+          <td>
+            <label><input type="radio" id="genreM" name="genre" value="M"> Masculin</label>
+            <label><input type="radio" id="genreF" name="genre" value="F"> Féminin</label>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="mdp">Mot de passe</label></td>
+          <td><input type="password" id="mdp" name="mdp" maxlength="6"></td>
+        </tr>
+        <tr>
+          <td><label for="mdp2">Retaper le mot de passe</label></td>
+          <td><input type="password" id="mdp2" name="mdp2" maxlength="6"></td>
+        </tr>
+      </table>
+      <div class="btn">
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Enregistrer">
+      </div>
+    </fieldset>
+  </form>
+</body>
+</html>

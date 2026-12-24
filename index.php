@@ -431,6 +431,193 @@ $epreuves = [
         'has_flash' => true,
         'test_data' => 'S\'inscrire (tél. 8 chiffres > 1) puis commander une quantité entière',
     ],
+    [
+        'id' => 'TIC2021_8h30',
+        'year' => '2021',
+        'session' => 'Session 2021 — 8h30',
+        'title' => 'Données climatiques (stations météo)',
+        'summary' => 'Saisie et consultation des mesures météorologiques (température, pluie) enregistrées par des stations.',
+        'folder' => 'TIC2021_8h30',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/TIC2021_8h30.md',
+        'pdf' => 'Sujets/sti-8h30-2021.pdf',
+        'archive' => null,
+        'db' => 'tic2021_8h30',
+        'sql' => 'tic2021_8h30.sql',
+        'has_flash' => false,
+        'test_data' => 'Station 60715 (Carthage) · Ex. (60715, 2019, Hiver, 14.2, 95)',
+    ],
+    [
+        'id' => 'STI2022_8h30',
+        'year' => '2022',
+        'session' => 'Session 2022 — 8h30',
+        'title' => 'Évaluation de nouveaux modèles de voitures',
+        'summary' => 'Enregistrement des testeurs et évaluation de modèles selon la sécurité, la conduite et le confort.',
+        'folder' => 'STI2022_8h30',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2022_8h30.md',
+        'pdf' => 'Sujets/sti-8h30-2022.pdf',
+        'archive' => null,
+        'db' => 'sti2022_8h30',
+        'sql' => 'sti2022_8h30.sql',
+        'has_flash' => false,
+        'test_data' => 'Testeur 33/44444 (Zaghdane Olfa) · Modèle 15 (WALLYS IRIS)',
+    ],
+    [
+        'id' => 'STI2023_8h30',
+        'year' => '2023',
+        'session' => 'Session 2023 — 8h30',
+        'title' => 'Location d\'habits traditionnels',
+        'summary' => 'Ajout et location de créations d\'habits traditionnels par catégorie, taille et durée.',
+        'folder' => 'STI2023_8h30',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2023_8h30.md',
+        'pdf' => 'Sujets/sti-8h30-2023.pdf',
+        'archive' => 'Sujets/sti-8h30-2023.rar',
+        'db' => 'sti2023_8h30',
+        'sql' => 'traditionnel.sql',
+        'has_flash' => false,
+        'test_data' => 'Client 02222222 · Habit 1 (disponible D) / 2 (non dispo N)',
+    ],
+    [
+        'id' => 'STI2023_rattrapage',
+        'year' => '2023',
+        'session' => 'Session 2023 — Rattrapage',
+        'title' => 'Livraison de colis (RapideCol)',
+        'summary' => 'Enregistrement des colis expéditeur/destinataire et suivi des livraisons entre deux dates.',
+        'folder' => 'STI2023_rattrapage',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2023_rattrapage.md',
+        'pdf' => 'Sujets/sti-rattrapage-2023.pdf',
+        'archive' => 'Sujets/sti-rattrapage-2023.rar',
+        'db' => 'sti2023_rattrapage',
+        'sql' => 'gestioncolis.sql',
+        'has_flash' => false,
+        'test_data' => 'CIN exp. 12345678 · Transporteurs AE512, BC542, B2355',
+    ],
+    [
+        'id' => 'STI2024_8h30',
+        'year' => '2024',
+        'session' => 'Session 2024 — 8h30',
+        'title' => 'Entretien collaboratif des jardins publics',
+        'summary' => 'Inscription des habitants et gestion collaborative des parcelles de jardins municipaux.',
+        'folder' => 'STI2024_8h30',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2024_8h30.md',
+        'pdf' => 'Sujets/sti-8h30-2024.pdf',
+        'archive' => 'Sujets/sti-8h30-2024.rar',
+        'db' => 'sti2024_8h30',
+        'sql' => 'sti2024_8h30.sql',
+        'has_flash' => false,
+        'test_data' => 'Membre 1 / mdp Abc123 · Jardins J1 et R3 (parcelles 1–8)',
+    ],
+    [
+        'id' => 'STI2024_rattrapage',
+        'year' => '2024',
+        'session' => 'Session 2024 — Rattrapage',
+        'title' => 'Partage de taxis',
+        'summary' => 'Ajout de trajets de taxis partagés et mise à jour des places et options du véhicule.',
+        'folder' => 'STI2024_rattrapage',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2024_rattrapage.md',
+        'pdf' => 'Sujets/sti-rattrapage-2024.pdf',
+        'archive' => 'Sujets/sti-rattrapage-2024.zip',
+        'db' => 'sti2024_rattrapage',
+        'sql' => 'sti2024_rattrapage.sql',
+        'has_flash' => false,
+        'test_data' => 'Taxi 245TU5679 (mdp Xab123) · 248TU34 (Y12345) · 246TU460 (Azerty)',
+    ],
+    [
+        'id' => 'STI2025_8h30',
+        'year' => '2025',
+        'session' => 'Session 2025 — 8h30',
+        'title' => 'Droits d\'accès (Futura Horizon AI)',
+        'summary' => 'Gestion des utilisateurs et des droits d\'accès aux documents partagés sur le serveur.',
+        'folder' => 'STI2025_8h30',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2025_8h30.md',
+        'pdf' => 'Sujets/sti-8h30-2025.pdf',
+        'archive' => 'Sujets/sti-8h30-2025.rar',
+        'db' => 'sti2025_8h30',
+        'sql' => 'tables.sql',
+        'has_flash' => false,
+        'test_data' => 'Utilisateur U001 (Ali GAFSI) · Document D0001',
+    ],
+    [
+        'id' => 'STI2025_rattrapage',
+        'year' => '2025',
+        'session' => 'Session 2025 — Rattrapage',
+        'title' => 'Évaluation d\'une compétition',
+        'summary' => 'Saisie et traitement d\'évaluations avec contrôles JavaScript, CSS3 et PHP/MySQL.',
+        'folder' => 'STI2025_rattrapage',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2025_rattrapage.md',
+        'pdf' => 'Sujets/sti-rattrapage-2025.pdf',
+        'archive' => 'Sujets/Sti-rattrapage-2025.rar',
+        'db' => 'sti2025_rattrapage',
+        'sql' => 'tables.sql',
+        'has_flash' => false,
+        'test_data' => 'Chef 22550022 (Mouna GHARBI) à évaluer · 22998877 (terminé)',
+    ],
+    [
+        'id' => 'STI2026_8h30',
+        'year' => '2026',
+        'session' => 'Session 2026 — 8h30',
+        'title' => 'Fabrication et évaluation de bijoux (Aurythia)',
+        'summary' => 'Ajout et évaluation des bijoux fabriqués par la société Aurythia.',
+        'folder' => 'STI2026_8h30',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2026_8h30.md',
+        'pdf' => 'Sujets/sti-8h30-2026.pdf',
+        'archive' => 'Sujets/sti-8h30-2026.rar',
+        'db' => 'sti2026_8h30',
+        'sql' => 'bijoux.sql',
+        'has_flash' => false,
+        'test_data' => 'Bijou bg123 (bague) · Artisan A24',
+    ],
+    [
+        'id' => 'STI2026_11h30',
+        'year' => '2026',
+        'session' => 'Session 2026 — 11h30',
+        'title' => 'Croisières maritimes (Marivana Voyages)',
+        'summary' => 'Recherche de croisières par destination/dates et réservation de places en ligne.',
+        'folder' => 'STI2026_11h30',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2026_11h30.md',
+        'pdf' => 'Sujets/sti-11h30-2026.pdf',
+        'archive' => 'Sujets/sti-11h30-2026.rar',
+        'db' => 'sti2026_11h30',
+        'sql' => 'croisiere.sql',
+        'has_flash' => false,
+        'test_data' => 'Croisière 104 (Alexandrie) · Clients 01234567 / A123456789',
+    ],
+    [
+        'id' => 'STI2026_rattrapage',
+        'year' => '2026',
+        'session' => 'Session 2026 — Rattrapage',
+        'title' => 'Gestion et évaluation de modèles IA',
+        'summary' => 'Ajout de modèles d\'IA / versions et enregistrement des mesures de performance (précision, latence).',
+        'folder' => 'STI2026_rattrapage',
+        'entry' => 'index.html',
+        'extra_links' => [],
+        'enonce' => 'Enonces/STI2026_rattrapage.md',
+        'pdf' => 'Sujets/Sti-rattrapage-2026.pdf',
+        'archive' => 'Sujets/Sti-rattrapage-2026.rar',
+        'db' => 'sti2026_rattrapage',
+        'sql' => 'sti2026_rattrapage.sql',
+        'has_flash' => false,
+        'test_data' => 'Modèles 001 (GPT), 002 (LLaMa), 003 (Random Forest)',
+    ],
 ];
 
 // Index par ID pour la validation stricte des actions POST
@@ -643,7 +830,9 @@ foreach ($epreuves as &$e) {
         }
     }
 
-    if ($e['db'] === null) {
+    if (!$e['has_solution']) {
+        $e['status'] = 'enonce_only';
+    } elseif ($e['db'] === null) {
         $e['status'] = 'none';
     } elseif ($e['db_installed']) {
         $e['status'] = 'installed';
@@ -653,7 +842,7 @@ foreach ($epreuves as &$e) {
         $e['status'] = 'not_installed';
     }
 
-    $e['tech'] = $e['db'] !== null ? 'php_mysql' : 'js_only';
+    $e['tech'] = !$e['has_solution'] ? 'sti_enonce' : ($e['db'] !== null ? 'php_mysql' : 'js_only');
 }
 unset($e);
 
@@ -670,7 +859,7 @@ function h(string|int $value): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Correction Sujets BAC TIC (2008–2020)</title>
+    <title>Correction Sujets BAC TIC / STI (2008–2026)</title>
     <style>
         :root {
             --bg: #f4f6f9;
@@ -854,6 +1043,7 @@ function h(string|int $value): string
         .badge.not_installed { background: var(--neutral-bg); color: #374151; }
         .badge.missing_sql { background: var(--warn-bg); color: var(--warn); }
         .badge.none { background: #eef2ff; color: #4338ca; }
+        .badge.enonce_only { background: #ecfeff; color: #0e7490; }
         .badge.flash { background: #fdf2f8; color: #9d174d; }
 
         .card-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text); }
@@ -943,8 +1133,8 @@ function h(string|int $value): string
 <div class="container">
     <header>
         <div>
-            <h1>Sujets &amp; Corrigés — BAC TIC (2008–2020)</h1>
-            <p class="subtitle">Section Sciences de l'informatique — Aperçu des épreuves et gestion des bases MySQL</p>
+            <h1>Sujets &amp; Corrigés — BAC TIC / STI (2008–2026)</h1>
+            <p class="subtitle">Section Sciences de l'informatique — TIC (2008–2021) puis STI (à partir de 2022) · Énoncés Markdown/SVG et gestion des bases MySQL</p>
         </div>
         <div class="header-actions">
             <div class="mysql-pill <?= $mysqlOk ? 'ok' : 'err' ?>">
@@ -983,7 +1173,7 @@ function h(string|int $value): string
         </div>
         <div class="stat-card">
             <div class="stat-value"><?= count($yearsList) ?></div>
-            <div class="stat-label">Sessions (2008–2020)</div>
+            <div class="stat-label">Sessions (2008–2026)</div>
         </div>
     </section>
 
@@ -1014,15 +1204,17 @@ function h(string|int $value): string
         </select>
         <select id="typeFilter" aria-label="Filtrer par technologie">
             <option value="">Tous les types</option>
-            <option value="php_mysql">PHP / MySQL</option>
-            <option value="js_only">JS uniquement</option>
+            <option value="php_mysql">PHP / MySQL (corrigés)</option>
+            <option value="js_only">JS uniquement (corrigés)</option>
             <option value="flash">Avec Flash</option>
+            <option value="sti_enonce">2021–2026 (énoncés)</option>
         </select>
         <select id="statusFilter" aria-label="Filtrer par état">
             <option value="">Tous les statuts</option>
             <option value="installed">BD installée</option>
             <option value="not_installed">BD non installée</option>
             <option value="none">Sans BD</option>
+            <option value="enonce_only">Énoncé seul</option>
         </select>
         <span class="count-label" id="visibleCount"><?= $totalEpreuves ?> épreuve(s)</span>
     </section>
@@ -1034,6 +1226,7 @@ function h(string|int $value): string
                 'installed' => 'BD installée',
                 'not_installed' => 'Non installée',
                 'missing_sql' => 'SQL manquant',
+                'enonce_only' => ((int) $e['year'] <= 2021 ? 'Énoncé TIC' : 'Énoncé STI'),
                 default => 'Sans BD',
             };
             $searchText = strtolower(
@@ -1102,6 +1295,18 @@ function h(string|int $value): string
                            href="enonce.php?file=<?= h(urlencode(basename($e['enonce']))) ?>"
                            target="_blank" rel="noopener">
                             Énoncé
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if (!empty($e['pdf']) && is_file(__DIR__ . '/' . $e['pdf'])): ?>
+                        <a class="btn btn-outline" href="<?= h($e['pdf']) ?>" target="_blank" rel="noopener">
+                            PDF
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if (!empty($e['archive']) && is_file(__DIR__ . '/' . $e['archive'])): ?>
+                        <a class="btn btn-outline" href="<?= h($e['archive']) ?>" download>
+                            Ressources
                         </a>
                     <?php endif; ?>
 

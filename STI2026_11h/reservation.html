@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Recherche de croisières </title>
+  <link rel="stylesheet" href="styles2.css">
+  <script src="controles2.js"></script>
+</head>
+
+<body>
+  <form action="reservation.php" method="post" onsubmit="return verif2()">
+    <!-- appel de la fonction js et du fichier php  -->
+    <fieldset>
+      <legend>Client</legend>
+      <label>Type d'identifiant</label>
+      <label><input type="radio" name="ti" id="ti-1" value="passeport"> Passeport</label>
+      <label><input type="radio" name="ti" id="ti-2" value="cin"> CIN</label>
+      <br>
+      <label>Identifiant : </label>
+        <input type="text" id="idCl" name="idCl"><br>
+        <label>Nom & Prenom</label>
+        <input type="text" id="np" name="np"><br>
+        <label>Téléphone</label>
+        <input type="tel" id="tel" name="tel"><br>
+      </fieldset>
+      <fieldset>
+        <legend>Réservation</legend>
+        <label>Croisière</label>
+        <select id="idCro" name="idCro">
+          <option value="101">Eclat méditerranéen</option>
+          <option value="102">Perle d'azur</option>
+          <option value="103">Riviera des Mers</option>
+        </select><br>
+        <label>Nombre de places</label>
+        <input type="range" id="nbp" name="nbp" value="1" min="1" max="10" oninput="nombres()">
+        <output id="nb">1/10</output><br>
+      </fieldset>
+      <div>
+        <input type="reset" value="Annuler">
+        <input type="submit" value="Valider">
+      </div>
+    </fieldset>
+  </form>
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Enregistrement d'un colis</title>
+  <link rel="stylesheet" href="mesStyles.css">
+  <script src="controles.js"></script>
+</head>
+<body>
+  <form action="enregistrement.php" method="post" onsubmit="return verif1()">
+    <fieldset>
+      <legend>Expéditeur</legend>
+      <table>
+        <tr>
+          <td><label for="cinExp">Cin</label></td>
+          <td><input type="text" id="cinExp" name="cinExp" maxlength="8"></td>
+        </tr>
+      </table>
+    </fieldset>
+
+    <fieldset>
+      <legend>Destinataire</legend>
+      <table>
+        <tr>
+          <td><label for="nomDest">Nom &amp; prénom</label></td>
+          <td><input type="text" id="nomDest" name="nomDest"></td>
+        </tr>
+        <tr>
+          <td><label for="adrDest">Adresse</label></td>
+          <td><input type="text" id="adrDest" name="adrDest"></td>
+        </tr>
+        <tr>
+          <td><label for="codePostal">Code postal</label></td>
+          <td><input type="number" id="codePostal" name="codePostal"></td>
+        </tr>
+      </table>
+    </fieldset>
+
+    <fieldset>
+      <legend>Colis</legend>
+      <table>
+        <tr>
+          <td><label>Fragile</label></td>
+          <td>
+            <label><input type="radio" id="fragileOui" name="fragile" value="F"> Oui</label>
+            <label><input type="radio" id="fragileNon" name="fragile" value="N"> Non</label>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="idTrans">Transporteur</label></td>
+          <td>
+            <select id="idTrans" name="idTrans">
+              <option value="">Sélectionner un transporteur</option>
+              <option value="AE512">FastColis</option>
+              <option value="BC542">Express Service</option>
+              <option value="B2355">RapideLiv</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+    </fieldset>
+
+    <div class="actions">
+      <input type="reset" value="Annuler">
+      <input type="submit" value="Ajouter">
+    </div>
+  </form>
+</body>
+</html>
