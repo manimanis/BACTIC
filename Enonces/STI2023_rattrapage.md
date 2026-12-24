@@ -84,17 +84,7 @@ La description des différents champs est présentée dans le tableau suivant :
 
 **a)** Créer la page `"index.html"` en respectant la disposition suivante :
 
-```text
-+-------------------------------------------------------------------+
-| Zone1 : <header>                                                  |
-+---------------+---------------------------------------------------+
-| Zone2 : <nav> | Zone3 : <section>                                 |
-|               |                                                   |
-|               |                                                   |
-+---------------+---------------------------------------------------+
-| Zone4 : <footer>                                                  |
-+-------------------------------------------------------------------+
-```
+![Aperçu de la structure index.html](images/STI2023_rattrapage_layout.svg)
 
 Sachant que :
 

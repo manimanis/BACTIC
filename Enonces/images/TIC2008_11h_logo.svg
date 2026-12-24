@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" width="680" height="210" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2008_11h — Animation.html (logo INFO 2008)</text>
+  <!-- Carte -->
+  <rect x="20" y="44" width="640" height="152" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Texte initial INFO2008 -->
+  <rect x="64" y="96" width="170" height="48" rx="6" fill="#eef2ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="149" y="126" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">INFO2008</text>
+  <!-- Flèche de transformation -->
+  <line x1="258" y1="120" x2="352" y2="120" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <polygon points="352,113 368,120 352,127" fill="#2563eb"/>
+  <text x="310" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2563eb">Interpolation</text>
+  <!-- Triangle final INFO / 2008 -->
+  <polygon points="480,62 406,174 554,174" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="480" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">INFO</text>
+  <text x="480" y="159" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">2008</text>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2016 — Disques.swf (Animation ovale + redimensionnement)</text>
+
+  <!-- Fig. 1 -->
+  <rect x="20" y="48" width="310" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="136" cy="107" rx="54" ry="42" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="136" cy="107" r="10" fill="#0f172a"/>
+  <circle cx="136" cy="65" r="7" fill="#2563eb"/>
+  <rect x="228" y="80" width="54" height="22" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="255" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Stop</text>
+  <rect x="228" y="108" width="54" height="22" rx="4" fill="#2563eb"/>
+  <text x="255" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Play</text>
+  <text x="64" y="156" font-size="11.5" font-weight="700" fill="#334155">Fig. 1</text>
+
+  <!-- Fig. 2 -->
+  <rect x="350" y="48" width="310" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="466" cy="107" rx="54" ry="42" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="466" cy="107" r="20" fill="#0f172a"/>
+  <circle cx="520" cy="107" r="7" fill="#2563eb"/>
+  <rect x="558" y="80" width="54" height="22" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="585" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Stop</text>
+  <rect x="558" y="108" width="54" height="22" rx="4" fill="#2563eb"/>
+  <text x="585" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Play</text>
+  <text x="394" y="156" font-size="11.5" font-weight="700" fill="#334155">Fig. 2</text>
+
+  <!-- Fig. 3 -->
+  <rect x="20" y="178" width="310" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="136" cy="237" rx="54" ry="42" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="136" cy="237" r="30" fill="#0f172a"/>
+  <circle cx="136" cy="279" r="7" fill="#2563eb"/>
+  <rect x="228" y="210" width="54" height="22" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="255" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Stop</text>
+  <rect x="228" y="238" width="54" height="22" rx="4" fill="#2563eb"/>
+  <text x="255" y="253" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Play</text>
+  <text x="64" y="286" font-size="11.5" font-weight="700" fill="#334155">Fig. 3</text>
+
+  <!-- Fig. 4 -->
+  <rect x="350" y="178" width="310" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="466" cy="237" rx="54" ry="42" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="466" cy="237" r="20" fill="#0f172a"/>
+  <circle cx="412" cy="237" r="7" fill="#2563eb"/>
+  <rect x="558" y="210" width="54" height="22" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="585" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Stop</text>
+  <rect x="558" y="238" width="54" height="22" rx="4" fill="#2563eb"/>
+  <text x="585" y="253" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Play</text>
+  <text x="394" y="286" font-size="11.5" font-weight="700" fill="#334155">Fig. 4</text>
+</svg>

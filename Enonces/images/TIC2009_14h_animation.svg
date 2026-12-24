@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="230" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2009_14h — Accueil.Html (Trajectoire non rectiligne)</text>
+  <!-- Scène -->
+  <rect x="20" y="44" width="640" height="172" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="68" font-size="13.5" font-weight="700" fill="#0f172a">Animation de déplacement d&apos;une voiture</text>
+  <line x1="36" y1="78" x2="644" y2="78" stroke="#e2e8f0" stroke-width="1.2"/>
+  <!-- Trajectoire courbe (guide de mouvement) -->
+  <path d="M80 176 C180 86, 290 212, 410 124 S550 110, 600 162" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <!-- Point de départ -->
+  <circle cx="80" cy="176" r="5" fill="#94a3b8"/>
+  <text x="80" y="198" text-anchor="middle" font-size="10.5" fill="#64748b">Départ</text>
+  <!-- Point d'arrivée -->
+  <circle cx="600" cy="162" r="5" fill="#16a34a"/>
+  <text x="600" y="184" text-anchor="middle" font-size="10.5" fill="#15803d">Arrivée</text>
+  <!-- Voiture fantôme (position initiale) -->
+  <g transform="translate(80,176) rotate(-32)" opacity="0.35">
+    <rect x="-20" y="-12" width="40" height="14" rx="4" fill="#64748b"/>
+    <path d="M-12 -12 L-7 -20 L8 -20 L13 -12 Z" fill="#94a3b8"/>
+    <circle cx="-11" cy="2" r="4.5" fill="#1e293b"/>
+    <circle cx="11" cy="2" r="4.5" fill="#1e293b"/>
+  </g>
+  <!-- Voiture principale (sur la courbe) -->
+  <g transform="translate(410,124) rotate(-20)">
+    <rect x="-24" y="-14" width="48" height="17" rx="5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/>
+    <path d="M-14 -14 L-8 -24 L10 -24 L16 -14 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.2"/>
+    <rect x="-6" y="-21" width="13" height="6" rx="1.5" fill="#eff6ff"/>
+    <circle cx="-13" cy="3" r="5.5" fill="#1e293b"/>
+    <circle cx="-13" cy="3" r="2.2" fill="#cbd5e1"/>
+    <circle cx="13" cy="3" r="5.5" fill="#1e293b"/>
+    <circle cx="13" cy="3" r="2.2" fill="#cbd5e1"/>
+  </g>
+  <!-- Légende -->
+  <text x="340" y="204" text-anchor="middle" font-size="11" fill="#475569">Interpolation de mouvement suivant une courbe (guide de trajectoire)</text>
+</svg>

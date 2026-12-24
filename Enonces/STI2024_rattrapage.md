@@ -108,19 +108,7 @@ La description des différents champs est présentée dans le tableau suivant :
 
 **a)** Créer la page `"index.html"` tout en la reliant au fichier `"mesStyles.css"` afin de respecter la disposition ci-contre.
 
-```text
-+-----------------------------------+
-| <header>                          |
-|   <h2>                            |
-+-----------------------------------+
-| +----------+ +------------------+ |
-| | <aside>  | | <main>           | |
-| |  <nav>   | |   <section>      | |
-| +----------+ +------------------+ |
-+-----------------------------------+
-| <footer>                          |
-+-----------------------------------+
-```
+![Aperçu de la structure index.html](images/STI2024_rattrapage_layout.svg)
 
 Sachant que :
 

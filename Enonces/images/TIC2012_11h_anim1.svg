@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="640" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="640" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="640" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2012 (11h) — Animation.html · Figure 1 (position initiale)</text>
+  <!-- Carte -->
+  <rect x="20" y="46" width="600" height="146" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="320" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Gestion des réclamations</text>
+  <line x1="44" y1="90" x2="596" y2="90" stroke="#e2e8f0" stroke-width="1.2"/>
+  <!-- Trajectoire -->
+  <line x1="138" y1="136" x2="492" y2="136" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <!-- Icône Téléphone -->
+  <rect x="64" y="108" width="60" height="54" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <path d="M84 122 C84 120 86 119 88 119 L92 119 C94 119 95 121 95 123 L94 127 C94 128 92 129 91 129 C92 133 95 136 99 137 C99 136 100 134 101 134 L105 133 C107 133 109 134 109 136 L109 140 C109 142 108 144 106 144 C94 144 84 134 84 122 Z" fill="#4f46e5"/>
+  <text x="94" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Téléphone</text>
+  <!-- Boule (position initiale) -->
+  <circle cx="144" cy="136" r="10" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+  <!-- Icône Ordinateur -->
+  <rect x="516" y="108" width="60" height="54" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="528" y="118" width="36" height="24" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <line x1="546" y1="142" x2="546" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="536" y1="149" x2="556" y2="149" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+  <text x="546" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Ordinateur</text>
+</svg>

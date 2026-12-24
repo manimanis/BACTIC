@@ -91,20 +91,7 @@ Les descriptions des différents champs sont présentées dans le tableau suivan
 
 **a)** Créer la page `"index.html"` tout en respectant la disposition suivante :
 
-```text
-Zone 1  -->  +---------------------------------------------------+
-             |        [logo.png : ACADÉMIE TUNISIENNE DE CUISINE]|
-             |              Compétition culinaire                |
-Zone 2  -->  +---------------------------------------------------+
-             |     [ Évaluation d'un chef ]   [ Bilan des éval.] |
-Zone 3  -->  +---------------------------------------------------+
-             |                                                   |
-             |              (zone d'affichage)                   |
-             |                                                   |
-Zone 4  -->  +---------------------------------------------------+
-             |                      ATC -                        |
-             +---------------------------------------------------+
-```
+![Aperçu de la structure index.html](images/STI2025_rattrapage_layout.svg)
 
 Sachant que :
 

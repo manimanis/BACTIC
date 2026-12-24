@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 296" width="680" height="296" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="296" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2009 (11h) — Index.html (jeu de cadres)</text>
+  <!-- Conteneur blanc -->
+  <rect x="20" y="44" width="640" height="232" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Cadre 1 (haut) -->
+  <rect x="30" y="54" width="620" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="340" y="81" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Cadre 1</text>
+  <text x="340" y="100" text-anchor="middle" font-size="12" fill="#334155">Logo.html (animation)</text>
+  <!-- Cadre 2 (gauche) -->
+  <rect x="30" y="122" width="180" height="144" rx="6" fill="#eef2ff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="120" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Cadre 2</text>
+  <text x="120" y="176" text-anchor="middle" font-size="11.5" fill="#475569">Menu.html</text>
+  <line x1="48" y1="188" x2="192" y2="188" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="120" y="214" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2563eb" text-decoration="underline">Employés</text>
+  <text x="120" y="238" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2563eb" text-decoration="underline">Employeurs</text>
+  <!-- Cadre 3 (droite) -->
+  <rect x="218" y="122" width="432" height="144" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="434" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Cadre 3</text>
+  <text x="434" y="194" text-anchor="middle" font-size="12" fill="#334155">Initialement : Accueil.html</text>
+  <text x="434" y="216" text-anchor="middle" font-size="12" fill="#334155">Affichage : Inscription.html / Recherche.html</text>
+</svg>

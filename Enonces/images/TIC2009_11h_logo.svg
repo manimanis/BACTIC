@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 236" width="680" height="236" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="236" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2009 (11h) — Logo.html (animation du disque bleu)</text>
+  <!-- Carte blanche -->
+  <rect x="20" y="44" width="640" height="172" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Étape 1 : largeur max -->
+  <rect x="34" y="60" width="112" height="112" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <ellipse cx="90" cy="116" rx="44" ry="44" fill="#2563eb" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="90" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Recherche</text>
+  <text x="90" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Emploi</text>
+  <text x="90" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">(largeur max)</text>
+  <!-- Flèche 1 -->
+  <path d="M150 116 L158 116 M155 112 L159 116 L155 120" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Étape 2 : rétrécissement -->
+  <rect x="162" y="60" width="112" height="112" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <ellipse cx="218" cy="116" rx="22" ry="44" fill="#3b82f6" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="218" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Recher-</text>
+  <text x="218" y="118" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">che</text>
+  <text x="218" y="130" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Emploi</text>
+  <text x="218" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">(rétrécissement)</text>
+  <!-- Flèche 2 -->
+  <path d="M278 116 L286 116 M283 112 L287 116 L283 120" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Étape 3 : largeur nulle -->
+  <rect x="290" y="60" width="100" height="112" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="340" y1="72" x2="340" y2="160" stroke="#1e40af" stroke-width="3" stroke-linecap="round"/>
+  <text x="340" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">(largeur nulle)</text>
+  <!-- Flèche 3 -->
+  <path d="M394 116 L402 116 M399 112 L403 116 L399 120" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Étape 4 : élargissement -->
+  <rect x="406" y="60" width="112" height="112" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <ellipse cx="462" cy="116" rx="22" ry="44" fill="#3b82f6" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="462" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Recher-</text>
+  <text x="462" y="118" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">che</text>
+  <text x="462" y="130" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Employés</text>
+  <text x="462" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">(élargissement)</text>
+  <!-- Flèche 4 -->
+  <path d="M522 116 L530 116 M527 112 L531 116 L527 120" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Étape 5 : largeur max -->
+  <rect x="534" y="60" width="112" height="112" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <ellipse cx="590" cy="116" rx="44" ry="44" fill="#2563eb" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="590" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Recherche</text>
+  <text x="590" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Employés</text>
+  <text x="590" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">(largeur max)</text>
+</svg>

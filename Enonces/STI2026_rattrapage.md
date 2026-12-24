@@ -114,23 +114,7 @@ La description des différents champs est présentée dans le tableau suivant :
 
 a) Créer la page `"index.html"` tout en respectant la disposition ci-après :
 
-```text
-+--------------------------------------+
-|              <header>                |
-|  +--------------------------------+  |
-|  |             <img>              |  |
-|  +--------------------------------+  |
-+--------------------------------------+
-+--------------------------------------+
-|               <main>                 |
-|                <h1>                  |
-|  +-------+  +---------------------+  |
-|  | <nav> |  |      <section>      |  |
-|  |       |  |                     |  |
-|  |       |  |                     |  |
-|  +-------+  +---------------------+  |
-+--------------------------------------+
-```
+![Aperçu de la structure index.html](images/STI2026_rattrapage_layout.svg)
 
 Sachant que :
 - L'élément `<img>` contient l'image nommée `"modele.png"` située dans votre dossier de travail.

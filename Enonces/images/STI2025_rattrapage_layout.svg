@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 342" width="680" height="342" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="342" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">STI2025 (Rattrapage) — index.html</text>
+  <!-- Carte page -->
+  <rect x="20" y="44" width="640" height="278" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Zone 1 : header -->
+  <rect x="36" y="60" width="608" height="76" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <rect x="46" y="70" width="118" height="20" rx="4" fill="#4f46e5"/>
+  <text x="105" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone 1 : &lt;header&gt;</text>
+  <rect x="210" y="71" width="260" height="24" rx="4" fill="#fefce8" stroke="#eab308" stroke-width="1.2"/>
+  <text x="340" y="87" text-anchor="middle" font-size="10.5" font-weight="600" fill="#713f12">logo.png — Académie Tunisienne de Cuisine</text>
+  <text x="340" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Compétition culinaire (&lt;h1&gt;)</text>
+  <!-- Zone 2 : nav -->
+  <rect x="36" y="146" width="608" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="46" y="158" width="98" height="20" rx="4" fill="#2563eb"/>
+  <text x="95" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone 2 : &lt;nav&gt;</text>
+  <rect x="210" y="156" width="160" height="24" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="290" y="172" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">Évaluation d&apos;un chef</text>
+  <rect x="386" y="156" width="160" height="24" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="466" y="172" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">Bilan des évaluations</text>
+  <!-- Zone 3 : section -->
+  <rect x="36" y="200" width="608" height="60" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="46" y="210" width="122" height="20" rx="4" fill="#16a34a"/>
+  <text x="107" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone 3 : &lt;section&gt;</text>
+  <text x="380" y="227" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Zone d&apos;affichage des pages web</text>
+  <text x="380" y="245" text-anchor="middle" font-size="11" fill="#166534">Par défaut : evaluation.html</text>
+  <!-- Zone 4 : footer -->
+  <rect x="36" y="270" width="608" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <rect x="46" y="280" width="114" height="20" rx="4" fill="#475569"/>
+  <text x="103" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone 4 : &lt;footer&gt;</text>
+  <text x="380" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">ATC - &lt;année&gt; (&lt;h2&gt;)</text>
+</svg>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 356" width="680" height="356" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="356" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">STI2024 (8h30) — index.html</text>
+  <!-- Carte page -->
+  <rect x="20" y="44" width="640" height="292" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- header -->
+  <rect x="36" y="60" width="608" height="96" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="48" y="77" font-size="11.5" font-weight="700" fill="#4338ca">&lt;header&gt;</text>
+  <!-- h1 -->
+  <rect x="50" y="84" width="580" height="28" rx="4" fill="#ffffff" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="62" y="102" font-size="10.5" font-weight="700" fill="#4f46e5">&lt;h1&gt;</text>
+  <text x="340" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Jardinons ensemble</text>
+  <!-- nav -->
+  <rect x="50" y="118" width="580" height="28" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="62" y="136" font-size="10.5" font-weight="700" fill="#1d4ed8">&lt;nav&gt;</text>
+  <text x="340" y="136" text-anchor="middle" font-size="11.5" fill="#1e3a8a">Inscription d&apos;un membre   ·   Affectation d&apos;une parcelle</text>
+  <!-- main -->
+  <rect x="36" y="166" width="608" height="106" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="48" y="183" font-size="11.5" font-weight="700" fill="#475569">&lt;main&gt;</text>
+  <!-- section -->
+  <rect x="50" y="191" width="388" height="69" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="62" y="209" font-size="10.5" font-weight="700" fill="#15803d">&lt;section&gt;</text>
+  <text x="244" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Par défaut : inscription.html</text>
+  <text x="244" y="249" text-anchor="middle" font-size="10.5" fill="#166534">(zone d&apos;affichage des pages web)</text>
+  <!-- aside -->
+  <rect x="450" y="191" width="180" height="69" rx="5" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="462" y="209" font-size="10.5" font-weight="700" fill="#a16207">&lt;aside&gt;</text>
+  <text x="540" y="233" text-anchor="middle" font-size="12" font-weight="600" fill="#713f12">jardin.jpeg</text>
+  <!-- footer -->
+  <rect x="36" y="282" width="608" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="48" y="306" font-size="11" font-weight="700" fill="#475569">&lt;footer&gt;</text>
+  <text x="365" y="306" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">• Email : admin@jardinpartage.tn     • Téléphone : +216 60 600 600</text>
+</svg>

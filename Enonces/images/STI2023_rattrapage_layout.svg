@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">STI2023 (Rattrapage) — index.html</text>
+  <!-- Carte page -->
+  <rect x="20" y="44" width="640" height="246" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Zone1 : header -->
+  <rect x="36" y="60" width="608" height="58" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <rect x="46" y="70" width="118" height="20" rx="4" fill="#4f46e5"/>
+  <text x="105" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone1 : &lt;header&gt;</text>
+  <text x="340" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Livraison rapide des colis</text>
+  <!-- Zone2 : nav -->
+  <rect x="36" y="128" width="194" height="100" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="46" y="138" width="98" height="20" rx="4" fill="#2563eb"/>
+  <text x="95" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone2 : &lt;nav&gt;</text>
+  <text x="50" y="182" font-size="11.2" fill="#1e3a8a">• Enregistrement d&apos;un colis</text>
+  <text x="50" y="204" font-size="11.2" fill="#1e3a8a">• Suivi des colis</text>
+  <!-- Zone3 : section -->
+  <rect x="242" y="128" width="402" height="100" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="252" y="138" width="118" height="20" rx="4" fill="#16a34a"/>
+  <text x="311" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone3 : &lt;section&gt;</text>
+  <text x="443" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Zone d&apos;affichage des pages web</text>
+  <text x="443" y="202" text-anchor="middle" font-size="11.5" fill="#166534">Par défaut : enregistrement.html</text>
+  <!-- Zone4 : footer -->
+  <rect x="36" y="238" width="608" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <rect x="46" y="248" width="112" height="20" rx="4" fill="#475569"/>
+  <text x="102" y="262" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Zone4 : &lt;footer&gt;</text>
+  <text x="380" y="262" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Contactez-nous à l&apos;adresse mail support@rapidecol.tn</text>
+</svg>

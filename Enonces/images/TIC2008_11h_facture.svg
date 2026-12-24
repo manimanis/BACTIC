@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" width="680" height="286" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="286" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2008 (11h) — Facture.php</text>
+  <!-- Carte facture -->
+  <rect x="20" y="44" width="640" height="222" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="340" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Facture</text>
+  <line x1="40" y1="84" x2="640" y2="84" stroke="#e2e8f0" stroke-width="1.2"/>
+  <!-- Nom et prénom -->
+  <text x="296" y="114" font-size="12.5" font-weight="500" fill="#1f2937">Nom et prénom</text>
+  <rect x="398" y="96" width="222" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Ligne des 3 champs -->
+  <text x="148" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">Produit</text>
+  <rect x="60" y="158" width="176" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="340" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">Prix unitaire</text>
+  <rect x="252" y="158" width="176" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="532" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">Quantité</text>
+  <rect x="444" y="158" width="176" height="26" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Montant à payer -->
+  <text x="532" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Montant à payer</text>
+  <rect x="444" y="218" width="176" height="28" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/>
+  <!-- Lien Retour -->
+  <text x="60" y="242" font-size="12.5" font-weight="600" fill="#2563eb" text-decoration="underline">Retour</text>
+</svg>

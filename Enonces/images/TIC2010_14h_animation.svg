@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2010_14h — Accueil.html (Bibliothèque du lycée)</text>
+  <!-- Carte -->
+  <rect x="20" y="44" width="640" height="202" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Grand livre ouvert au centre-gauche -->
+  <g transform="translate(220,152)">
+    <!-- Couverture arrière -->
+    <path d="M-158 -62 L-8 -54 L-8 66 L-158 58 Z" fill="#1e3a8a"/>
+    <path d="M158 -62 L8 -54 L8 66 L158 58 Z" fill="#1e3a8a"/>
+    <!-- Page gauche -->
+    <path d="M-150 -68 Q-78 -78 -4 -58 L-4 58 Q-78 40 -150 50 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Page droite -->
+    <path d="M150 -68 Q78 -78 4 -58 L4 58 Q78 40 150 50 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Reliure centrale -->
+    <path d="M-4 -58 Q0 -52 4 -58 L4 58 Q0 64 -4 58 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>
+    <!-- Texte page gauche -->
+    <text x="-76" y="-22" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e3a8a">Bibliothèque</text>
+    <text x="-76" y="2" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e3a8a">du</text>
+    <text x="-76" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e3a8a">lycée</text>
+    <!-- Texte page droite -->
+    <text x="76" y="-12" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">GESTION</text>
+    <text x="76" y="14" text-anchor="middle" font-size="15" font-weight="800" fill="#2563eb">EMPRUNT</text>
+  </g>
+
+  <!-- 3 petits livres ouverts en diagonale montante vers la droite -->
+  <!-- Petit livre 1 (le plus grand des 3) -->
+  <g transform="translate(456,162) scale(0.95)">
+    <path d="M-36 -18 Q-18 -26 0 -14 Q18 -26 36 -18 L36 16 Q18 8 0 20 Q-18 8 -36 16 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="0" y1="-14" x2="0" y2="20" stroke="#2563eb" stroke-width="1.4"/>
+    <line x1="-26" y1="-6" x2="-8" y2="-4" stroke="#93c5fd" stroke-width="1.3"/>
+    <line x1="-26" y1="2" x2="-8" y2="4" stroke="#93c5fd" stroke-width="1.3"/>
+    <line x1="8" y1="-4" x2="26" y2="-6" stroke="#93c5fd" stroke-width="1.3"/>
+    <line x1="8" y1="4" x2="26" y2="2" stroke="#93c5fd" stroke-width="1.3"/>
+  </g>
+  <!-- Petit livre 2 (moyen) -->
+  <g transform="translate(528,124) scale(0.72)">
+    <path d="M-36 -18 Q-18 -26 0 -14 Q18 -26 36 -18 L36 16 Q18 8 0 20 Q-18 8 -36 16 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+    <line x1="0" y1="-14" x2="0" y2="20" stroke="#2563eb" stroke-width="1.5"/>
+  </g>
+  <!-- Petit livre 3 (le plus petit) -->
+  <g transform="translate(588,92) scale(0.5)">
+    <path d="M-36 -18 Q-18 -26 0 -14 Q18 -26 36 -18 L36 16 Q18 8 0 20 Q-18 8 -36 16 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="0" y1="-14" x2="0" y2="20" stroke="#2563eb" stroke-width="1.8"/>
+  </g>
+
+  <!-- Note boucle mot par mot -->
+  <text x="340" y="232" text-anchor="middle" font-size="11" fill="#475569">Apparition en boucle, mot par mot : « Bibliothèque » → « du » → « lycée »</text>
+</svg>
