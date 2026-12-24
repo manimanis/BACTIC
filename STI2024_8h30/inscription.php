@@ -12,13 +12,7 @@ $dateNais = isset($_POST['dateNais']) ? trim($_POST['dateNais']) : '';
 $genre = isset($_POST['genre']) ? trim($_POST['genre']) : '';
 $mdp = isset($_POST['mdp']) ? $_POST['mdp'] : '';
 
-$nomMemEsc = mysqli_real_escape_string($mysqli, $nomMem);
-$emailEsc = mysqli_real_escape_string($mysqli, $email);
-$dateNaisEsc = mysqli_real_escape_string($mysqli, $dateNais);
-$genreEsc = mysqli_real_escape_string($mysqli, $genre);
-$mdpEsc = mysqli_real_escape_string($mysqli, $mdp);
-
-$sqlCheck = "SELECT idMem FROM membre WHERE email = '$emailEsc'";
+$sqlCheck = "SELECT idMem FROM membre WHERE email = '$email'";
 $resCheck = mysqli_query($mysqli, $sqlCheck);
 ?>
 <!DOCTYPE html>
@@ -36,7 +30,7 @@ if ($resCheck && mysqli_num_rows($resCheck) > 0) {
     echo '<p>Adresse email déjà utilisée !</p>';
 } else {
     $sqlInsert = "INSERT INTO membre (nomMem, genre, dateNais, email, mdp) "
-        . "VALUES ('$nomMemEsc', '$genreEsc', '$dateNaisEsc', '$emailEsc', '$mdpEsc')";
+        . "VALUES ('$nomMem', '$genre', '$dateNais', '$email', '$mdp')";
     if (mysqli_query($mysqli, $sqlInsert)) {
         $idGenere = mysqli_insert_id($mysqli);
         echo '<p>' . $idGenere . ' - Inscription réussie</p>';

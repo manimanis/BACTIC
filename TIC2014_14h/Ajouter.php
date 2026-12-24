@@ -32,15 +32,11 @@
       } else {
         mysqli_set_charset($mysqli, 'utf8mb4');
 
-        $pseudoEsc = mysqli_real_escape_string($mysqli, $pseudo);
-        $idlogEsc = mysqli_real_escape_string($mysqli, $idlog);
-        $commentaireEsc = mysqli_real_escape_string($mysqli, $commentaire);
-
         if ($pseudo === '' || $idlog === '' || !ctype_digit($noteStr) || (int)$noteStr < 0 || (int)$noteStr > 10) {
           echo '<p class="message message-erreur">Données invalides. Veuillez vérifier le formulaire.</p>';
         } else {
           $note = (int)$noteStr;
-          $reqVerif = "SELECT Pseudo FROM internaute WHERE Pseudo = '$pseudoEsc'";
+          $reqVerif = "SELECT Pseudo FROM internaute WHERE Pseudo = '$pseudo'";
           $resVerif = mysqli_query($mysqli, $reqVerif);
 
           if (!$resVerif || mysqli_num_rows($resVerif) === 0) {
@@ -48,7 +44,7 @@
           } else {
             $dateAvis = date('Y-m-d H:i:s');
             $reqInsert = "INSERT INTO avis (Pseudo, IdLog, DateAvis, Note, Commentaire)
-                          VALUES ('$pseudoEsc', '$idlogEsc', '$dateAvis', $note, '$commentaireEsc')";
+                          VALUES ('$pseudo', '$idlog', '$dateAvis', $note, '$commentaire')";
             $resInsert = mysqli_query($mysqli, $reqInsert);
 
             if ($resInsert) {

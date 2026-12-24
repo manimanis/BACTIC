@@ -31,9 +31,9 @@
       } else {
         echo '<table class="tableau">';
         echo '<tr><th>Libellé</th><th>Moyenne des notes</th></tr>';
-        while ($row = mysqli_fetch_assoc($res)) {
-          $libelle = htmlspecialchars($row['Libelle'], ENT_QUOTES, 'UTF-8');
-          $moyenne = number_format((float)$row['Moyenne'], 2, '.', '');
+        while ($row = mysqli_fetch_array($res)) {
+          $libelle = $row['Libelle'];
+          $moyenne = round((float)$row['Moyenne'], 2);
           echo '<tr>';
           echo '<td>' . $libelle . '</td>';
           echo '<td>' . $moyenne . ' / 10</td>';

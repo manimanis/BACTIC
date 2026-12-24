@@ -1,11 +1,11 @@
 <?php
 include "connexion.php";
 
-$idCl = isset($_POST["idCl"]) ? mysqli_real_escape_string($mysqli, trim($_POST["idCl"])) : "";
+$idCl = isset($_POST["idCl"]) ? trim($_POST["idCl"]) : "";
 $nomClRaw = isset($_POST["nomCl"]) ? trim($_POST["nomCl"]) : "";
-$nomCl = mysqli_real_escape_string($mysqli, ucwords(strtolower($nomClRaw)));
+$nomCl = ucwords(strtolower($nomClRaw));
 $telCl = isset($_POST["telCl"]) ? intval($_POST["telCl"]) : 0;
-$idCro = isset($_POST["idCro"]) ? mysqli_real_escape_string($mysqli, trim($_POST["idCro"])) : "";
+$idCro = isset($_POST["idCro"]) ? trim($_POST["idCro"]) : "";
 $nbPlace = isset($_POST["nbPlace"]) ? intval($_POST["nbPlace"]) : 1;
 ?>
 <!DOCTYPE html>
@@ -39,7 +39,7 @@ if ($idCl === "" || $idCro === "") {
         if (mysqli_query($mysqli, $sqlInsRes)) {
             echo "<p>Réservation enregistrée dans l'attente de confirmation</p>";
         } else {
-            echo "<p>Erreur lors de l'enregistrement de la réservation : " . htmlspecialchars(mysqli_error($mysqli)) . "</p>";
+            echo "<p>Erreur lors de l'enregistrement de la réservation : " . mysqli_error($mysqli) . "</p>";
         }
     }
 }

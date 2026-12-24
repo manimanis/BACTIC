@@ -16,7 +16,7 @@ if (!$mysqli) {
 
     $totalDeg = 0;
     $resDeg = mysqli_query($mysqli, "SELECT COUNT(*) AS nb FROM degustateur");
-    if ($resDeg && $rowDeg = mysqli_fetch_assoc($resDeg)) {
+    if ($resDeg && $rowDeg = mysqli_fetch_array($resDeg)) {
         $totalDeg = intval($rowDeg['nb']);
     }
 
@@ -30,13 +30,13 @@ if (!$mysqli) {
     if ($res && mysqli_num_rows($res) > 0) {
         echo "<table>";
         echo "<tr><th>Nom chef</th><th>Nom plat</th><th>Moyenne notes</th><th>Etat</th></tr>";
-        while ($row = mysqli_fetch_assoc($res)) {
+        while ($row = mysqli_fetch_array($res)) {
             $nbEval = intval($row['nbEval']);
             $etat = ($nbEval >= $totalDeg && $totalDeg > 0) ? "Evaluation terminée" : "Evaluation en cours";
             echo "<tr>";
-            echo "<td>" . htmlspecialchars($row['nomChef']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['nomPla']) . "</td>";
-            echo "<td>" . htmlspecialchars(number_format(floatval($row['moy']), 2, '.', '')) . "</td>";
+            echo "<td>" . $row['nomChef'] . "</td>";
+            echo "<td>" . $row['nomPla'] . "</td>";
+            echo "<td>" . round(floatval($row['moy']), 2) . "</td>";
             echo "<td>" . $etat . "</td>";
             echo "</tr>";
         }

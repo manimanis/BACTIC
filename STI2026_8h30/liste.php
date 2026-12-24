@@ -22,11 +22,11 @@ if (!$mysqli) {
     if ($res && mysqli_num_rows($res) > 0) {
         echo "<table>";
         echo "<tr><th>Identifiant</th><th>Description</th><th>Moyenne (Finition)</th></tr>";
-        while ($row = mysqli_fetch_assoc($res)) {
+        while ($row = mysqli_fetch_array($res)) {
             echo "<tr>";
-            echo "<td>" . htmlspecialchars($row['idBij']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['description']) . "</td>";
-            echo "<td>" . htmlspecialchars(number_format(floatval($row['moyenne']), 2, '.', '')) . "</td>";
+            echo "<td>" . $row['idBij'] . "</td>";
+            echo "<td>" . $row['description'] . "</td>";
+            echo "<td>" . round(floatval($row['moyenne']), 2) . "</td>";
             echo "</tr>";
         }
         echo "</table>";

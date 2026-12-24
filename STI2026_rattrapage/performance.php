@@ -24,11 +24,11 @@ if (!$res || mysqli_num_rows($res) === 0) {
 } else {
     echo "<table border='1'>";
     echo "<tr><th>Modèle</th><th>Moyenne de la précision</th></tr>";
-    while ($row = mysqli_fetch_assoc($res)) {
+    while ($row = mysqli_fetch_array($res)) {
         $moy = round((float)$row["moyenne"], 2);
         echo "<tr>";
-        echo "<td>" . htmlspecialchars($row["nomMod"]) . "</td>";
-        echo "<td style='text-align: center;'>" . htmlspecialchars((string)$moy) . "</td>";
+        echo "<td>" . $row["nomMod"] . "</td>";
+        echo "<td style='text-align: center;'>" . $moy . "</td>";
         echo "</tr>";
     }
     echo "</table>";

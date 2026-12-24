@@ -21,12 +21,12 @@ if (isset($_POST['IdStation']) && isset($_POST['Donnee'])) {
 
     $sqlStation = "SELECT Nom FROM Station WHERE IdStation = $idStation";
     $resStation = mysqli_query($mysqli, $sqlStation);
-    $rowStation = $resStation ? mysqli_fetch_assoc($resStation) : null;
+    $rowStation = $resStation ? mysqli_fetch_array($resStation) : null;
 
     if (!$rowStation) {
         echo '<p class="msg">Station introuvable.</p>';
     } else {
-        $nomStation = htmlspecialchars($rowStation['Nom'], ENT_QUOTES, 'UTF-8');
+        $nomStation = $rowStation['Nom'];
         echo '<h3>Station : ' . $nomStation . '</h3>';
 
         $sql = "SELECT Mesure.Saison, Mesure.Annee, Mesure.Temperature, Mesure.Pluie
@@ -40,11 +40,11 @@ if (isset($_POST['IdStation']) && isset($_POST['Donnee'])) {
             echo '<table>';
             echo '<thead><tr><th>Saison</th><th>Année</th><th>Mesure enregistrée</th></tr></thead>';
             echo '<tbody>';
-            while ($row = mysqli_fetch_assoc($res)) {
-                $saison = htmlspecialchars($row['Saison'], ENT_QUOTES, 'UTF-8');
+            while ($row = mysqli_fetch_array($res)) {
+                $saison = $row['Saison'];
                 $annee = (int) $row['Annee'];
                 if ($donnee === 'Temperature') {
-                    $valeur = htmlspecialchars($row['Temperature'], ENT_QUOTES, 'UTF-8') . ' °C';
+                    $valeur = $row['Temperature'] . ' °C';
                 } else {
                     $valeur = (int) $row['Pluie'] . ' mm';
                 }

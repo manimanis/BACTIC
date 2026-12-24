@@ -12,7 +12,7 @@ $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2012_11h');
 
 if (!$mysqli) {
     $estErreur = true;
-    $message = 'Erreur de connexion à la base de données : ' . htmlspecialchars(mysqli_connect_error(), ENT_QUOTES, 'UTF-8');
+    $message = 'Erreur de connexion à la base de données : ' . mysqli_connect_error();
 } else {
     mysqli_set_charset($mysqli, 'utf8mb4');
 
@@ -24,9 +24,6 @@ if (!$mysqli) {
         $message = 'Veuillez choisir une catégorie valide.';
     } else {
         $idCat = intval($cat);
-        $telEsc = mysqli_real_escape_string($mysqli, $tel);
-        $descEsc = mysqli_real_escape_string($mysqli, $desc);
-
         // Vérifier que la catégorie existe et si c'est "Autres"
         $reqCat = "SELECT IdCat, Libelle FROM Categorie WHERE IdCat = $idCat";
         $resCat = mysqli_query($mysqli, $reqCat);
@@ -35,23 +32,23 @@ if (!$mysqli) {
             $estErreur = true;
             $message = 'La catégorie sélectionnée est introuvable.';
         } else {
-            $rowCat = mysqli_fetch_assoc($resCat);
+            $rowCat = mysqli_fetch_array($resCat);
             if ($rowCat['Libelle'] === 'Autres' && $desc === '') {
                 $estErreur = true;
                 $message = 'Le champ Description doit être non vide pour la catégorie Autres.';
             } else {
                 // Vérifier que le client existe
-                $reqClient = "SELECT TelClt, Nom, Prenom FROM Client WHERE TelClt = '$telEsc'";
+                $reqClient = "SELECT TelClt, Nom, Prenom FROM Client WHERE TelClt = '$tel'";
                 $resClient = mysqli_query($mysqli, $reqClient);
 
                 if (!$resClient || mysqli_num_rows($resClient) === 0) {
                     $estErreur = true;
                     $message = "Le client portant le numéro $tel n'est pas enregistré dans la base de données.";
                 } else {
-                    $rowClient = mysqli_fetch_assoc($resClient);
+                    $rowClient = mysqli_fetch_array($resClient);
 
                     // Vérifier s'il a déjà une réclamation non traitée
-                    $reqRec = "SELECT NumRec FROM Reclamation WHERE TelClt = '$telEsc' AND Etat = 'N'";
+                    $reqRec = "SELECT NumRec FROM Reclamation WHERE TelClt = '$tel' AND Etat = 'N'";
                     $resRec = mysqli_query($mysqli, $reqRec);
 
                     if ($resRec && mysqli_num_rows($resRec) > 0) {
@@ -60,16 +57,16 @@ if (!$mysqli) {
                     } else {
                         // Insertion de la nouvelle réclamation
                         $reqInsert = "INSERT INTO Reclamation (Description, Etat, DateRec, DateRep, TelClt, IdCat) "
-                                   . "VALUES ('$descEsc', 'N', NOW(), NULL, '$telEsc', $idCat)";
+                                   . "VALUES ('$desc', 'N', NOW(), NULL, '$tel', $idCat)";
 
                         if (mysqli_query($mysqli, $reqInsert)) {
                             $numRec = mysqli_insert_id($mysqli);
-                            $nomComplet = htmlspecialchars($rowClient['Prenom'] . ' ' . $rowClient['Nom'], ENT_QUOTES, 'UTF-8');
-                            $libelleCat = htmlspecialchars($rowCat['Libelle'], ENT_QUOTES, 'UTF-8');
+                            $nomComplet = $rowClient['Prenom'] . ' ' . $rowClient['Nom'];
+                            $libelleCat = $rowCat['Libelle'];
                             $message = "Réclamation n° $numRec ajoutée avec succès pour le client $nomComplet (Catégorie : $libelleCat).";
                         } else {
                             $estErreur = true;
-                            $message = "Erreur lors de l'ajout de la réclamation : " . htmlspecialchars(mysqli_error($mysqli), ENT_QUOTES, 'UTF-8');
+                            $message = "Erreur lors de l'ajout de la réclamation : " . mysqli_error($mysqli);
                         }
                     }
                 }

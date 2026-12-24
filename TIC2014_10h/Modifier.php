@@ -15,15 +15,12 @@ if (!$mysqli) {
         $type = 'message-error';
         $message = 'Veuillez remplir tous les champs du formulaire.';
     } else {
-        $cinEsc = mysqli_real_escape_string($mysqli, $cin);
-        $adresseEsc = mysqli_real_escape_string($mysqli, $adresse);
-
-        $resAbonne = mysqli_query($mysqli, "SELECT Cin FROM Abonne WHERE Cin = '$cinEsc'");
+        $resAbonne = mysqli_query($mysqli, "SELECT Cin FROM Abonne WHERE Cin = '$cin'");
         if (!$resAbonne || mysqli_num_rows($resAbonne) === 0) {
             $type = 'message-error';
             $message = 'Abonné inexistant';
         } else {
-            $sqlUpdate = "UPDATE Abonne SET Adresse = '$adresseEsc' WHERE Cin = '$cinEsc'";
+            $sqlUpdate = "UPDATE Abonne SET Adresse = '$adresse' WHERE Cin = '$cin'";
             if (mysqli_query($mysqli, $sqlUpdate)) {
                 $type = 'message-success';
                 $message = 'Mise à jour de l\'adresse effectuée avec succès.';

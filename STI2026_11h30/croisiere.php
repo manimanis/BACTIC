@@ -2,8 +2,8 @@
 include "connexion.php";
 
 $des = isset($_POST["des"]) ? intval($_POST["des"]) : 0;
-$dd = isset($_POST["DD"]) ? mysqli_real_escape_string($mysqli, $_POST["DD"]) : "";
-$df = isset($_POST["DF"]) ? mysqli_real_escape_string($mysqli, $_POST["DF"]) : "";
+$dd = isset($_POST["DD"]) ? trim($_POST["DD"]) : "";
+$df = isset($_POST["DF"]) ? trim($_POST["DF"]) : "";
 $affDuree = isset($_POST["duree"]);
 $affPrix = isset($_POST["prix"]);
 $affCapacite = isset($_POST["capacite"]);
@@ -45,19 +45,19 @@ if (!$res || mysqli_num_rows($res) === 0) {
     }
     echo "</tr>";
 
-    while ($row = mysqli_fetch_assoc($res)) {
+    while ($row = mysqli_fetch_array($res)) {
         echo "<tr>";
-        echo "<td>" . htmlspecialchars($row["libCro"]) . "</td>";
-        echo "<td>" . htmlspecialchars($row["nomNav"]) . "</td>";
-        echo "<td>" . htmlspecialchars($row["dateDepart"]) . "</td>";
+        echo "<td>" . $row["libCro"] . "</td>";
+        echo "<td>" . $row["nomNav"] . "</td>";
+        echo "<td>" . $row["dateDepart"] . "</td>";
         if ($affDuree) {
-            echo "<td>" . htmlspecialchars($row["duree"]) . "</td>";
+            echo "<td>" . $row["duree"] . "</td>";
         }
         if ($affPrix) {
-            echo "<td>" . htmlspecialchars($row["prix"]) . "</td>";
+            echo "<td>" . $row["prix"] . "</td>";
         }
         if ($affCapacite) {
-            echo "<td>" . htmlspecialchars($row["capacite"]) . "</td>";
+            echo "<td>" . $row["capacite"] . "</td>";
         }
         echo "</tr>";
     }

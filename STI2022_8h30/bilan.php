@@ -33,11 +33,11 @@ if ($res && mysqli_num_rows($res) > 0) {
     echo '<table>';
     echo '<thead><tr><th>Modèle</th><th>Sécurité</th><th>Conduite</th><th>Confort</th><th>Nbr tests</th></tr></thead>';
     echo '<tbody>';
-    while ($row = mysqli_fetch_assoc($res)) {
-        $libelle = htmlspecialchars($row['libelle'], ENT_QUOTES, 'UTF-8');
-        $moySec = number_format((float) $row['moySecurite'], 2);
-        $moyCond = number_format((float) $row['moyConduite'], 2);
-        $moyConf = number_format((float) $row['moyConfort'], 2);
+    while ($row = mysqli_fetch_array($res)) {
+        $libelle = $row['libelle'];
+        $moySec = round((float) $row['moySecurite'], 2);
+        $moyCond = round((float) $row['moyConduite'], 2);
+        $moyConf = round((float) $row['moyConfort'], 2);
         $nb = (int) $row['nbTests'];
         echo '<tr>';
         echo '<td>' . $libelle . '</td>';

@@ -13,7 +13,7 @@ if (!$mysqli) {
     $sql = "SELECT Titre, PrixMens FROM Revue ORDER BY Titre";
     $res = mysqli_query($mysqli, $sql);
     if ($res) {
-        while ($row = mysqli_fetch_assoc($res)) {
+        while ($row = mysqli_fetch_array($res)) {
             $revues[] = $row;
         }
     } else {
@@ -35,7 +35,7 @@ if (!$mysqli) {
         <h2 class="page-title">Liste des revues disponibles</h2>
         <?php if ($erreur !== '') { ?>
             <div class="message-box message-error">
-                <?php echo htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8'); ?>
+                <?php echo $erreur; ?>
             </div>
         <?php } elseif (count($revues) === 0) { ?>
             <div class="message-box message-info">
@@ -52,8 +52,8 @@ if (!$mysqli) {
                 <tbody>
                     <?php foreach ($revues as $revue) { ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($revue['Titre'], ENT_QUOTES, 'UTF-8'); ?></td>
-                            <td class="num-col"><?php echo number_format((float) $revue['PrixMens'], 3, '.', ' '); ?></td>
+                            <td><?php echo $revue['Titre']; ?></td>
+                            <td class="num-col"><?php echo round((float) $revue['PrixMens'], 3); ?></td>
                         </tr>
                     <?php } ?>
                 </tbody>

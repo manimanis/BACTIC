@@ -19,27 +19,24 @@ if (!$mysqli) {
     $lecture = isset($_POST['lecture']) ? 'O' : 'N';
     $impression = isset($_POST['impression']) ? 'O' : 'N';
 
-    $idUtilEsc = mysqli_real_escape_string($mysqli, $idUtil);
-    $docEsc = mysqli_real_escape_string($mysqli, $doc);
-
-    $reqUtil = "SELECT idUtil FROM utilisateur WHERE idUtil = '$idUtilEsc'";
+    $reqUtil = "SELECT idUtil FROM utilisateur WHERE idUtil = '$idUtil'";
     $resUtil = mysqli_query($mysqli, $reqUtil);
 
     if (!$resUtil || mysqli_num_rows($resUtil) === 0) {
         echo "<p>Erreur : Utilisateur inexistant</p>";
     } else {
-        $reqCheck = "SELECT idDoc, idUtil FROM droit WHERE idDoc = '$docEsc' AND idUtil = '$idUtilEsc'";
+        $reqCheck = "SELECT idDoc, idUtil FROM droit WHERE idDoc = '$doc' AND idUtil = '$idUtil'";
         $resCheck = mysqli_query($mysqli, $reqCheck);
 
         if ($resCheck && mysqli_num_rows($resCheck) > 0) {
-            $reqUpdate = "UPDATE droit SET ecriture = '$ecriture', lecture = '$lecture', impression = '$impression' WHERE idDoc = '$docEsc' AND idUtil = '$idUtilEsc'";
+            $reqUpdate = "UPDATE droit SET ecriture = '$ecriture', lecture = '$lecture', impression = '$impression' WHERE idDoc = '$doc' AND idUtil = '$idUtil'";
             if (mysqli_query($mysqli, $reqUpdate)) {
                 echo "<p>Mise à jour des droits d'accès réussie</p>";
             } else {
                 echo "<p>Erreur lors de la mise à jour des droits d'accès</p>";
             }
         } else {
-            $reqInsert = "INSERT INTO droit (idDoc, idUtil, ecriture, lecture, impression) VALUES ('$docEsc', '$idUtilEsc', '$ecriture', '$lecture', '$impression')";
+            $reqInsert = "INSERT INTO droit (idDoc, idUtil, ecriture, lecture, impression) VALUES ('$doc', '$idUtil', '$ecriture', '$lecture', '$impression')";
             if (mysqli_query($mysqli, $reqInsert)) {
                 echo "<p>Insertion des droits d'accès réussie</p>";
             } else {

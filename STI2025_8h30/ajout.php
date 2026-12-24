@@ -19,9 +19,7 @@ if (!$mysqli) {
     if ($idUtil === '' || $nomPrenom === '') {
         echo "<p>Erreur d'insertion des données</p>";
     } else {
-        $idUtilEsc = mysqli_real_escape_string($mysqli, $idUtil);
-        $nomPrenomEsc = mysqli_real_escape_string($mysqli, $nomPrenom);
-        $req = "INSERT INTO utilisateur (idUtil, nomPrenom) VALUES ('$idUtilEsc', '$nomPrenomEsc')";
+        $req = "INSERT INTO utilisateur (idUtil, nomPrenom) VALUES ('$idUtil', '$nomPrenom')";
         if (mysqli_query($mysqli, $req)) {
             echo "<p>Utilisateur ajouté avec succès</p>";
         } else {

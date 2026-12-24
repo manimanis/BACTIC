@@ -24,7 +24,7 @@ if (
 ) {
     $idStation = (int) $_POST['IdStation'];
     $annee = (int) $_POST['Annee'];
-    $saison = mysqli_real_escape_string($mysqli, $_POST['Saison']);
+    $saison = trim($_POST['Saison']);
     $temperature = (float) $_POST['Temperature'];
     $pluie = (int) $_POST['Pluie'];
 

@@ -19,25 +19,20 @@ if (!$mysqli) {
     $originalite = isset($_POST['originalite']) ? trim($_POST['originalite']) : '';
     $commentaire = isset($_POST['commentaire']) ? trim($_POST['commentaire']) : '';
 
-    $idBijEsc = mysqli_real_escape_string($mysqli, $idBij);
-    $idExpEsc = mysqli_real_escape_string($mysqli, $idExp);
-    $origEsc = mysqli_real_escape_string($mysqli, $originalite);
-    $commEsc = mysqli_real_escape_string($mysqli, $commentaire);
-
-    $reqBij = "SELECT idBij FROM bijou WHERE idBij = '$idBijEsc'";
+    $reqBij = "SELECT idBij FROM bijou WHERE idBij = '$idBij'";
     $resBij = mysqli_query($mysqli, $reqBij);
 
     if (!$resBij || mysqli_num_rows($resBij) === 0) {
         echo "<p>Bijou inexistant</p>";
     } else {
-        $reqCheck = "SELECT idExp, idBij FROM evaluation WHERE idExp = '$idExpEsc' AND idBij = '$idBijEsc'";
+        $reqCheck = "SELECT idExp, idBij FROM evaluation WHERE idExp = '$idExp' AND idBij = '$idBij'";
         $resCheck = mysqli_query($mysqli, $reqCheck);
 
         if ($resCheck && mysqli_num_rows($resCheck) > 0) {
             echo "<p>Bijou déjà évalué par cet expert</p>";
         } else {
             $reqInsert = "INSERT INTO evaluation (idExp, idBij, finition, originalite, commentaire, dateEv)
-                          VALUES ('$idExpEsc', '$idBijEsc', $finition, '$origEsc', '$commEsc', NOW())";
+                          VALUES ('$idExp', '$idBij', $finition, '$originalite', '$commentaire', NOW())";
             if (mysqli_query($mysqli, $reqInsert)) {
                 echo "<p>Evaluation enregistrée avec succès</p>";
             } else {

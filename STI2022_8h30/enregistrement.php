@@ -21,10 +21,10 @@ if (
     isset($_POST['prenom']) &&
     isset($_POST['genre'])
 ) {
-    $numPermis = mysqli_real_escape_string($mysqli, trim($_POST['numPermis']));
-    $nom = mysqli_real_escape_string($mysqli, trim($_POST['nom']));
-    $prenom = mysqli_real_escape_string($mysqli, trim($_POST['prenom']));
-    $genre = mysqli_real_escape_string($mysqli, trim($_POST['genre']));
+    $numPermis = trim($_POST['numPermis']);
+    $nom = trim($_POST['nom']);
+    $prenom = trim($_POST['prenom']);
+    $genre = trim($_POST['genre']);
 
     $sqlCheck = "SELECT numPermis FROM testeur WHERE numPermis = '$numPermis'";
     $resCheck = mysqli_query($mysqli, $sqlCheck);

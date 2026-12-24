@@ -1,11 +1,11 @@
 <?php
 include "connexion.php";
 
-$idMod = isset($_POST["idMod"]) ? mysqli_real_escape_string($mysqli, trim($_POST["idMod"])) : "";
-$nomMod = isset($_POST["nomMod"]) ? mysqli_real_escape_string($mysqli, trim($_POST["nomMod"])) : "";
-$idType = isset($_POST["idType"]) ? mysqli_real_escape_string($mysqli, trim($_POST["idType"])) : "";
-$libVer = isset($_POST["libVer"]) ? mysqli_real_escape_string($mysqli, trim($_POST["libVer"])) : "";
-$dateVer = isset($_POST["dateVer"]) ? mysqli_real_escape_string($mysqli, trim($_POST["dateVer"])) : "";
+$idMod = isset($_POST["idMod"]) ? trim($_POST["idMod"]) : "";
+$nomMod = isset($_POST["nomMod"]) ? trim($_POST["nomMod"]) : "";
+$idType = isset($_POST["idType"]) ? trim($_POST["idType"]) : "";
+$libVer = isset($_POST["libVer"]) ? trim($_POST["libVer"]) : "";
+$dateVer = isset($_POST["dateVer"]) ? trim($_POST["dateVer"]) : "";
 ?>
 <!DOCTYPE html>
 <html lang="fr">

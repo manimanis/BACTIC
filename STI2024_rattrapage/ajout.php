@@ -14,15 +14,8 @@ $prix = isset($_POST['prix']) ? (int) $_POST['prix'] : 0;
 $immat = isset($_POST['immat']) ? trim($_POST['immat']) : '';
 $mdp = isset($_POST['mdp']) ? $_POST['mdp'] : '';
 
-$departEsc = mysqli_real_escape_string($mysqli, $depart);
-$arriveeEsc = mysqli_real_escape_string($mysqli, $arrivee);
-$dateDepEsc = mysqli_real_escape_string($mysqli, $dateDep);
-$heureDepEsc = mysqli_real_escape_string($mysqli, $heureDep);
-$immatEsc = mysqli_real_escape_string($mysqli, $immat);
-$mdpEsc = mysqli_real_escape_string($mysqli, $mdp);
-
 $sqlAuth = "SELECT t.immat FROM taxi t, chauffeur c "
-    . "WHERE t.idChauf = c.idChauf AND t.immat = '$immatEsc' AND c.mdp = '$mdpEsc'";
+    . "WHERE t.idChauf = c.idChauf AND t.immat = '$immat' AND c.mdp = '$mdp'";
 $resAuth = mysqli_query($mysqli, $sqlAuth);
 ?>
 <!DOCTYPE html>
@@ -40,7 +33,7 @@ if (!$resAuth || mysqli_num_rows($resAuth) === 0) {
     echo '<p>Authentification erronée !</p>';
 } else {
     $sqlInsert = "INSERT INTO trajet (depart, arrivee, dateDep, heureDep, prix, immat) "
-        . "VALUES ('$departEsc', '$arriveeEsc', '$dateDepEsc', '$heureDepEsc', $prix, '$immatEsc')";
+        . "VALUES ('$depart', '$arrivee', '$dateDep', '$heureDep', $prix, '$immat')";
     if (mysqli_query($mysqli, $sqlInsert)) {
         echo '<p>Trajet ajouté avec succès</p>';
     } else {

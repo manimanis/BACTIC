@@ -13,14 +13,9 @@ $codePostal = isset($_POST['codePostal']) ? trim($_POST['codePostal']) : '';
 $fragile = isset($_POST['fragile']) ? trim($_POST['fragile']) : '';
 $idTrans = isset($_POST['idTrans']) ? trim($_POST['idTrans']) : '';
 
-$cinExpEsc = mysqli_real_escape_string($mysqli, $cinExp);
-$nomDestEsc = mysqli_real_escape_string($mysqli, $nomDest);
-$adrDestEsc = mysqli_real_escape_string($mysqli, $adrDest);
 $codePostalInt = (int) $codePostal;
-$fragileEsc = mysqli_real_escape_string($mysqli, $fragile);
-$idTransEsc = mysqli_real_escape_string($mysqli, $idTrans);
 
-$sqlCheck = "SELECT cinExp FROM expediteur WHERE cinExp = '$cinExpEsc'";
+$sqlCheck = "SELECT cinExp FROM expediteur WHERE cinExp = '$cinExp'";
 $resCheck = mysqli_query($mysqli, $sqlCheck);
 ?>
 <!DOCTYPE html>
@@ -38,7 +33,7 @@ if (!$resCheck || mysqli_num_rows($resCheck) === 0) {
     echo '<p>Erreur : Expéditeur inexistant !</p>';
 } else {
     $sqlInsert = "INSERT INTO colis (dateColis, nomDest, adrDest, codePostal, fragile, etat, cinExp, idTrans) "
-        . "VALUES (NOW(), '$nomDestEsc', '$adrDestEsc', $codePostalInt, '$fragileEsc', 0, '$cinExpEsc', '$idTransEsc')";
+        . "VALUES (NOW(), '$nomDest', '$adrDest', $codePostalInt, '$fragile', 0, '$cinExp', '$idTrans')";
     if (mysqli_query($mysqli, $sqlInsert)) {
         echo '<p>Enregistrement réalisé avec succès</p>';
     } else {

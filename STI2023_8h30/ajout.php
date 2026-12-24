@@ -22,8 +22,8 @@ if (
     isset($_POST['prix'])
 ) {
     $codeCat = (int) $_POST['codeCat'];
-    $description = mysqli_real_escape_string($mysqli, trim($_POST['description']));
-    $taille = mysqli_real_escape_string($mysqli, trim($_POST['taille']));
+    $description = trim($_POST['description']);
+    $taille = trim($_POST['taille']);
     $prix = (int) $_POST['prix'];
 
     $sql = "INSERT INTO habit (description, taille, prix, disponible, codeCat)

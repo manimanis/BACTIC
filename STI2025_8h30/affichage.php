@@ -14,27 +14,25 @@ if (!$mysqli) {
 } else {
     mysqli_set_charset($mysqli, 'utf8mb4');
     $doc = isset($_POST['doc']) ? trim($_POST['doc']) : '';
-    $docEsc = mysqli_real_escape_string($mysqli, $doc);
-
-    $req = "SELECT nomDoc FROM document WHERE idDoc = '$docEsc'";
+    $req = "SELECT nomDoc FROM document WHERE idDoc = '$doc'";
     $res = mysqli_query($mysqli, $req);
 
     if ($res && mysqli_num_rows($res) !== 0) {
-        $enreg = mysqli_fetch_assoc($res);
-        echo "<h2>Les droits d'accès relatifs au document : " . htmlspecialchars($enreg['nomDoc']) . "</h2>";
+        $enreg = mysqli_fetch_array($res);
+        echo "<h2>Les droits d'accès relatifs au document : " . $enreg['nomDoc'] . "</h2>";
 
-        $reqDroits = "SELECT u.nomPrenom, dr.ecriture, dr.lecture, dr.impression FROM utilisateur u, droit dr WHERE u.idUtil = dr.idUtil AND dr.idDoc = '$docEsc'";
+        $reqDroits = "SELECT u.nomPrenom, dr.ecriture, dr.lecture, dr.impression FROM utilisateur u, droit dr WHERE u.idUtil = dr.idUtil AND dr.idDoc = '$doc'";
         $resDroits = mysqli_query($mysqli, $reqDroits);
 
         if ($resDroits && mysqli_num_rows($resDroits) > 0) {
             echo "<table>";
             echo "<tr><th>Utilisateur</th><th>Ecriture</th><th>Lecture</th><th>Impression</th></tr>";
-            while ($row = mysqli_fetch_assoc($resDroits)) {
+            while ($row = mysqli_fetch_array($resDroits)) {
                 echo "<tr>";
-                echo "<td>" . htmlspecialchars($row['nomPrenom']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['ecriture']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['lecture']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['impression']) . "</td>";
+                echo "<td>" . $row['nomPrenom'] . "</td>";
+                echo "<td>" . $row['ecriture'] . "</td>";
+                echo "<td>" . $row['lecture'] . "</td>";
+                echo "<td>" . $row['impression'] . "</td>";
                 echo "</tr>";
             }
             echo "</table>";

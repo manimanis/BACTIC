@@ -16,23 +16,20 @@ if (!$mysqli) {
         $type = 'message-error';
         $message = 'Veuillez remplir tous les champs du formulaire correctement.';
     } else {
-        $cinEsc = mysqli_real_escape_string($mysqli, $cin);
-        $codeEsc = mysqli_real_escape_string($mysqli, $code);
-
-        $resAbonne = mysqli_query($mysqli, "SELECT Cin, Nom, Prenom FROM Abonne WHERE Cin = '$cinEsc'");
+        $resAbonne = mysqli_query($mysqli, "SELECT Cin, Nom, Prenom FROM Abonne WHERE Cin = '$cin'");
         if (!$resAbonne || mysqli_num_rows($resAbonne) === 0) {
             $type = 'message-error';
             $message = 'Abonné inexistant';
         } else {
-            $resRevue = mysqli_query($mysqli, "SELECT Code, Titre, PrixMens FROM Revue WHERE Code = '$codeEsc'");
+            $resRevue = mysqli_query($mysqli, "SELECT Code, Titre, PrixMens FROM Revue WHERE Code = '$code'");
             if (!$resRevue || mysqli_num_rows($resRevue) === 0) {
                 $type = 'message-error';
                 $message = 'Revue inexistante';
             } else {
-                $revue = mysqli_fetch_assoc($resRevue);
+                $revue = mysqli_fetch_array($resRevue);
                 $resCheck = mysqli_query(
                     $mysqli,
-                    "SELECT DateEch FROM Abonnement WHERE Cin = '$cinEsc' AND Code = '$codeEsc' AND DateEch > CURDATE()"
+                    "SELECT DateEch FROM Abonnement WHERE Cin = '$cin' AND Code = '$code' AND DateEch > CURDATE()"
                 );
 
                 if ($resCheck && mysqli_num_rows($resCheck) > 0) {
@@ -43,14 +40,14 @@ if (!$mysqli) {
                     $dateEch = date('Y-m-d', strtotime('+' . $duree . ' months'));
                     $montant = (float) $revue['PrixMens'] * $duree;
 
-                    $sqlInsert = "INSERT INTO Abonnement (Cin, Code, DateAbon, DateEch) VALUES ('$cinEsc', '$codeEsc', '$dateAbon', '$dateEch')";
+                    $sqlInsert = "INSERT INTO Abonnement (Cin, Code, DateAbon, DateEch) VALUES ('$cin', '$code', '$dateAbon', '$dateEch')";
                     if (mysqli_query($mysqli, $sqlInsert)) {
                         $type = 'message-success';
-                        $titreHtml = htmlspecialchars($revue['Titre'], ENT_QUOTES, 'UTF-8');
-                        $montantFmt = number_format($montant, 3, '.', ' ');
+                        $titreHtml = $revue['Titre'];
+                        $montantFmt = round($montant, 3);
                         $message = 'Abonnement ajouté avec succès pour la revue <strong>' . $titreHtml . '</strong>.<br>'
                             . 'Montant à payer : <strong>' . $montantFmt . ' DT</strong><br>'
-                            . 'Date d\'échéance : <strong>' . htmlspecialchars($dateEch, ENT_QUOTES, 'UTF-8') . '</strong>';
+                            . 'Date d\'échéance : <strong>' . $dateEch . '</strong>';
                     } else {
                         $type = 'message-error';
                         $message = 'Erreur lors de l\'enregistrement de l\'abonnement.';

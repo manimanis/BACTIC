@@ -19,23 +19,20 @@ if (!$mysqli) {
     $pres = isset($_POST['pres']) ? floatval($_POST['pres']) : 0;
     $gout = isset($_POST['gout']) ? floatval($_POST['gout']) : 0;
 
-    $cinChefEsc = mysqli_real_escape_string($mysqli, $cinChef);
-    $idDegEsc = mysqli_real_escape_string($mysqli, $idDeg);
-
-    $reqChef = "SELECT cinChef FROM chef WHERE cinChef = '$cinChefEsc'";
+    $reqChef = "SELECT cinChef FROM chef WHERE cinChef = '$cinChef'";
     $resChef = mysqli_query($mysqli, $reqChef);
 
     if (!$resChef || mysqli_num_rows($resChef) === 0) {
         echo "<p>Erreur : Chef inexistant !</p>";
     } else {
-        $reqCheck = "SELECT idDeg, cinChef FROM evaluation WHERE idDeg = '$idDegEsc' AND cinChef = '$cinChefEsc'";
+        $reqCheck = "SELECT idDeg, cinChef FROM evaluation WHERE idDeg = '$idDeg' AND cinChef = '$cinChef'";
         $resCheck = mysqli_query($mysqli, $reqCheck);
 
         if ($resCheck && mysqli_num_rows($resCheck) > 0) {
             echo "<p>Erreur : Chef déjà évalué par ce dégustateur.</p>";
         } else {
             $note = round(($orig + $pres + $gout) / 3, 2);
-            $reqInsert = "INSERT INTO evaluation (idDeg, cinChef, note) VALUES ('$idDegEsc', '$cinChefEsc', $note)";
+            $reqInsert = "INSERT INTO evaluation (idDeg, cinChef, note) VALUES ('$idDeg', '$cinChef', $note)";
             if (mysqli_query($mysqli, $reqInsert)) {
                 echo "<p>L'évaluation du plat est effectuée avec succès.</p>";
             } else {

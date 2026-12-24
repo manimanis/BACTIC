@@ -32,15 +32,13 @@ if (!$mysqli) {
     if ($idBij === '' || $desc === '' || count($metaux) === 0) {
         echo "<p>Erreur d'insertion</p>";
     } else {
-        $idBijEsc = mysqli_real_escape_string($mysqli, $idBij);
-        $descEsc = mysqli_real_escape_string($mysqli, $desc);
-        $reqBijou = "INSERT INTO bijou (idBij, description, prixVente, poids) VALUES ('$idBijEsc', '$descEsc', $prix, $poids)";
+        $reqBijou = "INSERT INTO bijou (idBij, description, prixVente, poids) VALUES ('$idBij', '$desc', $prix, $poids)";
         $ok = mysqli_query($mysqli, $reqBijou);
 
         if ($ok) {
             for ($i = 0; $i < count($metaux); $i++) {
-                $idMet = mysqli_real_escape_string($mysqli, $metaux[$i]);
-                $reqComp = "INSERT INTO composition (idBij, idMet) VALUES ('$idBijEsc', '$idMet')";
+                $idMet = $metaux[$i];
+                $reqComp = "INSERT INTO composition (idBij, idMet) VALUES ('$idBij', '$idMet')";
                 if (!mysqli_query($mysqli, $reqComp)) {
                     $ok = false;
                 }

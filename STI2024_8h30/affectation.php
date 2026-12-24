@@ -11,10 +11,7 @@ $mdp = isset($_POST['mdp']) ? $_POST['mdp'] : '';
 $idJar = isset($_POST['idJar']) ? trim($_POST['idJar']) : '';
 $numPar = isset($_POST['numPar']) ? (int) $_POST['numPar'] : 0;
 
-$mdpEsc = mysqli_real_escape_string($mysqli, $mdp);
-$idJarEsc = mysqli_real_escape_string($mysqli, $idJar);
-
-$sqlMembre = "SELECT idMem FROM membre WHERE idMem = $idMem AND mdp = '$mdpEsc'";
+$sqlMembre = "SELECT idMem FROM membre WHERE idMem = $idMem AND mdp = '$mdp'";
 $resMembre = mysqli_query($mysqli, $sqlMembre);
 ?>
 <!DOCTYPE html>
@@ -31,12 +28,12 @@ $resMembre = mysqli_query($mysqli, $sqlMembre);
 if (!$resMembre || mysqli_num_rows($resMembre) === 0) {
     echo '<p>Membre inexistant !</p>';
 } else {
-    $sqlPar = "SELECT idPar FROM parcelle WHERE numPar = $numPar AND idJar = '$idJarEsc'";
+    $sqlPar = "SELECT idPar FROM parcelle WHERE numPar = $numPar AND idJar = '$idJar'";
     $resPar = mysqli_query($mysqli, $sqlPar);
     if (!$resPar || mysqli_num_rows($resPar) === 0) {
         echo '<p>Parcelle introuvable !</p>';
     } else {
-        $rowPar = mysqli_fetch_assoc($resPar);
+        $rowPar = mysqli_fetch_array($resPar);
         $idPar = (int) $rowPar['idPar'];
 
         $sqlAff = "SELECT idMem FROM affectation WHERE idMem = $idMem AND idPar = $idPar";

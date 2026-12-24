@@ -22,7 +22,7 @@ if (
     isset($_POST['conduite']) &&
     isset($_POST['confort'])
 ) {
-    $numPermis = mysqli_real_escape_string($mysqli, trim($_POST['numPermis']));
+    $numPermis = trim($_POST['numPermis']);
     $idModele = (int) $_POST['idModele'];
     $securite = (int) $_POST['securite'];
     $conduite = (int) $_POST['conduite'];

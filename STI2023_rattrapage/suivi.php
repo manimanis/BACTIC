@@ -14,15 +14,11 @@ $livre = isset($_POST['livre']);
 $conditions = array();
 
 if ($dateDeb !== '' && $dateFin !== '') {
-    $dateDebEsc = mysqli_real_escape_string($mysqli, $dateDeb);
-    $dateFinEsc = mysqli_real_escape_string($mysqli, $dateFin);
-    $conditions[] = "DATE(c.dateColis) BETWEEN '$dateDebEsc' AND '$dateFinEsc'";
+    $conditions[] = "DATE(c.dateColis) BETWEEN '$dateDeb' AND '$dateFin'";
 } elseif ($dateDeb !== '') {
-    $dateDebEsc = mysqli_real_escape_string($mysqli, $dateDeb);
-    $conditions[] = "DATE(c.dateColis) >= '$dateDebEsc'";
+    $conditions[] = "DATE(c.dateColis) >= '$dateDeb'";
 } elseif ($dateFin !== '') {
-    $dateFinEsc = mysqli_real_escape_string($mysqli, $dateFin);
-    $conditions[] = "DATE(c.dateColis) <= '$dateFinEsc'";
+    $conditions[] = "DATE(c.dateColis) <= '$dateFin'";
 }
 
 $etats = array();
@@ -60,13 +56,13 @@ $res = mysqli_query($mysqli, $sql);
 if ($res && mysqli_num_rows($res) > 0) {
     echo '<table>';
     echo '<tr><th>Colis</th><th>Date dépôt</th><th>Destinataire</th><th>Adresse destinataire</th><th>Etat</th></tr>';
-    while ($row = mysqli_fetch_assoc($res)) {
+    while ($row = mysqli_fetch_array($res)) {
         $etatTxt = ((int) $row['etat'] === 1) ? 'Livré' : 'Non livré';
         echo '<tr>';
-        echo '<td>' . htmlspecialchars($row['idColis']) . '</td>';
-        echo '<td>' . htmlspecialchars($row['dateColis']) . '</td>';
-        echo '<td>' . htmlspecialchars($row['nomDest']) . '</td>';
-        echo '<td>' . htmlspecialchars($row['adrDest'] . ' - ' . $row['codePostal']) . '</td>';
+        echo '<td>' . $row['idColis'] . '</td>';
+        echo '<td>' . $row['dateColis'] . '</td>';
+        echo '<td>' . $row['nomDest'] . '</td>';
+        echo '<td>' . $row['adrDest'] . ' - ' . $row['codePostal'] . '</td>';
         echo '<td>' . $etatTxt . '</td>';
         echo '</tr>';
     }

@@ -13,11 +13,8 @@ $wifi = isset($_POST['wifi']) ? 'O' : 'N';
 $immat = isset($_POST['immat']) ? trim($_POST['immat']) : '';
 $mdp = isset($_POST['mdp']) ? $_POST['mdp'] : '';
 
-$immatEsc = mysqli_real_escape_string($mysqli, $immat);
-$mdpEsc = mysqli_real_escape_string($mysqli, $mdp);
-
 $sqlAuth = "SELECT t.immat FROM taxi t, chauffeur c "
-    . "WHERE t.idChauf = c.idChauf AND t.immat = '$immatEsc' AND c.mdp = '$mdpEsc'";
+    . "WHERE t.idChauf = c.idChauf AND t.immat = '$immat' AND c.mdp = '$mdp'";
 $resAuth = mysqli_query($mysqli, $sqlAuth);
 ?>
 <!DOCTYPE html>
@@ -35,7 +32,7 @@ if (!$resAuth || mysqli_num_rows($resAuth) === 0) {
     echo '<p>Authentification erronée!</p>';
 } else {
     $sqlUpdate = "UPDATE taxi SET nbPlace = $nbPlace, mobRed = '$mobRed', siegBb = '$siegBb', wifi = '$wifi' "
-        . "WHERE immat = '$immatEsc'";
+        . "WHERE immat = '$immat'";
     if (mysqli_query($mysqli, $sqlUpdate)) {
         echo '<p>Mise à jour effectuée avec succès</p>';
     } else {

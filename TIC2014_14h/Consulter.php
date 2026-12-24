@@ -24,22 +24,21 @@
       } else {
         mysqli_set_charset($mysqli, 'utf8mb4');
 
-        $idlogEsc = mysqli_real_escape_string($mysqli, $idlog);
-        $reqLog = "SELECT Libelle, Description FROM logiciel WHERE IdLog = '$idlogEsc'";
+        $reqLog = "SELECT Libelle, Description FROM logiciel WHERE IdLog = '$idlog'";
         $resLog = mysqli_query($mysqli, $reqLog);
 
         if (!$resLog || mysqli_num_rows($resLog) === 0) {
           echo '<p class="message message-erreur">Logiciel introuvable.</p>';
         } else {
-          $log = mysqli_fetch_assoc($resLog);
-          $libelle = htmlspecialchars($log['Libelle'], ENT_QUOTES, 'UTF-8');
-          $description = htmlspecialchars($log['Description'], ENT_QUOTES, 'UTF-8');
+          $log = mysqli_fetch_array($resLog);
+          $libelle = $log['Libelle'];
+          $description = $log['Description'];
 
           echo '<h2>' . $libelle . ' &nbsp; ' . $description . '</h2>';
 
           $reqAvis = "SELECT a.DateAvis, a.Pseudo, a.Note, a.Commentaire
                       FROM avis a, logiciel l
-                      WHERE a.IdLog = l.IdLog AND l.IdLog = '$idlogEsc'
+                      WHERE a.IdLog = l.IdLog AND l.IdLog = '$idlog'
                       ORDER BY a.Note DESC, a.DateAvis DESC";
           $resAvis = mysqli_query($mysqli, $reqAvis);
 
@@ -47,12 +46,12 @@
             echo '<p class="message message-info">Aucun avis déposé pour ce logiciel.</p>';
           } else {
             echo '<ul class="liste-avis">';
-            while ($row = mysqli_fetch_assoc($resAvis)) {
-              $dateAvis = htmlspecialchars($row['DateAvis'], ENT_QUOTES, 'UTF-8');
-              $pseudo = htmlspecialchars($row['Pseudo'], ENT_QUOTES, 'UTF-8');
+            while ($row = mysqli_fetch_array($resAvis)) {
+              $dateAvis = $row['DateAvis'];
+              $pseudo = $row['Pseudo'];
               $note = (int)$row['Note'];
               $etoiles = str_repeat('*', $note);
-              $commentaire = htmlspecialchars($row['Commentaire'], ENT_QUOTES, 'UTF-8');
+              $commentaire = $row['Commentaire'];
 
               echo '<li>';
               echo '<strong>' . $dateAvis . ' &nbsp; ' . $pseudo . ' &nbsp; <span class="etoiles">' . $etoiles . '</span></strong>';

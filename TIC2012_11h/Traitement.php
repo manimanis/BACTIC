@@ -24,7 +24,7 @@ $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2012_11h');
 
 if (!$mysqli) {
     $estErreur = true;
-    $message = 'Erreur de connexion à la base de données : ' . htmlspecialchars(mysqli_connect_error(), ENT_QUOTES, 'UTF-8');
+    $message = 'Erreur de connexion à la base de données : ' . mysqli_connect_error();
 } else {
     mysqli_set_charset($mysqli, 'utf8mb4');
 
@@ -35,31 +35,28 @@ if (!$mysqli) {
         $estErreur = true;
         $message = 'La date de réparation doit respecter le format aaaa-mm-jj.';
     } else {
-        $telEsc = mysqli_real_escape_string($mysqli, $tel);
-        $dateRepEsc = mysqli_real_escape_string($mysqli, $dateRep);
-
         // Vérifier l'existence d'une réclamation non traitée pour ce client
         $reqCheck = "SELECT r.NumRec, c.Nom, c.Prenom "
                   . "FROM Reclamation r, Client c "
-                  . "WHERE r.TelClt = c.TelClt AND r.TelClt = '$telEsc' AND r.Etat = 'N'";
+                  . "WHERE r.TelClt = c.TelClt AND r.TelClt = '$tel' AND r.Etat = 'N'";
         $resCheck = mysqli_query($mysqli, $reqCheck);
 
         if (!$resCheck || mysqli_num_rows($resCheck) === 0) {
             $estErreur = true;
             $message = 'Aucune réclamation non traitée pour ce client';
         } else {
-            $row = mysqli_fetch_assoc($resCheck);
+            $row = mysqli_fetch_array($resCheck);
             $numRec = intval($row['NumRec']);
-            $nomComplet = htmlspecialchars($row['Prenom'] . ' ' . $row['Nom'], ENT_QUOTES, 'UTF-8');
+            $nomComplet = $row['Prenom'] . ' ' . $row['Nom'];
 
-            $reqUpdate = "UPDATE Reclamation SET Etat = 'O', DateRep = '$dateRepEsc' "
-                       . "WHERE TelClt = '$telEsc' AND Etat = 'N'";
+            $reqUpdate = "UPDATE Reclamation SET Etat = 'O', DateRep = '$dateRep' "
+                       . "WHERE TelClt = '$tel' AND Etat = 'N'";
 
             if (mysqli_query($mysqli, $reqUpdate)) {
-                $message = "Traitement effectué avec succès : la réclamation n° $numRec du client $nomComplet a été marquée comme traitée le $dateRepEsc.";
+                $message = "Traitement effectué avec succès : la réclamation n° $numRec du client $nomComplet a été marquée comme traitée le $dateRep.";
             } else {
                 $estErreur = true;
-                $message = 'Erreur lors de la mise à jour : ' . htmlspecialchars(mysqli_error($mysqli), ENT_QUOTES, 'UTF-8');
+                $message = 'Erreur lors de la mise à jour : ' . mysqli_error($mysqli);
             }
         }
     }

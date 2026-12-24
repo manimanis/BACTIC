@@ -21,12 +21,12 @@ if (
     isset($_POST['duree'])
 ) {
     $codeHab = (int) $_POST['codeHab'];
-    $cin = mysqli_real_escape_string($mysqli, trim($_POST['cin']));
+    $cin = trim($_POST['cin']);
     $duree = (int) $_POST['duree'];
 
     $sqlHabit = "SELECT disponible FROM habit WHERE codeHab = $codeHab";
     $resHabit = mysqli_query($mysqli, $sqlHabit);
-    $rowHabit = $resHabit ? mysqli_fetch_assoc($resHabit) : null;
+    $rowHabit = $resHabit ? mysqli_fetch_array($resHabit) : null;
 
     if (!$rowHabit) {
         echo '<p class="msg">Erreur : habit inexistant</p>';

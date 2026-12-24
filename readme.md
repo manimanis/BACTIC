@@ -12,6 +12,7 @@ Ce dépôt regroupe les **38 épreuves pratiques du Baccalauréat tunisien (2008
 
 > **Notes techniques :**
 > - La fonction `mysql_set_charset('utf8')` est supportée depuis PHP 5.2.3 ; les solutions utilisent toutes l'interface procédurale `mysqli_*` avec `mysqli_set_charset(..., 'utf8mb4')` pour une compatibilité PHP 8+.
+> - Les corrigés omettent `htmlspecialchars`, `mysqli_fetch_assoc`, `number_format` et `mysqli_real_escape_string`, fonctions hors programme. Les exemples interpolent donc parfois directement les saisies dans SQL et n'échappent pas systématiquement les sorties HTML : ils sont pédagogiques et ne doivent pas être réutilisés tels quels en production.
 > - Les animations Flash (`.swf`) sont lues automatiquement via [Ruffle](ruffle/) sans plugin navigateur.
 
 ## Structure du projet
