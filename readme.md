@@ -1,8 +1,8 @@
 # Correction Sujets BAC TIC / STI (2008–2026) — Section Sciences de l'informatique
 
-Ce dépôt regroupe les **38 épreuves pratiques du Baccalauréat tunisien (2008–2026)** — matière nommée **TIC** jusqu'en 2021, puis **STI** (*Systèmes et Technologies de l'Informatique*) à partir de 2022 :
-- **28 épreuves TIC (2008–2021)** : énoncés Markdown/SVG, solutions complètes exécutables sous XAMPP et **24 bases SQL**.
-- **10 épreuves STI (2022–2026)** : énoncés Markdown/SVG, solutions complètes exécutables sous XAMPP, **10 bases SQL**, PDF originaux et archives de ressources ([Sujets/](Sujets/)).
+Ce dépôt regroupe les **38 épreuves pratiques du Baccalauréat tunisien (2008–2026)** — matière nommée **TIC** jusqu'en 2021, puis **STI** (*Systèmes et Technologies de l'Informatique*) à partir de 2022 — **toutes corrigées et exécutables sous XAMPP** (**34 bases SQL**) :
+- **28 épreuves TIC (2008–2021)** : énoncés Markdown/SVG, solutions complètes et **24 bases SQL**.
+- **10 épreuves STI (2022–2026)** : énoncés Markdown/SVG, solutions complètes, **10 bases SQL**, PDF originaux et archives de ressources ([Sujets/](Sujets/)).
 
 ## Prérequis & Lancement
 
@@ -17,17 +17,17 @@ Ce dépôt regroupe les **38 épreuves pratiques du Baccalauréat tunisien (2008
 ## Structure du projet
 
 - [index.php](index.php) : tableau de bord principal permettant de :
-  - parcourir et filtrer les **38 épreuves** (par année, technologie *PHP/MySQL*, *JS uniquement*, *Flash*, *2021–2026 (énoncés)*, ou statut de la base) ;
-  - ouvrir les énoncés Markdown/SVG, les PDF et les archives ressources des sujets STI ([Sujets/](Sujets/)) ;
+  - parcourir et filtrer les **38 épreuves** (par année, technologie *PHP/MySQL*, *JS uniquement*, *Flash*, ou statut de la base) ;
+  - ouvrir les **38 solutions**, les énoncés Markdown/SVG, les PDF et les archives ressources ([Sujets/](Sujets/)) ;
   - consulter des **indications de données de test** sur chaque carte avec BD ;
-  - **installer**, **réinstaller** ou **désinstaller** chaque base de données MySQL individuellement ou en lot (*Tout installer / Tout désinstaller*).
+  - **installer**, **réinstaller** ou **désinstaller** les **34 bases de données MySQL** individuellement ou en lot (*Tout installer / Tout désinstaller*).
 - [enonce.php](enonce.php) : lecteur Markdown intégré (propulsé par [lib/Parsedown.php](lib/Parsedown.php)) avec :
   - rendu des tableaux, listes, **aperçus graphiques SVG des formulaires** ([Enonces/images/](Enonces/images/)), blocs de code ASCII et clés primaires soulignées (`<u>`) ;
   - navigation **Précédent / Suivant**, sélecteur d'énoncé, lien **Ouvrir la solution**, lien **Markdown brut** et impression (`@media print`).
 - [Enonces/](Enonces/) : les **38 énoncés** au format Markdown (`TIC2008_08h.md` à `TIC2020.md` et `TIC2021_8h30.md` à `STI2026_rattrapage.md`), les **71 aperçus SVG** ([Enonces/images/](Enonces/images/)), ainsi que [aides_pedagogiques_annexes.md](Enonces/aides_pedagogiques_annexes.md) (2024–2025) et [annexes_p_dagogiques_2026.md](Enonces/annexes_p_dagogiques_2026.md) (2026).
 - [TIC2008_2020.pdf](TIC2008_2020.pdf) : archive PDF originale des sujets scannés TIC 2008–2020 (101 pages).
-- [Sujets/](Sujets/) : PDF originaux et archives de ressources (`.rar` / `.zip`) des épreuves TIC 2021 et STI 2022–2026.
-- `TIC*/` : dossiers de solutions complets (HTML, CSS, JS, PHP, SQL et animations Flash le cas échéant).
+- [Sujets/](Sujets/) : PDF originaux et archives de ressources (`.rar` / `.zip`) des épreuves TIC 2021 et STI 2022–2026 (les mots de passe des archives protégées figurent dans les énoncés correspondants).
+- `TIC*/` et `STI*/` : les **38 dossiers de solutions complets** (HTML, CSS, JS, PHP, SQL et animations Flash le cas échéant).
 
 ## Liste des sessions TIC (2008–2021 — 28 épreuves, 24 bases SQL)
 
