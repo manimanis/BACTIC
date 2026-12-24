@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -21,31 +21,31 @@
 	$res = mysqli_query($mysqli, $req);
 	if (mysqli_num_rows($res) == 0) {
 		echo "<p>Aucune location jusqu'à alors</p>";
-		die();
-	}
-
-	echo "<table border='1'>";
-	echo "<tr>";
-	echo "<th>libelle</td>";
-	echo "<th>date de location</td>";
-	echo "<th>date de retour</td>";
-	echo "<th>duree (heures)</td>";
-	echo "<th>prix/heure</td>";
-	echo "<th>prix</th>";
-	echo "<tr>";
-	while ($loc = mysqli_fetch_array($res)) {
-		$duree = $loc['duree'] / 3600;
-		$prix = $duree * $loc['prix_heure'];
+	} else {
+		echo "<table border='1'>";
 		echo "<tr>";
-		echo "<td>{$loc['libelle']}</td>";
-		echo "<td>{$loc['date_loc']}</td>";
-		echo "<td>{$loc['date_ret']}</td>";
-		echo "<td>$duree</td>";
-		echo "<td>{$loc['prix_heure']}</td>";
-		echo "<td>$prix</td>";
-		echo "<tr>";
+		echo "<th>libelle</th>";
+		echo "<th>date de location</th>";
+		echo "<th>date de retour</th>";
+		echo "<th>duree (heures)</th>";
+		echo "<th>prix/heure</th>";
+		echo "<th>prix</th>";
+		echo "</tr>";
+		while ($loc = mysqli_fetch_array($res)) {
+			$duree = $loc['duree'] / 3600;
+			$prix = $duree * $loc['prix_heure'];
+			echo "<tr>";
+			echo "<td>{$loc['libelle']}</td>";
+			echo "<td>{$loc['date_loc']}</td>";
+			echo "<td>{$loc['date_ret']}</td>";
+			echo "<td>$duree</td>";
+			echo "<td>{$loc['prix_heure']}</td>";
+			echo "<td>$prix</td>";
+			echo "</tr>";
+		}
+		echo "</table>";
 	}
-	echo "</table>";
+	mysqli_close($mysqli);
 	?>
 </body>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
@@ -38,6 +38,10 @@
   mysqli_set_charset($connexion, 'utf8mb4');
   $query = "SELECT * FROM articles WHERE nom = '$produit'";
   $res = mysqli_query($connexion, $query);
+  if (!$res) {
+    mysqli_close($connexion);
+    die("<p>Erreur lors de la requête</p>");
+  }
   $prod_infos = mysqli_fetch_array($res);
   mysqli_close($connexion);
   if (!$prod_infos) {

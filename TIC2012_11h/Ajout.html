@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajout d'une réclamation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="controle.js"></script>
+</head>
+<body class="page-body">
+  <div class="card">
+    <h1 class="page-title">AJOUT D'UNE RECLAMATION</h1>
+    <form action="Ajout.php" method="post" onsubmit="return verifAjout();">
+      <div class="form-row">
+        <label for="tel">Tél. Client :</label>
+        <div class="form-field">
+          <input type="text" id="tel" name="tel" maxlength="8" placeholder="Ex : 71222222">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="cat">Catégorie :</label>
+        <div class="form-field">
+          <select id="cat" name="cat">
+            <option value="">Choisir une catégorie</option>
+            <option value="1">Authentification</option>
+            <option value="2">Branchement</option>
+            <option value="3">Synchronisation</option>
+            <option value="4">Autres</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="desc">Description :</label>
+        <div class="form-field">
+          <textarea id="desc" name="desc" maxlength="50" placeholder="Décrire la réclamation (obligatoire si Autres)"></textarea>
+          <span class="hint">Maximum 50 caractères.</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <input type="submit" value="Valider" class="btn btn-primary">
+        <input type="reset" value="Annuler" class="btn btn-secondary">
+      </div>
+    </form>
+  </div>
+</body>
+</html>

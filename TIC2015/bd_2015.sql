@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `avion` (
   `Marque` varchar(20) NOT NULL,
   `NbrPlace` int(11) NOT NULL,
   PRIMARY KEY (`IdAvion`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `avion`
@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS `pilote` (
   `Genre` varchar(1) NOT NULL,
   `Email` varchar(96) NOT NULL,
   PRIMARY KEY (`Matricule`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `pilote`
@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS `vol` (
   `RefDest` int(11) NOT NULL,
   `MatPilote` varchar(4) NOT NULL,
   PRIMARY KEY (`IdAvion`,`DateDep`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `vol`

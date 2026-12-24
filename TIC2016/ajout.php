@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
@@ -24,6 +24,9 @@
   $jj = (int)($_POST["jj"]);
   $mm = (int)($_POST["mm"]);
   $aaaa = (int)($_POST["aaaa"]);
+  if (!checkdate($mm, $jj, $aaaa)) {
+    die("<p>Date invalide</p>");
+  }
   $date = substr('0000' . $aaaa, -4) . '-' . substr('00' . $mm, -2) . '-' . substr('00' . $jj, -2);
 
   mysqli_report(MYSQLI_REPORT_OFF);
@@ -33,12 +36,14 @@
   $query = "SELECT * FROM spectacle WHERE datespectacle='$date' AND idsalle='$idsalle';";
   $res = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res) != 0) {
+    mysqli_close($mysqli);
     die("<p>Salle déja occupée à cette date</p>");
   }
 
   $query = "SELECT * FROM spectacle WHERE datespectacle='$date' AND idpiece='$idpiece';";
   $res2 = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res2) != 0) {
+    mysqli_close($mysqli);
     die("<p>Piece déja programmée</p>");
   }
 
@@ -50,6 +55,7 @@
   } else {
     echo "<p>Erreur d'ajout des informations.</p>";
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 

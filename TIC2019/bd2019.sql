@@ -33,7 +33,7 @@ CREATE TABLE `participant` (
   `Mail` varchar(50) NOT NULL,
   `Mdp` varchar(6) NOT NULL,
   `Genre` enum('M','F') NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `participant`
@@ -79,7 +79,7 @@ CREATE TABLE `reponse` (
   `NumS` int(11) NOT NULL,
   `IdParticipant` int(11) NOT NULL,
   `Rep` enum('O','N','S') NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `reponse`
@@ -112,7 +112,7 @@ CREATE TABLE `sondage` (
   `NumS` int(11) NOT NULL,
   `Theme` varchar(50) NOT NULL,
   `DateDebut` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `sondage`
@@ -137,6 +137,12 @@ ALTER TABLE `participant`
 --
 ALTER TABLE `question`
   ADD PRIMARY KEY (`NumQ`,`NumS`);
+
+--
+-- Index pour la table `reponse`
+--
+ALTER TABLE `reponse`
+  ADD PRIMARY KEY (`NumQ`,`NumS`,`IdParticipant`);
 
 --
 -- Index pour la table `sondage`

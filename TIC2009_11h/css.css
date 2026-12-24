@@ -21,10 +21,6 @@ td:first-child {
     font-weight: bold;
 }
 
-#ex3 {
-    margin: initial;
-    width: auto;
-}
 
 #ex3 input {
     text-align: center;

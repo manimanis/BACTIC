@@ -33,7 +33,7 @@ CREATE TABLE `employe` (
   `diplome` varchar(128) NOT NULL,
   `specialite` varchar(255) NOT NULL,
   `tel` varchar(32) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `employe`

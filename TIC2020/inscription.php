@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,6 +32,7 @@
     if ($res) {
       echo "<p>le client $nom $prenom a été inscrit avec succès</p>";
     } else {
+      mysqli_close($mysqli);
       die("<p>Echec de l'opération</p>");
     }
   } else {
@@ -39,9 +40,10 @@
     if ($client['nom'] == $nom && $client['prenom'] == $prenom) {
       echo "<p>Echec de l'opération : le client $nom $prenom est déjà inscrit!</p>";
     } else {
-      echo "<p>Echec de l'opération : Erreur tél, nom e prénom erronés!</p>";
+      echo "<p>Echec de l'opération : Erreur tél, nom et prénom erronés!</p>";
     }
   }
+  mysqli_close($mysqli);
   
   ?>
 </body>

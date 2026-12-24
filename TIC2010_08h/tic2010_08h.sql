@@ -14,7 +14,7 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8 */;
+/*!40101 SET NAMES utf8mb4 */;
 
 --
 -- Base de données: `tic2010_08h`
@@ -32,14 +32,14 @@ CREATE TABLE IF NOT EXISTS `compte` (
   `nomprenom` varchar(35) NOT NULL,
   `solde` decimal(10,3) NOT NULL,
   PRIMARY KEY (`numcompte`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `compte`
 --
 
 INSERT INTO `compte` (`numcompte`, `motpasse`, `nomprenom`, `solde`) VALUES
-('00000000000000000001', '1111111', 'Afef Nouir', '1500.000'),
+('00000000000000000001', '11111111', 'Afef Nouir', '1500.000'),
 ('00000000000000000002', '22222222', 'Amir Darouich', '2199.814'),
 ('00000000000000000003', '33333333', 'Sami Maghaoui', '-101.000'),
 ('00000000000000000004', '44444444', 'Asma Ismail', '100.500');
@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS `transaction` (
   `libelletrans` varchar(40) NOT NULL,
   `monttrans` decimal(10,3) NOT NULL,
   PRIMARY KEY (`idtrans`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=4 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=4 ;
 
 --
 -- Contenu de la table `transaction`

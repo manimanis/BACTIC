@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,6 +26,7 @@
   $res = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res) == 0) {
     echo ("<p>Transaction échouée : Aucune copie du livre numéro '$numlivre' n'est disponible actuellement.</p>");
+    mysqli_close($mysqli);
     die();
   }
 
@@ -33,6 +34,7 @@
   $res = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res) == 0) {
     echo ("<p>Transaction échouée : Aucun abonné titulaire '$cin' n'est inscrit actuellement.</p>");
+    mysqli_close($mysqli);
     die();
   }
   
@@ -40,6 +42,7 @@
   $res = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res) != 0)  {
     echo ("<p>Transaction échouée : L'abonné '$cin' a déjà emprunté le livre '$numlivre' le '{$_POST['dateemprunt']}'.</p>");
+    mysqli_close($mysqli);
     die();
   }
 
@@ -55,8 +58,10 @@
     echo "<p>Le livre a été emprunté avec succès!</p>";
   } else {
     echo "<p>Echec de l'opération.</p>";
+    mysqli_close($mysqli);
     die();
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 </html>

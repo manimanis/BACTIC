@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +15,7 @@
   }
 
   $matricule = $_POST['matricule'];
-  $montantsoin = $_POST['montantsoin'];
+  $montantsoin = (float) $_POST['montantsoin'];
   $datesoin = substr($_POST["datesoin"],6) .'-' . substr($_POST["datesoin"], 3, 2) . '-' . substr($_POST["datesoin"], 0, 2);
 
   mysqli_report(MYSQLI_REPORT_OFF);
@@ -25,12 +25,14 @@
   $query = "SELECT * FROM assure WHERE matricule = '$matricule'";
   $res = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res) == 0) {
+    mysqli_close($mysqli);
     die("Opération échouée: L'assuré '$matricule' n'est pas encore inscrit ou bien vérifier le matricule!");
   }
 
   $query = "SELECT * FROM soin WHERE matricule = '$matricule' AND datesoin = '$datesoin'";
   $res = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res) != 0) {
+    mysqli_close($mysqli);
     die("Opération échouée: L'assuré ne peut pas effectuer plus d'un soin dans la journée.");
   }
 
@@ -41,6 +43,7 @@
   } else {
     echo ("<p>Echec de l'opération</p>");
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 </html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" width="680" height="208" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="680" height="208" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Barre fenêtre -->
+  <rect x="0" y="0" width="680" height="34" rx="10" fill="#e2e8f0"/>
+  <rect x="0" y="20" width="680" height="14" fill="#e2e8f0"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#22c55e"/>
+  <text x="72" y="21" font-size="12" font-weight="600" fill="#334155">TIC2010_11h — liste.html</text>
+  <!-- Carte formulaire -->
+  <rect x="20" y="44" width="640" height="150" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="68" font-size="14.5" font-weight="700" fill="#0f172a">Liste de soins de l&apos;assuré</text>
+  <line x1="36" y1="78" x2="644" y2="78" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="40" y="111" font-size="12.5" font-weight="500" fill="#1f2937">Matricule</text>
+  <rect x="250" y="92" width="260" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="36" y1="132" x2="644" y2="132" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="223" y="144" width="112" height="30" rx="5" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="279" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Lister</text>
+  <rect x="345" y="144" width="112" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="401" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Annuler</text>
+</svg>

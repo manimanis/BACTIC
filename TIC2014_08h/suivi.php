@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
@@ -19,11 +19,11 @@
   mysqli_set_charset($mysqli, 'utf8mb4');
 
   $req = "SELECT * 
-          FROM patient AS p
-            INNER JOIN consultation AS c ON p.mat = c.mat";
+          FROM patient AS p, consultation AS c
+          WHERE p.mat = c.mat AND c.datecons = '$datecons'";
   $res = mysqli_query($mysqli, $req);
   if (mysqli_num_rows($res) == 0) {
-    die("<p>Aucune consultation pour le $datecons</p>");
+    echo "<p>Aucune consultation pour le $datecons</p>";
   } else {
     echo '<table class="table">';
     echo '<tr>';
@@ -42,6 +42,7 @@
     }
     echo '</table>';
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 

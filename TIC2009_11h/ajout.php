@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
@@ -23,10 +23,17 @@
 
   mysqli_report(MYSQLI_REPORT_OFF);
   $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2009_11h');
+  if (!$mysqli) {
+    die("<p>Impossible de se connecter à la base de données</p>");
+  }
   mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM employe WHERE nom_prenom='$nom_prenom' OR tel = '$tel';";
   $res = mysqli_query($mysqli, $query);
+  if (!$res) {
+    mysqli_close($mysqli);
+    die("<p>Erreur lors de la requête</p>");
+  }
   if (mysqli_num_rows($res) > 0) {
     $employe = mysqli_fetch_array($res);
     if ($employe['nom_prenom'] == $nom_prenom) {
@@ -45,6 +52,7 @@
       echo "<p>Echec de l'inscription.</p>";
     }
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mise à jour d'un abonné</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="Controle.js"></script>
+</head>
+<body>
+    <div class="page-container">
+        <form name="fModif" method="post" action="Modifier.php" onsubmit="return verifModif();">
+            <fieldset>
+                <legend>Mise à jour d'un abonné</legend>
+                <table class="form-table">
+                    <tr>
+                        <td class="form-label"><label for="cin">CIN :</label></td>
+                        <td class="form-field">
+                            <input type="text" id="cin" name="cin" maxlength="8" placeholder="Ex : 04545459">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="form-label"><label for="adresse">Nouvelle adresse :</label></td>
+                        <td class="form-field">
+                            <textarea id="adresse" name="adresse" rows="4" cols="30" maxlength="50"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="form-actions">
+                            <input type="reset" value="Annuler">
+                            <input type="submit" value="Modifier">
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+        </form>
+    </div>
+</body>
+</html>

@@ -30,6 +30,7 @@ while ($arr = mysqli_fetch_array($res)) {
 	echo "<td>".$nbr['nbr']."</td>";
 	echo "</tr>";
 }
+mysqli_close($mysqli);
 ?>
 		</table>
 	</body>

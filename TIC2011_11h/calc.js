@@ -1,7 +1,7 @@
 function calc_ppcm() {
   let n = Number(document.getElementById('n').value);
   let m = Number(document.getElementById('m').value);
-  if (isNaN(n) || isNaN(m) || n < m || m < 1) {
+  if (isNaN(n) || isNaN(m) || Math.trunc(n) != n || Math.trunc(m) != m || n < m || m <= 1) {
     alert("Veuillez saisir deux entiers n et m (1 < m <= N)!");
     return;
   }
@@ -20,7 +20,7 @@ function ppcm(a, b) {
 function calc_primalite() {
   let n = Number(document.getElementById('n').value);
   let m = Number(document.getElementById('m').value);
-  if (isNaN(n) || isNaN(m) || n < m || m < 1) {
+  if (isNaN(n) || isNaN(m) || Math.trunc(n) != n || Math.trunc(m) != m || n < m || m <= 1) {
     alert("Veuillez saisir deux entiers n et m (1 < m <= N)!");
     return;
   }

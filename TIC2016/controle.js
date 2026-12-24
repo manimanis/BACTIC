@@ -25,12 +25,12 @@ function nbreJours(m, a) {
 // format date : jj/mm/aaaa
 //               0123456789
 function estDate(jj, mm, aaaa) {
-  if (aaaa.length != 4 || isNaN(jj) || isNaN(mm) || mm < 1 || mm > 12 || jj < 1 || jj > 31) {
+  if (aaaa.length != 4 || isNaN(jj) || isNaN(mm) || Math.trunc(jj) != jj || Math.trunc(mm) != mm || mm < 1 || mm > 12 || jj < 1 || jj > 31) {
       return false;
   }
 
   for (let i = 0; i < aaaa.length; i++) {
-      if (aaaa.charAt(i) < '0' || aaaa.charAt(i) > '9') {
+      if (aaaa[i] < '0' || aaaa[i] > '9') {
           return false;
       }
   }

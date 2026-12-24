@@ -17,7 +17,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données :  `TIC2012_08h`
+-- Base de données :  `tic2012_08h`
 --
 
 -- --------------------------------------------------------
@@ -33,7 +33,7 @@ CREATE TABLE `eleve` (
   `genre` varchar(1) NOT NULL,
   `niveau` varchar(1) NOT NULL,
   `candidat` varchar(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `eleve`
@@ -57,7 +57,7 @@ INSERT INTO `eleve` (`num`, `nom`, `prenom`, `genre`, `niveau`, `candidat`) VALU
 CREATE TABLE `vote` (
   `nume` varchar(4) NOT NULL,
   `numc` varchar(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `vote`

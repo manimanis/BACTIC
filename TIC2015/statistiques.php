@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,25 +33,29 @@ $matricule = $_POST['matricule'];
 $query = "SELECT * FROM pilote WHERE  matricule = '$matricule'";
 $res = mysqli_query($mysqli, $query);
 $pilote = mysqli_fetch_array($res);
+if (!$pilote) {
+    mysqli_close($mysqli);
+    die("<p>Pilote introuvable!</p>");
+}
 
 echo "<p><strong>{$pilote['Nom']} {$pilote['Prenom']}</strong> a effectué les vols suivants:</p>";
 
 echo "<table>";
 echo "<tr><th>Marque</th><th>Durée Totale</th><th>Nbre de vols</th></tr>";
-$query = "SELECT matpilote, marque, SUM(duree) AS total_duree, COUNT(duree) AS nbr_vols
-          FROM vol AS v
-            INNER JOIN avion AS a ON a.idavion = v.idavion
-          WHERE matpilote = '$matricule'
-          GROUP BY matpilote, marque";
+$query = "SELECT matpilote, a.Marque, SUM(duree) AS total_duree, COUNT(duree) AS nbr_vols
+          FROM avion a, vol v
+          WHERE a.idavion = v.idavion AND matpilote = '$matricule'
+          GROUP BY matpilote, a.Marque";
 $res = mysqli_query($mysqli, $query);
 while ($row = mysqli_fetch_array($res)) {
     echo "<tr>";
-    echo "<td>".$row['marque']."</td>";
+    echo "<td>".$row['Marque']."</td>";
     echo "<td>".$row['total_duree']."</td>";
     echo "<td>".$row['nbr_vols']."</td>";
     echo "</tr>";
 }
 echo "</table>";
+mysqli_close($mysqli);
 ?>
 </body>
 </html>

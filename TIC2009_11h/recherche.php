@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
 <body>
   <h1>Recherche d'employés</h1>
   <?php
-  if (!isset($_POST['diplome']) && !isset($_POST['specialite'])) {
+  if (!isset($_POST['diplome']) || !isset($_POST['specialite'])) {
     die("<p>Utiliser le formulaire pour accéder à cette page</p>");
   }
 
@@ -20,6 +20,9 @@
 
   mysqli_report(MYSQLI_REPORT_OFF);
   $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2009_11h');
+  if (!$mysqli) {
+    die("<p>Impossible de se connecter à la base de données</p>");
+  }
   mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM employe WHERE diplome='$diplome'";
@@ -27,6 +30,10 @@
     $query .= " AND specialite = '$specialite'";
   }
   $res = mysqli_query($mysqli, $query);
+  if (!$res) {
+    mysqli_close($mysqli);
+    die("<p>Erreur lors de la requête</p>");
+  }
   if (mysqli_num_rows($res) == 0) {
     echo "<p>Aucune personne correspondant aux critères n'est trouvée</p>";
   } else {
@@ -51,7 +58,9 @@
       echo '<td>' . $employe['tel'] . '</td>';
       echo '</tr>';
     }
+    echo '</table>';
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 

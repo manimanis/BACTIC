@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
@@ -30,10 +30,8 @@
     mysqli_set_charset($mysqli, 'utf8mb4');
 
     $query = "SELECT * 
-	      FROM spectacle AS sp
-          INNER JOIN piece AS p ON sp.idpiece = p.idpiece
-          INNER JOIN salle AS s ON sp.idsalle = s.idsalle
-        WHERE datespectacle like '$annee%'
+	      FROM piece p, salle s, spectacle sp
+        WHERE sp.idpiece = p.idpiece AND sp.idsalle = s.idsalle AND datespectacle like '$annee%'
         ORDER BY datespectacle ASC, titre ASC;";
     
     $res = mysqli_query($mysqli, $query);
@@ -50,8 +48,8 @@
         echo "</tr>";
         $index++;
       }
-      echo "</Table>";
     }
+    mysqli_close($mysqli);
     ?>
   </table>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,6 +38,7 @@
       echo "<p><b>Type d'assurance</b>: {$abonne['typeassurance']}</p>";
       echo "<p><b>Nombre d'enfants</b>: {$abonne['nbrenfant']}</p>";
     }
+    mysqli_close($mysqli);
     die();
   }
   
@@ -49,6 +50,7 @@
   } else {
     echo "<p>Echec de l'opération.</p>";
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 </html>

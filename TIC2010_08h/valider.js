@@ -46,7 +46,7 @@ function estDate(ch) {
 
 function estNumerique(ch) {
     for (let i = 0; i < ch.length; i++) {
-        let c = ch.substring(i, i + 1);
+        let c = ch[i];
         let v = (c >= '0' && c <= '9');
         if (!v) return false;
     }

@@ -17,7 +17,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données :  `TIC2008_14h`
+-- Base de données :  `tic2008_14h`
 --
 
 -- --------------------------------------------------------

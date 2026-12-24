@@ -17,7 +17,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données :  `TIC2010_11h`
+-- Base de données :  `tic2010_11h`
 --
 
 -- --------------------------------------------------------
@@ -34,7 +34,7 @@ CREATE TABLE `assure` (
   `etatcivil` varchar(1) NOT NULL,
   `nbrenfant` int(11) NOT NULL,
   `typeassurance` varchar(30) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `assure`
@@ -54,7 +54,7 @@ CREATE TABLE `soin` (
   `matricule` varchar(10) NOT NULL,
   `datesoin` date NOT NULL,
   `montantsoin` decimal(10,3) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `soin`

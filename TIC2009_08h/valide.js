@@ -3,7 +3,7 @@ function estCIN(ch) {
         return false;
     }
     for (let i = 0; i < ch.length; i++) {
-        if (ch.charAt(i) < '0' || ch.charAt(i) > '9') {
+        if (ch[i] < '0' || ch[i] > '9') {
             return false;
         }
     }

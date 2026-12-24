@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,10 +30,17 @@
 
     mysqli_report(MYSQLI_REPORT_OFF);
     $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2009_08h');
+    if (!$mysqli) {
+        die("<p>Impossible de se connecter à la base de données</p>");
+    }
     mysqli_set_charset($mysqli, 'utf8mb4');
 
     $query = "SELECT * FROM examen WHERE cin = '$cin'";
     $res = mysqli_query($mysqli, $query);
+    if (!$res) {
+        mysqli_close($mysqli);
+        die("<p>Erreur lors de la requête</p>");
+    }
     if (mysqli_num_rows($res) != 0) {
         $examen = mysqli_fetch_array($res);
         $cin = $examen['CIN'];
@@ -51,6 +58,7 @@
             echo '<p>Echec de l\'opération!</p>';
         }
     }
+    mysqli_close($mysqli);
     ?>
     <h2>Résultat test</h2>
     <p><b>CIN :</b> <?php echo $cin; ?></p>

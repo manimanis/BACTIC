@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dépôt d'un avis</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="Controle.js"></script>
+</head>
+
+<body>
+  <div class="conteneur">
+    <h1>Évaluation des logiciels</h1>
+    <form action="Ajouter.php" method="post" onsubmit="return verifierAjout();">
+      <fieldset>
+        <legend>Dépôt d'un avis</legend>
+        <table class="grille-form">
+          <tr>
+            <td class="label"><label for="pseudo">Pseudo :</label></td>
+            <td><input type="text" id="pseudo" name="pseudo" maxlength="6" placeholder="Ex : P01000"></td>
+            <td class="label"><label for="note">Note :</label></td>
+            <td><input type="text" id="note" name="note" maxlength="2" placeholder="0 à 10"></td>
+          </tr>
+          <tr>
+            <td class="label"><label for="idlog">Logiciel :</label></td>
+            <td>
+              <select id="idlog" name="idlog">
+                <option value="">Choisir un logiciel</option>
+                <option value="P015">Delta Dev</option>
+                <option value="V001">Viral</option>
+                <option value="B006">Extra Write</option>
+                <option value="NP23">Notepad++</option>
+              </select>
+            </td>
+            <td class="label"><label for="commentaire">Commentaire :</label></td>
+            <td><textarea id="commentaire" name="commentaire" maxlength="50" placeholder="50 caractères maximum"></textarea></td>
+          </tr>
+        </table>
+        <div class="actions">
+          <input type="reset" class="btn btn-secondaire" value="Annuler">
+          <input type="submit" class="btn" value="Envoyer">
+        </div>
+      </fieldset>
+    </form>
+    <p class="retour"><a href="index.html">Retour à l'accueil</a></p>
+  </div>
+</body>
+
+</html>

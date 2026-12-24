@@ -22,10 +22,15 @@ mysqli_set_charset($mysqli, 'utf8mb4');
 // sélectionné par l'utilisateur
 $req = "SELECT * FROM article WHERE code = '$article'";
 $r_art = mysqli_fetch_array(mysqli_query($mysqli, $req));
+if (!$r_art) {
+    mysqli_close($mysqli);
+    die("<p>Article introuvable</p>");
+}
 
 // Prix Proposé < Prix de base
 if ($prixpropose < $r_art['prixbase']) {
     echo "<p>Offre rejetée</p>";
+    mysqli_close($mysqli);
     die();
 }
 
@@ -78,5 +83,6 @@ if ($nouv_offre) {
     mysqli_query($mysqli, $req);
     echo "<p>Mise à jour faite avec succès</p>";
 }
+mysqli_close($mysqli);
 
 

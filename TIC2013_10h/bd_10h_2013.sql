@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS `choix_offre` (
   `ref_offre` int(11) NOT NULL,
   `date_choix` datetime NOT NULL,
   PRIMARY KEY (`ncindemandeur`,`ref_offre`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `choix_offre`
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS `demandeur` (
   `domaine` varchar(40) NOT NULL,
   `ville` varchar(30) NOT NULL,
   PRIMARY KEY (`ncin`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `demandeur`
@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS `offre` (
   `nombre_poste` int(11) NOT NULL,
   `ville_entreprise` varchar(30) NOT NULL,
   PRIMARY KEY (`ref`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=5 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=5 ;
 
 --
 -- Contenu de la table `offre`

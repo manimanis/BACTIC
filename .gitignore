@@ -1,0 +1,28 @@
+# IDEs / Éditeurs
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Fichiers système (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*~
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Configuration / Environnement local
+.env
+.env.*
+!.env.example

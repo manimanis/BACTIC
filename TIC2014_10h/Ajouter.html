@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajout d'un abonnement</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="Controle.js"></script>
+</head>
+<body>
+    <div class="page-container">
+        <form name="fAjout" method="post" action="Ajouter.php" onsubmit="return verifAjout();">
+            <fieldset>
+                <legend>Ajout d'un abonnement</legend>
+                <table class="form-table">
+                    <tr>
+                        <td class="form-label"><label for="cin">CIN :</label></td>
+                        <td class="form-field">
+                            <input type="text" id="cin" name="cin" maxlength="8" placeholder="Ex : 04545459">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="form-label"><label for="code">Titre :</label></td>
+                        <td class="form-field">
+                            <select id="code" name="code">
+                                <option value="">Choisir un titre</option>
+                                <option value="Inf12">Java pour débutants</option>
+                                <option value="Lit13">Mots fléchés</option>
+                                <option value="Sci04">Sciences et vie</option>
+                                <option value="Spt01">Le meilleur du foot</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="form-label">Durée (Mois) :</td>
+                        <td class="form-field">
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" id="duree3" name="duree" value="3">3</label>
+                                <label class="radio-label"><input type="radio" id="duree6" name="duree" value="6">6</label>
+                                <label class="radio-label"><input type="radio" id="duree12" name="duree" value="12">12</label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="form-actions">
+                            <input type="reset" value="Annuler">
+                            <input type="submit" value="Valider">
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+        </form>
+    </div>
+</body>
+</html>

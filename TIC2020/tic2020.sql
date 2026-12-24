@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS `client` (
   `adresse` varchar(100) NOT NULL,
   `motpass` varchar(6) NOT NULL,
   PRIMARY KEY (`tel`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `client`
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS `commande` (
   `datecmd` datetime NOT NULL,
   `qtecmd` int(11) NOT NULL,
   PRIMARY KEY (`idpizza`,`tel`,`datecmd`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `commande`
@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS `pizza` (
   `details` varchar(200) NOT NULL,
   `prix` decimal(6,3) NOT NULL,
   PRIMARY KEY (`idpizza`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `pizza`

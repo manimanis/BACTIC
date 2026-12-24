@@ -12,8 +12,8 @@ function email_valide(ch) {
     let ch1 = ch.substring(0, iat),
         ch2 = ch.substring(iat+1, ipt),
         ch3 = ch.substring(ipt+1);
-    if (ch1.length < 3 || !est_alpha(ch1) ||
-        ch2.length < 3 || !est_alpha(ch2) ||
+    if (ch1.length < 3 || !est_alphanum(ch1) ||
+        ch2.length < 3 || !est_alphanum(ch2) ||
         ch3.length < 2 || ch3.length > 4 || !est_alpha(ch3)) {
         return false;
     }
@@ -26,7 +26,20 @@ function est_alpha(ch) {
         return false;
     }
     for (let i = 0; i < ch.length; i++) {
-        let c = ch.substring(i, i + 1);
+        let c = ch[i];
+        let v = (c >= 'A' && c <= 'Z') ||
+                (c >= 'a' && c <= 'z');
+        if (!v) return false;
+    }
+    return true;
+}
+
+function est_alphanum(ch) {
+    if (ch.length == 0) {
+        return false;
+    }
+    for (let i = 0; i < ch.length; i++) {
+        let c = ch[i];
         let v = (c >= 'A' && c <= 'Z') ||
                 (c >= 'a' && c <= 'z') ||
                 (c >= '0' && c <= '9');
@@ -42,7 +55,7 @@ function mdp_valide(ch) {
 
     let cmaj = 0, cmin = 0, cchi = 0;
     for (let i = 0; i < ch.length; i++) {
-        let c = ch.substring(i, i + 1);
+        let c = ch[i];
         if (c >= 'A' && c <= 'Z') cmaj++;
         if (c >= 'a' && c <= 'z') cmin++;
         if (c >= '0' && c <= '9') cchi++;
@@ -69,7 +82,7 @@ function test() {
     }
 
     if (!mdp_valide(mdp)) {
-        alert("Le mot de passe doit être composé de 6 caractères dont au moins une majuscule, une miniscule et un chiffre!");
+        alert("Le mot de passe doit être composé de 6 caractères dont au moins une majuscule, une minuscule et un chiffre!");
         return false;
     }
 

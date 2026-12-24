@@ -1,6 +1,6 @@
 function estNumerique(ch) {
     for (let i = 0; i < ch.length; i++) {
-        let c = ch.substring(i, i + 1);
+        let c = ch[i];
         let v = (c >= '0' && c <= '9');
         if (!v) return false;
     }
@@ -8,7 +8,7 @@ function estNumerique(ch) {
 }
 
 function estCIN(ch) {
-    return ch.length == 8 && estNumerique(ch) && (ch.substring(0, 0 + 1) == '0' || ch.substring(0, 0 + 1) == '1');
+    return ch.length == 8 && estNumerique(ch) && (ch[0] == '0' || ch[0] == '1');
 }
 
 function checkedRadio(radio) {

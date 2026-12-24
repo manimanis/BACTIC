@@ -32,7 +32,7 @@ CREATE TABLE `evaluation` (
   `NoteAccueil` int(11) NOT NULL,
   `NoteRest` int(11) NOT NULL,
   `NoteExtra` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `evaluation`
@@ -59,7 +59,7 @@ CREATE TABLE `hotel` (
   `NomHotel` varchar(50) NOT NULL,
   `TelHotel` varchar(8) NOT NULL,
   `VilleHotel` varchar(30) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `hotel`

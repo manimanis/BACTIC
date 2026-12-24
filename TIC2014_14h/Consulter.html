@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Consultation des avis</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="Controle.js"></script>
+</head>
+
+<body>
+  <div class="conteneur">
+    <h1>Évaluation des logiciels</h1>
+    <form action="Consulter.php" method="post" onsubmit="return verifierConsultation();">
+      <fieldset>
+        <legend>Consultation des avis</legend>
+        <table class="grille-form">
+          <tr>
+            <td class="label"><label for="idlog">Logiciel :</label></td>
+            <td>
+              <select id="idlog" name="idlog">
+                <option value="">Choisir un logiciel</option>
+                <option value="P015">Delta Dev</option>
+                <option value="V001">Viral</option>
+                <option value="B006">Extra Write</option>
+                <option value="NP23">Notepad++</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+        <div class="actions-centre">
+          <input type="reset" class="btn btn-secondaire" value="Annuler">
+          <input type="submit" class="btn" value="Consulter">
+        </div>
+      </fieldset>
+    </form>
+    <p class="retour"><a href="index.html">Retour à l'accueil</a></p>
+  </div>
+</body>
+
+</html>

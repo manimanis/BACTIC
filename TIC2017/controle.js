@@ -1,8 +1,8 @@
-﻿function estAlpha(str) {
+function estAlpha(str) {
     let i;
     for (i = 0; i < str.length; i++) {
         let c, v;
-        c = str.substring(i, i + 1);
+        c = str[i];
         v = (c >= 'a') && (c <= 'z') ||
             (c >= 'A') && (c <= 'Z') ||
             (c == ' ');
@@ -18,7 +18,7 @@ function espaces(ch) {
     do {
         // Sauter tous les espaces
         while (i < ch.length && 
-               ch.substring(i, i + 1) == ' ') i++;
+               ch[i] == ' ') i++;
 
         // Nouveau mot ?
         if (i < ch.length) {
@@ -30,13 +30,13 @@ function espaces(ch) {
             
             // Mettre le premier caractère du mot en majuscules
             // puis passer au caractère suivant
-            ch1 += ch.substring(i, i + 1).toUpperCase();
+            ch1 += ch[i].toUpperCase();
             i++;
 
             // Ajouter les autres caractères du mot
             while (i < ch.length && 
-                   ch.substring(i, i + 1) != ' ') {
-                ch1 += ch.substring(i, i + 1);
+                   ch[i] != ' ') {
+                ch1 += ch[i];
                 i++;
             }
         }
@@ -53,8 +53,8 @@ function verif() {
     let article = document.getElementById('article').selectedIndex;
     let prix_propose = Number(document.getElementById('prix_propose').value);
     
-    if (cin.length != 8 || isNaN(cin) || 
-        (cin.substring(0, 0 + 1) != '0' && cin.substring(0, 0 + 1) != '1')) {
+    if (cin.length != 8 || isNaN(cin) || cin.indexOf('.') != -1 || Math.trunc(Number(cin)) != Number(cin) ||
+        (cin[0] != '0' && cin[0] != '1')) {
         alert("CIN est un nombre de 8 chiffres commençant par 0 ou 1");
         return false;
     }
@@ -69,7 +69,7 @@ function verif() {
         return false;
     }
     
-    if (tel.length != 8 || isNaN(tel) || tel.substring(0, 0 + 1) == '0') {
+    if (tel.length != 8 || isNaN(tel) || tel[0] == '0') {
         alert("Téléphone est un nombre de 8 chiffres ne commençant pas par 0");
         return false;
     }
@@ -79,8 +79,8 @@ function verif() {
         return false;
     }
     
-    if (isNaN(prix_propose) || prix_propose <= 0) {
-        alert("Le prix prosposé doit être un entier strictement positif");
+    if (isNaN(prix_propose) || prix_propose <= 0 || Math.trunc(prix_propose) != prix_propose) {
+        alert("Le prix proposé doit être un entier strictement positif");
         return false;
     }
     

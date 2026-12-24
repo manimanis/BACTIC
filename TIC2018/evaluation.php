@@ -1,4 +1,8 @@
 <?php
+if (!isset($_POST['h']) || !isset($_POST['acc']) || !isset($_POST['rest'])) {
+    die("<p>Veuillez utiliser le formulaire d'évaluation!</p>");
+}
+
 mysqli_report(MYSQLI_REPORT_OFF);
 $mysqli = mysqli_connect("127.0.0.1", "root", "", 'tic_2018');
 mysqli_set_charset($mysqli, 'utf8mb4');
@@ -27,7 +31,7 @@ if (mysqli_num_rows($res) != 0) {
             VALUES ('$date', '$h', '$acc', '$rest', '$ne')";
     $res = mysqli_query($mysqli, $req);
     if ($res) {
-        echo "<p>Evaluation enregistée avec succès!</p>";
+        echo "<p>Evaluation enregistrée avec succès!</p>";
     }
 }
 
@@ -59,5 +63,6 @@ while ($lig = mysqli_fetch_array($res)) {
 <?php 
     $i++;
 }
+mysqli_close($mysqli);
 ?>
 </table>

@@ -1,7 +1,7 @@
 <html>
 
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+	<meta charset="UTF-8">
 	<link rel="stylesheet" type="text/css" href="css/css.css">
 	<title>Avancement de la Saisie</title>
 </head>
@@ -28,9 +28,14 @@
 	$ligne = mysqli_fetch_array($res);
 	$nbn = $ligne["nbn"];
 
-	$p = (int)($nbn * 100 / ($nbe * $nbm));
+	if ($nbe * $nbm == 0) {
+		$p = 0;
+	} else {
+		$p = (int)($nbn * 100 / ($nbe * $nbm));
+	}
 
 	echo "<p><b>Pourcentage d'avancement :</b> $p%</p>";
+	mysqli_close($mysqli);
 	?>
 </body>
 

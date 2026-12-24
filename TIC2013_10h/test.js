@@ -4,7 +4,7 @@ function verifCIN(ncin) {
 		return false;
 	}
 
-	if (ncin.length != 8 || isNaN(ncin) || (ncin.substring(0, 0 + 1) != '0' && ncin.substring(0, 0 + 1) != '1')) {
+	if (ncin.length != 8 || isNaN(ncin) || (ncin[0] != '0' && ncin[0] != '1')) {
 		alert("La carte d'identité doit être formée par 8 chiffres et doit commencer par 0 ou 1");
 		return false;
 	}
@@ -16,7 +16,7 @@ function verifNomVille(nville) {
 		return false;
 	}
 
-	if (nville.length < 4 || nville.substring(0, 0 + 1) < 'A' || nville.substring(0, 0 + 1) > 'Z') {
+	if (nville.length < 4 || nville[0] < 'A' || nville[0] > 'Z') {
 		alert("Le nom de ville doit commencer par une lettre majuscule");
 		return false;
 	}

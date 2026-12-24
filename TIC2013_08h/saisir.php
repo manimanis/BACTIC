@@ -33,25 +33,23 @@
 	$res = mysqli_query($mysqli, $req);
 	if (mysqli_num_rows($res) == 0) {
 		echo "<p>Elève non inscrit</p>";
-		die();
+	} else {
+		$req = "SELECT * FROM note WHERE NumEleve = '$num_eleve' AND CodeMatiere = '$matiere'";
+		$res = mysqli_query($mysqli, $req);
+		if (mysqli_num_rows($res) != 0) {
+			echo "<p>Notes déjà saisies</p>";
+		} else {
+			$req = "INSERT INTO note (NumEleve, CodeMatiere, dc, ds)
+					    VALUES ('$num_eleve', '$matiere', '$dc', '$ds')";
+			mysqli_query($mysqli, $req);
+			if (mysqli_affected_rows($mysqli) == -1) {
+				echo "<p>Erreur d'insertion</p>";
+			} else {
+				echo "<p>Données insérées avec succès</p>";
+			}
+		}
 	}
-
-	$req = "SELECT * FROM note WHERE NumEleve = '$num_eleve' AND CodeMatiere = '$matiere'";
-	$res = mysqli_query($mysqli, $req);
-	if (mysqli_num_rows($res) != 0) {
-		echo "<p>Notes déjà saisies</p>";
-		die();
-	}
-
-	$req = "INSERT INTO note (NumEleve, CodeMatiere, dc, ds)
-			    VALUES ('$num_eleve', '$matiere', '$dc', '$ds')";
-	mysqli_query($mysqli, $req);
-	if (mysqli_affected_rows($mysqli) == -1) {
-		echo "<p>Erreur d'insertion</p>";
-		die();
-	}
-
-	echo "<p>Données insérées avec succès</p>";
+	mysqli_close($mysqli);
 	?>
 </body>
 

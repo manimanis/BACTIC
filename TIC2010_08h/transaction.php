@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,10 +26,12 @@
   $query = "SELECT * FROM compte WHERE numcompte = '$numcompte'";
   $res = mysqli_query($mysqli, $query);
   if (mysqli_num_rows($res) == 0) {
+    mysqli_close($mysqli);
     die("<p>Transaction échouée : Numéro de compte incorrect $numcompte</p>");
   }
   $compte = mysqli_fetch_array($res);
   if ((float)($compte['solde']) < $monttrans) {
+    mysqli_close($mysqli);
     die("<p>Transaction échouée : Solde insuffisant ({$compte['solde']}) pour retirer la somme $monttrans</p>");
   }
 
@@ -48,6 +50,7 @@
   if ($res1 && $res2) {
     echo "<p>Succès de la transaction.</p>";
   }
+  mysqli_close($mysqli);
   ?>
   <p><b>Numéro de compte : </b> <?php echo $compte['numcompte']; ?></p>
   <p><b>Nom & Prénom : </b> <?php echo $compte['nomprenom']; ?></p>

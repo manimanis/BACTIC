@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,6 +26,7 @@ $query = "SELECT COUNT(*) AS nb_pilotes FROM pilote WHERE Matricule = '$matricul
 $row = mysqli_fetch_array(mysqli_query($mysqli, $query));
 $nb_pilotes = $row['nb_pilotes'];
 if ($nb_pilotes != 0) {
+    mysqli_close($mysqli);
     die("<p>Pilote existant!</p>");
 }
 
@@ -37,6 +38,7 @@ if ($res) {
 } else {
     echo "Erreur lors de l'insertion des données";
 }
+mysqli_close($mysqli);
 ?>    
 </body>
 </html>

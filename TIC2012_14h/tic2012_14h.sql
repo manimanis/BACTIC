@@ -22,9 +22,9 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `commentaire` (
   `numcom` int(11) NOT NULL,
-  `contenu` varchar(150) CHARACTER SET latin1 NOT NULL,
+  `contenu` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
   `datecom` datetime NOT NULL,
-  `pseudo` varchar(10) CHARACTER SET latin1 NOT NULL,
+  `pseudo` varchar(10) CHARACTER SET utf8mb4 NOT NULL,
   `numsujet` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -45,10 +45,10 @@ INSERT INTO `commentaire` (`numcom`, `contenu`, `datecom`, `pseudo`, `numsujet`)
 --
 
 CREATE TABLE `membre` (
-  `pseudo` varchar(10) CHARACTER SET latin1 NOT NULL,
-  `nom` varchar(20) CHARACTER SET latin1 NOT NULL,
-  `prenom` varchar(20) CHARACTER SET latin1 NOT NULL,
-  `email` varchar(40) CHARACTER SET latin1 NOT NULL
+  `pseudo` varchar(10) CHARACTER SET utf8mb4 NOT NULL,
+  `nom` varchar(20) CHARACTER SET utf8mb4 NOT NULL,
+  `prenom` varchar(20) CHARACTER SET utf8mb4 NOT NULL,
+  `email` varchar(40) CHARACTER SET utf8mb4 NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -69,7 +69,7 @@ INSERT INTO `membre` (`pseudo`, `nom`, `prenom`, `email`) VALUES
 
 CREATE TABLE `sujet` (
   `numsujet` int(11) NOT NULL,
-  `theme` varchar(40) CHARACTER SET latin1 NOT NULL,
+  `theme` varchar(40) CHARACTER SET utf8mb4 NOT NULL,
   `datesujet` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

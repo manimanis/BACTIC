@@ -9,7 +9,7 @@ function checked_radio_value(radio) {
 
 function est_alphabetique(ch) {
     for (let i = 0; i < ch.length; i++) {
-        let car = ch.substring(i, i + 1);
+        let car = ch[i];
         let valid = (car >= 'A' && car <= 'Z') || (car >= 'a' && car <= 'z');
         if (!valid) {
             return false;
@@ -20,7 +20,7 @@ function est_alphabetique(ch) {
 
 function est_numerique(ch) {
     for (let i = 0; i < ch.length; i++) {
-        let car = ch.substring(i, i + 1);
+        let car = ch[i];
         let valid = (car >= '0' && car <= '9');
         if (!valid) {
             return false;
@@ -49,9 +49,9 @@ function est_email(ch) {
         return false;
     }
 
-    ch1 = ch.substring(0, pat);
-    ch2 = ch.substring(pat + 1, ppt);
-    ch3 = ch.substring(ppt + 1);
+    let ch1 = ch.substring(0, pat);
+    let ch2 = ch.substring(pat + 1, ppt);
+    let ch3 = ch.substring(ppt + 1);
 
     // les trois portions de l'email doivent être alphabétiques
     if (!est_alphabetique(ch1) || !est_alphabetique(ch2) || !est_alphabetique(ch3)) {
@@ -72,7 +72,7 @@ function verif_form() {
     if (matricule.length != 4
         || !est_alphabetique(matricule.substring(0, 2))
         || !est_numerique(matricule.substring(2, 4))) {
-            alert('Le marticule doit être composé de 2 lettres suivies de 2 chiffres');
+            alert('Le matricule doit être composé de 2 lettres suivies de 2 chiffres');
             return false;
         }
     
@@ -102,7 +102,7 @@ function verif_form() {
 function verif_stat_form() {
     let matricule = document.getElementById('matricule').value;
     if (matricule == '') {
-        alert('Séléctionner un pilote SVP!');
+        alert('Sélectionner un pilote SVP!');
         return false;
     }
 

@@ -30,7 +30,7 @@ CREATE TABLE `article` (
   `code` int(11) NOT NULL,
   `libelle` varchar(30) NOT NULL,
   `prixbase` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `article`
@@ -53,7 +53,7 @@ CREATE TABLE `client` (
   `nom` varchar(30) NOT NULL,
   `prenom` varchar(30) NOT NULL,
   `tel` varchar(8) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `client`
@@ -73,7 +73,7 @@ CREATE TABLE `offre` (
   `cin` varchar(8) NOT NULL,
   `code` int(11) NOT NULL,
   `prixpropose` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `offre`

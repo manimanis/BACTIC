@@ -1,6 +1,6 @@
 function estNumerique(ch) {
   for (let i = 0; i < ch.length; i++) {
-    let c = ch.substring(i, i + 1);
+    let c = ch[i];
     let v = (c >= '0' && c <= '9');
     if (!v) return false;
   }
@@ -9,7 +9,7 @@ function estNumerique(ch) {
 
 function estAlphabetique(ch) {
   for (let i = 0; i < ch.length; i++) {
-    let c = ch.substring(i, i + 1);
+    let c = ch[i];
     let v = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
     if (!v) return false;
   }
@@ -17,7 +17,7 @@ function estAlphabetique(ch) {
 }
 
 function estTelephone(ch) {
-  return ch.length == 8 && estNumerique(ch) && ch.substring(0, 0 + 1) > '1';
+  return ch.length == 8 && estNumerique(ch) && ch[0] > '1';
 }
 
 function estMotPasse(ch) {
@@ -77,7 +77,7 @@ function verif2() {
     return false;
   }
 
-  if (isNaN(qtecmd) || qtecmd < 1 || qtecmd > 5) {
+  if (isNaN(qtecmd) || qtecmd < 1 || qtecmd > 5 || Math.trunc(Number(qtecmd)) != Number(qtecmd)) {
     alert("la quantité doit être comprise entre 1 et 5.");
     return false;
   }

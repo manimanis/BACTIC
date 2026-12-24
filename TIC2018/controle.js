@@ -17,7 +17,7 @@ function genererCaptcha() {
 function nbreLettresMaj(ch) {
   let cpt = 0;
   for (let i = 0; i < ch.length; i++) {
-    if (ch.substring(i, i + 1) >= 'A' && ch.substring(i, i + 1) <= 'Z') {
+    if (ch[i] >= 'A' && ch[i] <= 'Z') {
       cpt++;
     }
   }
@@ -41,7 +41,8 @@ function verif() {
   let pp = document.getElementsByName('pp')[0].checked;
   let cw = document.getElementsByName('cw')[0].checked;
   let cpt = document.getElementById('captcha').value;
-  let rep = Number(document.getElementById('reponse').value);
+  let reponse = document.getElementById('reponse').value;
+  let rep = Number(reponse);
 
   if (h == -1) {
     alert("La sélection d'un hôtel est obligatoire!");
@@ -58,7 +59,7 @@ function verif() {
     return false;
   }
 
-  if (rep != nbreLettresMaj(cpt)) {
+  if (reponse.trim() == "" || isNaN(rep) || rep != nbreLettresMaj(cpt)) {
     alert("Vérifier le captcha!");
     return false;
   }

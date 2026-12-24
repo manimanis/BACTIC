@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,6 +35,7 @@
       echo "<p>Le livre a été inséré avec succès!</p>";
     } else {
       echo "<p>Echec de l'opération.</p>";
+      mysqli_close($mysqli);
       die();
     }
   }
@@ -47,6 +48,7 @@
   echo "<p><b>Type livre</b>: {$livre['typelivre']}</p>";
   echo "<p><b>Titre livre</b>: {$livre['titrelivre']}</p>";
   echo "<p><b>Nombre d'exemplaire</b>: {$livre['nbrexemplairesdisp']}</p>";
+  mysqli_close($mysqli);
   ?>
 </body>
 </html>

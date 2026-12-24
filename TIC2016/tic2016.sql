@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS `piece` (
   `idPiece` int(11) NOT NULL AUTO_INCREMENT,
   `titre` varchar(30) NOT NULL DEFAULT '',
   PRIMARY KEY (`idPiece`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=6 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=6 ;
 
 --
 -- Contenu de la table `piece`
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS `piece` (
 INSERT INTO `piece` (`idPiece`, `titre`) VALUES
 (1, 'Le trésor'),
 (2, 'Le péché du succès'),
-(3, 'Le gradien'),
+(3, 'Le gardien'),
 (4, 'Les soldats de la lune'),
 (5, 'L''éternel retour');
 
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS `salle` (
   `libelle` varchar(30) NOT NULL DEFAULT '',
   `adresse` varchar(50) NOT NULL DEFAULT '',
   PRIMARY KEY (`idsalle`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `salle`
@@ -74,11 +74,11 @@ INSERT INTO `salle` (`idsalle`, `libelle`, `adresse`) VALUES
 
 CREATE TABLE IF NOT EXISTS `spectacle` (
   `idpiece` int(11) NOT NULL DEFAULT '0',
-  `datespectacle` date NOT NULL DEFAULT '0000-00-00',
+  `datespectacle` date NOT NULL,
   `idsalle` char(2) NOT NULL DEFAULT '',
   PRIMARY KEY (`idpiece`,`datespectacle`),
   KEY `FkSalle` (`idsalle`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `spectacle`

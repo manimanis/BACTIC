@@ -1,6 +1,6 @@
 function estNumerique(ch) {
     for (let i = 0; i < ch.length; i++) {
-        let c = ch.substring(i, i + 1);
+        let c = ch[i];
         let v = (c >= '0' && c <= '9');
         if (!v) return false;
     }
@@ -8,7 +8,7 @@ function estNumerique(ch) {
 }
 
 function estNumLivre(ch) {
-    return ch.length == 5 && estNumerique(ch.substring(1)) && (ch.substring(0, 0 + 1) >= 'A' || ch.substring(0, 0 + 1) <= 'Z');
+    return ch.length == 5 && estNumerique(ch.substring(1)) && (ch[0] >= 'A' && ch[0] <= 'Z');
 }
 
 function checkedRadio(radio) {
@@ -21,7 +21,7 @@ function checkedRadio(radio) {
 }
 
 function estCIN(ch) {
-    return ch.length == 8 && estNumerique(ch) && (ch.substring(0, 0 + 1) == '0' || ch.substring(0, 0 + 1) == '1');
+    return ch.length == 8 && estNumerique(ch) && (ch[0] == '0' || ch[0] == '1');
 }
 
 function verif1() {
@@ -45,7 +45,7 @@ function verif1() {
         return false;
     }
 
-    if (isNaN(nbrexemplaires) || nbrexemplaires < 0) {
+    if (nbrexemplaires == '' || isNaN(nbrexemplaires) || nbrexemplaires <= 0) {
         alert('Indiquer un nombre d\'exemplaires strictement positif!');
         return false;
     }

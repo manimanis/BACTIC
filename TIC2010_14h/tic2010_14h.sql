@@ -31,7 +31,7 @@ CREATE TABLE `abonne` (
   `nom` varchar(25) NOT NULL,
   `prenom` varchar(25) NOT NULL,
   `classe` varchar(25) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `abonne`
@@ -53,7 +53,7 @@ CREATE TABLE `emprunt` (
   `cin` varchar(8) NOT NULL,
   `numlivre` varchar(5) NOT NULL,
   `dateemprunt` varchar(10) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `emprunt`
@@ -75,7 +75,7 @@ CREATE TABLE `livre` (
   `typelivre` varchar(25) NOT NULL,
   `titrelivre` varchar(35) NOT NULL,
   `nbrexemplairesdisp` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `livre`

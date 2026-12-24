@@ -30,7 +30,7 @@ CREATE TABLE `inscription` (
   `num_cin` int(11) NOT NULL,
   `nom` varchar(64) NOT NULL,
   `prenom` varchar(64) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `inscription`
@@ -49,7 +49,7 @@ CREATE TABLE `location` (
   `num_loc` int(11) NOT NULL,
   `num_cin` int(11) NOT NULL,
   `matricule_voit` varchar(10) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `location`
@@ -69,7 +69,7 @@ CREATE TABLE `voiture` (
   `marque` varchar(64) NOT NULL,
   `couleur` varchar(64) NOT NULL,
   `disponible` varchar(3) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `voiture`

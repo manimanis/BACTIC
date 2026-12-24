@@ -1,6 +1,6 @@
 function calc_sommediv() {
   let n = Number(document.getElementById('n').value);
-  if (isNaN(n) || n <= 1) {
+  if (isNaN(n) || n <= 1 || Math.trunc(n) != n) {
     alert("Veuillez saisir un entier > 1!");
     return;
   }
@@ -11,7 +11,11 @@ function sommediv(n) {
   let s = 1;
   for (let i = 2; i <= Math.sqrt(n); i++) {
     if (n % i == 0) {
-      s += (i + n / i);
+      if (i == n / i) {
+        s += i;
+      } else {
+        s += (i + n / i);
+      }
     }
   }
   return s;
@@ -21,7 +25,7 @@ function sommediv(n) {
 function calc_nbresamis(mini, maxi) {
   let b_inf = Number(document.getElementById('b_inf').value);
   let b_sup = Number(document.getElementById('b_sup').value);
-  if (isNaN(b_inf) || isNaN(b_sup) || b_sup <= b_inf || b_inf < mini || b_sup > maxi) {
+  if (isNaN(b_inf) || isNaN(b_sup) || Math.trunc(b_inf) != b_inf || Math.trunc(b_sup) != b_sup || b_sup <= b_inf || b_inf < mini || b_sup > maxi) {
     alert("Saisie non valide!");
     return;
   }
@@ -33,7 +37,7 @@ function nbres_amis(b_inf, b_sup) {
   for (let i = b_inf; i <= b_sup; i++) {
     let j = sommediv(i);
     let k = sommediv(j);
-    if (k == i && i != j) {
+    if (j > i && j <= b_sup && k == i) {
       res += '(' + i + ', ' + j + ')\n';
     }
   }

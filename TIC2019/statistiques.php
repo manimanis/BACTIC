@@ -22,10 +22,11 @@
     $today = date('Y-m-d');
 
     /* Déterminer si le sondage a été bien lancé */
-    $req = "SELECT * FROM Sondage WHERE NumS = '$nums' AND DateDebut <= '$today'";
+    $req = "SELECT * FROM sondage WHERE NumS = '$nums' AND DateDebut <= '$today'";
     $res = mysqli_query($mysqli, $req);
 
     if (mysqli_num_rows($res) == 0) {
+        mysqli_close($mysqli);
         die("<p>Sondage non encore lancé!</p>");
     }
 
@@ -33,12 +34,13 @@
     $req = "SELECT COUNT(IdParticipant) AS NbParticipants, 
                    SUM(IF(Genre='M',1,0)) AS NbMasc, 
                    SUM(IF(Genre='F',1,0)) AS NbFemin
-            FROM Participant
-            WHERE IdParticipant IN (SELECT DISTINCT IdParticipant FROM Reponse WHERE NumS='$nums')";
+            FROM participant
+            WHERE IdParticipant IN (SELECT DISTINCT IdParticipant FROM reponse WHERE NumS='$nums')";
     $res = mysqli_query($mysqli, $req);
     $nbpart = mysqli_fetch_array($res);
     if ($nbpart['NbParticipants'] == 0) {
-        die("<p>Aucune participation  enregistrée pour à ce moment!</p>");
+        mysqli_close($mysqli);
+        die("<p>Aucune participation enregistrée pour le moment!</p>");
     }
     ?>
     <h1>Statistiques du sondage</h1>
@@ -53,16 +55,17 @@
     </p>
     <?php
     $req = "SELECT q.NumQ, q.Contenu,
-                (SELECT COUNT(Rep) FROM Reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='O') AS NbOui,
-                (SELECT COUNT(Rep) FROM Reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='N') AS NbNon,
-                (SELECT COUNT(Rep) FROM Reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='S') AS NbSansAvis
-            FROM Question AS q 
+                (SELECT COUNT(Rep) FROM reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='O') AS NbOui,
+                (SELECT COUNT(Rep) FROM reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='N') AS NbNon,
+                (SELECT COUNT(Rep) FROM reponse AS r1 WHERE r1.NumQ=q.NumQ AND r1.NumS=q.NumS AND Rep='S') AS NbSansAvis
+            FROM question AS q 
             WHERE q.NumS='$nums'
             ORDER BY 1";
     $res = mysqli_query($mysqli, $req);
 
     if (mysqli_num_rows($res) == 0) {
-        die("<p>Aucune participation  enregistrée pour à ce moment!</p>");
+        mysqli_close($mysqli);
+        die("<p>Aucune participation enregistrée pour le moment!</p>");
     }
 
     ?>
@@ -80,16 +83,18 @@
         </tr>
         <?php
         while ($row = mysqli_fetch_array($res)) {
+            $total = $row['NbOui'] + $row['NbNon'] + $row['NbSansAvis'];
             ?>
             <tr>
                 <td><?php echo $row['NumQ']; ?></td>
                 <td><?php echo $row['Contenu']; ?></td>
-                <td align="right"><?php echo round($row['NbOui'] * 100 / ($row['NbOui'] + $row['NbNon'] + $row['NbSansAvis']), 1); ?>%</td>
-                <td align="right"><?php echo round($row['NbNon'] * 100 / ($row['NbOui'] + $row['NbNon'] + $row['NbSansAvis']), 1); ?>%</td>
-                <td align="right"><?php echo round($row['NbSansAvis'] * 100 / ($row['NbOui'] + $row['NbNon'] + $row['NbSansAvis']), 1); ?>%</td>
+                <td align="right"><?php echo ($total > 0) ? round($row['NbOui'] * 100 / $total, 1) : 0; ?>%</td>
+                <td align="right"><?php echo ($total > 0) ? round($row['NbNon'] * 100 / $total, 1) : 0; ?>%</td>
+                <td align="right"><?php echo ($total > 0) ? round($row['NbSansAvis'] * 100 / $total, 1) : 0; ?>%</td>
             </tr>
         <?php
     }
+    mysqli_close($mysqli);
     ?>
     </table>
 </body>

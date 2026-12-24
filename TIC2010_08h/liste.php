@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,6 +30,7 @@
     $compte_ok = $compte['motpasse'] == $motpasse;
   }
   if (!$compte_ok) {
+    mysqli_close($mysqli);
     die("<p>Contacter votre banque pour vérifier les paramètres de votre identification.</p>");
   }
   
@@ -59,9 +60,10 @@
       echo "<td>" . $trans['monttrans'] . "</td>";
       echo "</tr>";
     }
+    echo "</table>";
   }
+  mysqli_close($mysqli);
   ?>
-  </table>
-  <p><b>Solde actuek : </b> <?php echo $compte['solde']; ?></p>
+  <p><b>Solde actuel : </b> <?php echo $compte['solde']; ?></p>
 </body>
 </html>

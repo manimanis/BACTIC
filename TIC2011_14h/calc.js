@@ -1,6 +1,6 @@
 function calc_factprem() {
   let n = Number(document.getElementById('n').value);
-  if (isNaN(n) || n <= 1) {
+  if (isNaN(n) || n <= 1 || Math.trunc(n) != n) {
     alert("Veuillez saisir un entier > 1!");
     return;
   }
@@ -36,7 +36,7 @@ function factprem(n) {
 function calc_nbrespremiers(mini, maxi) {
   let b_inf = Number(document.getElementById('b_inf').value);
   let b_sup = Number(document.getElementById('b_sup').value);
-  if (isNaN(b_inf) || isNaN(b_sup) || b_sup <= b_inf || b_inf < mini || b_sup > maxi) {
+  if (isNaN(b_inf) || isNaN(b_sup) || Math.trunc(b_inf) != b_inf || Math.trunc(b_sup) != b_sup || b_sup <= b_inf || b_inf < mini || b_sup > maxi) {
     alert("Saisie non valide!");
     return;
   }
@@ -47,6 +47,7 @@ function est_premier(n) {
   if (n < 2) return false;
   if (n == 2 || n == 3) return true;
   if (n % 2 == 0) return false;
+  if (n % 3 == 0) return false;
   let p = 5;
   let sqrt_n = Math.sqrt(n) + 1;
   while (p <= sqrt_n) {

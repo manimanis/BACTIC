@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,10 +20,17 @@
 
   mysqli_report(MYSQLI_REPORT_OFF);
   $mysqli = mysqli_connect('127.0.0.1', 'root', '', 'tic2009_14h');
+  if (!$mysqli) {
+    die("<p>Impossible de se connecter à la base de données</p>");
+  }
   mysqli_set_charset($mysqli, 'utf8mb4');
 
   $query = "SELECT * FROM inscription WHERE num_cin = '$num_cin'";
   $res = mysqli_query($mysqli, $query);
+  if (!$res) {
+    mysqli_close($mysqli);
+    die("<p>Erreur lors de la requête</p>");
+  }
   if (mysqli_num_rows($res) == 0) {
     $query = "INSERT INTO inscription (num_cin, nom, prenom) 
               VALUES ('$num_cin', '$nom', '$prenom')";
@@ -31,6 +38,7 @@
     if ($res) {
       echo "<p>Ajout d'un nouveau client</p>";
     } else {
+      mysqli_close($mysqli);
       die("<p>Echec de l'ajout du nouveau client</p>");
     }
   } else {
@@ -39,17 +47,24 @@
 
   $query = "SELECT * FROM voiture WHERE matricule_voit = '$matricule_voit'";
   $res = mysqli_query($mysqli, $query);
+  if (!$res) {
+    mysqli_close($mysqli);
+    die("<p>Erreur lors de la requête</p>");
+  }
   if (mysqli_num_rows($res) == 0) {
+    mysqli_close($mysqli);
     die("<p>La voiture ayant le matricule $matricule_voit n'existe pas</p>");
   } else {
     $voiture = mysqli_fetch_array($res);
     if ($voiture['disponible'] == 'Non') {
+      mysqli_close($mysqli);
       die("<p>La voiture ayant le matricule $matricule_voit n'est pas disponible</p>");
     } else {
       $query = "INSERT INTO location (num_cin, matricule_voit) 
                 VALUES ('$num_cin', '$matricule_voit')";
       $res = mysqli_query($mysqli, $query);
       if (!$res) {
+        mysqli_close($mysqli);
         die("<p>Impossible de poursuivre l'opération</p>");
       }
       $query = "UPDATE voiture 
@@ -57,11 +72,13 @@
                 WHERE matricule_voit = '$matricule_voit'";
       $res = mysqli_query($mysqli, $query);
       if (!$res) {
+        mysqli_close($mysqli);
         die("<p>Impossible de poursuivre l'opération</p>");
       }
       echo "<p>La voiture <b>$matricule_voit</b> a été louée à $nom $prenom avec succès</p>";
     }
   }
+  mysqli_close($mysqli);
   ?>
 </body>
 </html>

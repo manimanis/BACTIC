@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS `client` (
   `prenom` varchar(20) NOT NULL,
   `tel` varchar(8) NOT NULL,
   PRIMARY KEY (`ncin`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `client`
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS `equipement` (
   `prix_heure` int(11) NOT NULL,
   `disponible` char(1) NOT NULL,
   PRIMARY KEY (`ref`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `equipement`
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS `location` (
   `date_loc` datetime NOT NULL,
   `date_ret` datetime NOT NULL,
   PRIMARY KEY (`ncin_client`,`ref_equipement`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Contenu de la table `location`

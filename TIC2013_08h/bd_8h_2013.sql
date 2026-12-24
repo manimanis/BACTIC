@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `eleve` (
   `NomPrenom` varchar(50) NOT NULL,
   `DateNaiss` date NOT NULL,
   PRIMARY KEY (`Numero`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `eleve`
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS `matiere` (
   `libelle` varchar(60) NOT NULL,
   `coeff` double NOT NULL,
   PRIMARY KEY (`code`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `matiere`
@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS `note` (
   `DC` double NOT NULL,
   `DS` double NOT NULL,
   PRIMARY KEY (`NumEleve`,`CodeMatiere`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `note`
